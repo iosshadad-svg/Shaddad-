@@ -1,528 +1,446 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Magic Surprise</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>باقة كريسماس إلى الشلة</title>
+  <style>
+    :root {
+      --bg-1: #0b192c;
+      --bg-2: #162a3a;
+      --card: rgba(255, 250, 240, 0.08);
+      --border: rgba(255, 232, 185, 0.24);
+      --gold: #f5c96b;
+      --red: #d94848;
+      --pine: #2f7d5b;
+      --text: #fff9ee;
+      --muted: #d8cfc0;
+    }
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#050711;color:white;
- font-family:Georgia,serif;overflow:hidden;
-}
-#intro{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:22px;
- background:
- radial-gradient(ellipse at 50% 75%,#17243a 0%,#090d19 48%,#03050b 100%);
- transition:opacity 2s,transform 2s;
-}
-#intro h1{
- color:#f6dfaa;font-size:clamp(30px,6vw,58px);
- font-weight:normal;letter-spacing:3px;
- text-shadow:0 0 25px #d5a94c;
- margin:12px 0;
-}
-.subtitle{color:#b9b9c5;letter-spacing:3px;font-size:12px}
-.intro-text{color:#d7d1c4;margin:12px 0 22px}
-input,textarea{
- width:min(440px,90vw);padding:13px 15px;
- margin:7px;border:1px solid #887044;
- border-radius:10px;background:#111827;color:white;
- font-size:15px;outline:none;
-}
-textarea{height:95px;resize:vertical}
-input:focus,textarea:focus{border-color:#e8c77a}
-button{
- border:1px solid #e4c47d;color:#17120a;
- background:linear-gradient(135deg,#f7e3a9,#bd9140);
- padding:14px 35px;border-radius:30px;
- font-size:14px;letter-spacing:2px;
- cursor:pointer;margin-top:14px;
- box-shadow:0 0 25px #d5a94c55;
- transition:.3s;
-}
-button:hover{transform:scale(1.06);box-shadow:0 0 35px #e5bd68}
-#hint{font-size:11px;color:#888;margin-top:16px}
-#world{
- position:fixed;inset:0;opacity:0;
- transition:opacity 3s;
-}
-#world.show{opacity:1}
-canvas{display:block}
-#messageScene{
- position:fixed;inset:0;z-index:5;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;
- padding:25px;pointer-events:none;
- opacity:0;transition:opacity 1.5s;
- background:radial-gradient(ellipse at center,#11182766,transparent 75%);
-}
-#messageScene.visible{opacity:1}
-#messageWord{
- font-size:clamp(30px,7vw,68px);
- color:#ffe5a4;text-shadow:0 0 25px #e9bd61,0 0 60px #dba642;
- min-height:1.5em;
- transition:opacity .35s,transform .35s,filter .35s;
-}
-#messageWord.out{opacity:0;transform:translateY(20px) scale(.8);filter:blur(8px)}
-#fullMessage{
- max-width:850px;color:#f5e7c5;
- font-size:clamp(19px,3vw,30px);
- line-height:1.7;text-shadow:0 0 18px #e7bd65;
- opacity:0;transform:translateY(20px);
- transition:2s;margin:15px auto;
-}
-#fullMessage.show{opacity:1;transform:translateY(0)}
-#names{
- position:fixed;bottom:20px;left:0;right:0;
- text-align:center;z-index:3;color:#ffe5a4;
- font-size:clamp(13px,2.5vw,22px);
- letter-spacing:2px;text-shadow:0 0 15px gold;
- pointer-events:none;
-}
-#replay{
- position:fixed;bottom:20px;right:20px;z-index:8;
- padding:10px 18px;font-size:11px;
- opacity:0;pointer-events:none;
-}
-#replay.show{opacity:1;pointer-events:auto}
-#topLabel{
- position:fixed;top:20px;width:100%;text-align:center;
- z-index:3;color:#e9d4a1;letter-spacing:5px;
- font-size:11px;opacity:.7;pointer-events:none;
-}
-#flash{
- position:fixed;inset:0;background:white;opacity:0;
- z-index:9;pointer-events:none;
-}
-@media(max-width:600px){
- #names{bottom:12px}
- #replay{bottom:12px;right:10px}
-}
-</style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-<script type="importmap">
-{
- "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
- }
-}
-</script>
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #243b55 0%, var(--bg-1) 55%, #060d18 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    canvas#snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 16px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50%;
+      animation: glow 1.8s infinite alternate;
+    }
+    .bulb:nth-child(3n+1) { background: #ff595e; box-shadow: 0 0 12px #ff595e; }
+    .bulb:nth-child(3n+2) { background: #ffca3a; box-shadow: 0 0 12px #ffca3a; animation-delay: .4s; }
+    .bulb:nth-child(3n)   { background: #52b788; box-shadow: 0 0 12px #52b788; animation-delay: .8s; }
+
+    @keyframes glow {
+      from { opacity: .45; transform: translateY(0); }
+      to   { opacity: 1; transform: translateY(2px); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(720px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(217, 72, 72, 0.22);
+      border: 1px solid rgba(245, 201, 107, 0.35);
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .prep-box {
+      padding: 28px 18px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px dashed rgba(245, 201, 107, 0.4);
+      margin-bottom: 22px;
+    }
+
+    .prep-status {
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pine), var(--gold), var(--red));
+      transition: width 0.25s ease;
+    }
+
+    .names-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+
+    .name-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 12px;
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      transition: all 0.45s cubic-bezier(.22,1,.36,1);
+      cursor: pointer;
+    }
+
+    .name-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .name-card:hover {
+      border-color: var(--gold);
+      background: rgba(245, 201, 107, 0.12);
+    }
+
+    .name-card .rose { font-size: 1.35rem; display: block; margin-bottom: 6px; }
+    .name-card .who  { font-weight: 700; font-size: 1.05rem; }
+    .name-card .note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button, .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .15s ease, opacity .2s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #b52b2b);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d99b26);
+      color: #1a1408;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .editor {
+      margin-top: 20px;
+      display: none;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .editor.open { display: flex; }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #132a22;
+      color: #d8f8e8;
+      border: 1px solid #52b788;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: all .25s ease;
+      z-index: 5;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none; }
+  </style>
 </head>
-
 <body>
+  <div class="lights" id="lights"></div>
+  <canvas id="snow"></canvas>
 
-<section id="intro">
- <div class="subtitle">A LITTLE CHRISTMAS MAGIC</div>
- <h1>Something Special ✨</h1>
- <p class="intro-text">A little surprise is waiting for you...</p>
+  <main class="stage">
+    <div class="badge">🎄 موسم الكريسماس • باقة الشلة</div>
+    <h1 id="title">باقة ورد وثلج إلى الشلة</h1>
+    <p class="subtitle" id="senderLine">من: عمر — لحظات دافئة تليق بصحبتكم</p>
 
- <textarea id="userMessage" placeholder="Write your special message here..."></textarea>
- <input id="personNames" placeholder="Names (separate with commas, up to 6)">
+    <section class="prep-box" id="prepBox">
+      <div class="prep-status" id="prepStatus">لحظة، الباقة والثلج يتجهّزون...</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
 
- <button id="startBtn">START THE MAGIC ✨</button>
- <div id="hint">Turn up your volume for the full experience ♡</div>
-</section>
+    <section class="names-grid hidden" id="namesGrid"></section>
 
-<div id="world"></div>
+    <div class="actions">
+      <button class="btn-primary" id="replayBtn">إعادة التجهيز</button>
+      <button class="btn-gold" id="shareBtn">نسخ رابط الشلة</button>
+      <button class="btn-ghost" id="editBtn">تعديل الأسماء</button>
+    </div>
 
-<div id="topLabel">MERRY CHRISTMAS ✦</div>
+    <div class="editor" id="editor">
+      <input id="senderInput" placeholder="اسم المرسل (مثال: عمر)" />
+      <input id="namesInput" placeholder="أسماء الشلة مفصولة بفاصلة" />
+      <button class="btn-gold" id="saveBtn">حفظ وتحديث البطاقة</button>
+    </div>
+  </main>
 
-<div id="messageScene">
- <div class="subtitle">A MESSAGE FROM THE HEART</div>
- <div id="messageWord"></div>
- <div id="fullMessage"></div>
-</div>
+  <div class="toast" id="toast">تم نسخ الرابط</div>
 
-<div id="names"></div>
-<div id="flash"></div>
-<button id="replay">REPLAY ↻</button>
+  <script>
+    const defaultSender = "عمر";
+    const defaultNames = ["عمر", "شداد", "عبود", "بشير", "مجتبى", "سعد"];
+    const notes = [
+      "دفء الشتاء يبدأ بصحبتك",
+      "سنة مليئة بالخير والضحكة",
+      "وردة حمراء على حافة الثلج",
+      "أطيب أخوة في كل موسم",
+      "نجمة كريسماس باسمك",
+      "سلام وراحة بال دائمة"
+    ];
 
-<audio id="music" src="christmas-song.mp3" preload="auto"></audio>
+    const params = new URLSearchParams(location.search);
+    let sender = (params.get("from") || defaultSender).trim();
+    let names = (params.get("names") || defaultNames.join(","))
+      .split(",")
+      .map(s => s.trim())
+      .filter(Boolean);
 
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    const lightsEl = document.getElementById("lights");
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("span");
+      b.className = "bulb";
+      lightsEl.appendChild(b);
+    }
 
-const world=document.getElementById("world");
-const intro=document.getElementById("intro");
-const music=document.getElementById("music");
-const messageScene=document.getElementById("messageScene");
-const messageWord=document.getElementById("messageWord");
-const fullMessage=document.getElementById("fullMessage");
-const flash=document.getElementById("flash");
+    const prepBox = document.getElementById("prepBox");
+    const prepStatus = document.getElementById("prepStatus");
+    const progressFill = document.getElementById("progressFill");
+    const namesGrid = document.getElementById("namesGrid");
+    const senderLine = document.getElementById("senderLine");
+    const toast = document.getElementById("toast");
 
-let started=false, audioContext, analyser, dataArray;
-let bass=0, treeGroup, lights=[], snow;
-let messageTimer=null, messageWords=[];
-let sceneStarted=false;
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + idx * 0.12 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.55);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.6);
+        });
+      } catch (_) {}
+    }
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x050914);
-scene.fog=new THREE.FogExp2(0x050914,.018);
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,150);
-camera.position.set(0,5,13);
+    function runSequence() {
+      senderLine.textContent = `من: ${sender} — لحظات دافئة تليق بصحبتكم`;
+      prepBox.classList.remove("hidden");
+      namesGrid.classList.add("hidden");
+      namesGrid.innerHTML = "";
+      progressFill.style.width = "0%";
 
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.35;
-world.appendChild(renderer.domElement);
+      const steps = [
+        { p: 30, text: "نقطف الورد الأحمر..." },
+        { p: 68, text: "نضيف لمسة الثلج والأنوار..." },
+        { p: 100, text: "اكتملت الباقة!" }
+      ];
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.enablePan=false;
-controls.minDistance=8;
-controls.maxDistance=20;
-controls.maxPolarAngle=Math.PI/2;
+      steps.forEach((step, i) => {
+        setTimeout(() => {
+          progressFill.style.width = step.p + "%";
+          prepStatus.textContent = step.text;
+        }, i * 500);
+      });
 
-scene.add(new THREE.AmbientLight(0x8294bb,1.3));
+      setTimeout(() => {
+        prepBox.classList.add("hidden");
+        namesGrid.classList.remove("hidden");
+        playChime();
 
-const moonLight=new THREE.DirectionalLight(0x9bbcff,2);
-moonLight.position.set(-5,9,5);
-scene.add(moonLight);
+        names.forEach((name, idx) => {
+          const card = document.createElement("div");
+          card.className = "name-card";
+          card.innerHTML = `
+            <span class="rose">🌹❄️</span>
+            <div class="who">${name}</div>
+            <div class="note">${notes[idx % notes.length]}</div>
+          `;
+          card.addEventListener("click", () => {
+            showToast(`تم إرسال تحية كريسماس خاصة إلى ${name} ✨`);
+          });
+          namesGrid.appendChild(card);
+          setTimeout(() => card.classList.add("show"), 90 * idx);
+        });
+      }, 1700);
+    }
 
-const floor=new THREE.Mesh(
- new THREE.CircleGeometry(22,80),
- new THREE.MeshStandardMaterial({color:0x101827,roughness:.9})
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.15;
-scene.add(floor);
+    document.getElementById("replayBtn").addEventListener("click", runSequence);
 
-const groundGlow=new THREE.PointLight(0x4778bb,8,18);
-groundGlow.position.set(0,1,-1);
-scene.add(groundGlow);
+    document.getElementById("editBtn").addEventListener("click", () => {
+      document.getElementById("senderInput").value = sender;
+      document.getElementById("namesInput").value = names.join(", ");
+      document.getElementById("editor").classList.toggle("open");
+    });
 
-// Christmas tree
-treeGroup=new THREE.Group();
-treeGroup.position.y=0;
-scene.add(treeGroup);
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const nextSender = document.getElementById("senderInput").value.trim() || defaultSender;
+      const nextNames = document.getElementById("namesInput").value
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
 
-const greenMaterials=[
- new THREE.MeshStandardMaterial({color:0x07542d,roughness:.8}),
- new THREE.MeshStandardMaterial({color:0x08723b,roughness:.8}),
- new THREE.MeshStandardMaterial({color:0x064526,roughness:.8})
-];
+      if (!nextNames.length) return;
+      sender = nextSender;
+      names = nextNames;
 
-for(let i=0;i<5;i++){
- const h=2.0-i*.23;
- const r=1.75-i*.29;
- const cone=new THREE.Mesh(
-  new THREE.ConeGeometry(r,h,48,1),
-  greenMaterials[i%3]
- );
- cone.position.y=.7+i*.85;
- cone.castShadow=true;
- treeGroup.add(cone);
-}
+      const url = new URL(location.href);
+      url.searchParams.set("from", sender);
+      url.searchParams.set("names", names.join(","));
+      history.replaceState({}, "", url);
 
-// Tree trunk
-const trunk=new THREE.Mesh(
- new THREE.CylinderGeometry(.28,.38,1.1,20),
- new THREE.MeshStandardMaterial({color:0x75421f})
-);
-trunk.position.y=.35;
-treeGroup.add(trunk);
+      document.getElementById("editor").classList.remove("open");
+      runSequence();
+    });
 
-// Tree decorations
-const colors=[0xffd166,0xff4d6d,0x62d6ff,0xe6a8ff,0xffffff];
-for(let i=0;i<85;i++){
- const y=.8+Math.random()*3.9;
- const radius=1.65-(y/5)*1.4;
- const angle=Math.random()*Math.PI*2;
- const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.075+Math.random()*.055,12,12),
-  new THREE.MeshStandardMaterial({
-   color:colors[Math.floor(Math.random()*colors.length)],
-   emissive:colors[Math.floor(Math.random()*colors.length)],
-   emissiveIntensity:.45,
-   metalness:.4,roughness:.25
-  })
- );
- ball.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);
- treeGroup.add(ball);
-}
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = new URL(location.href);
+      url.searchParams.set("from", sender);
+      url.searchParams.set("names", names.join(","));
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        showToast("تم نسخ رابط المشاركة للشلة 🎄");
+      } catch (_) {
+        showToast("انسخ الرابط من شريط العنوان");
+      }
+    });
 
-// Spiral Christmas lights
-const spiralPoints=[];
-for(let i=0;i<500;i++){
- const t=i/499;
- const y=.55+t*4.5;
- const radius=1.72-t*1.4;
- const angle=t*Math.PI*2*5;
- spiralPoints.push(new THREE.Vector3(
-  Math.cos(angle)*radius,y,Math.sin(angle)*radius
- ));
-}
-const spiralGeometry=new THREE.BufferGeometry().setFromPoints(spiralPoints);
-const spiral=new THREE.Line(
- spiralGeometry,
- new THREE.LineBasicMaterial({color:0xffd77a})
-);
-treeGroup.add(spiral);
+    // Snowfall
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
 
-for(let i=0;i<125;i++){
- const t=i/125;
- const y=.6+t*4.4;
- const radius=1.7-t*1.35;
- const angle=t*Math.PI*2*5;
- const bulb=new THREE.Mesh(
-  new THREE.SphereGeometry(.045,8,8),
-  new THREE.MeshBasicMaterial({
-   color:colors[i%colors.length]
-  })
- );
- bulb.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);
- treeGroup.add(bulb);
-}
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+      flakes = Array.from({ length: Math.min(110, Math.floor(innerWidth / 12)) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1,
+        v: Math.random() * 1.1 + 0.4,
+        d: Math.random() * 0.8 - 0.4
+      }));
+    }
+    addEventListener("resize", resize);
+    resize();
 
-// Star
-const star=new THREE.Mesh(
- new THREE.OctahedronGeometry(.38,1),
- new THREE.MeshStandardMaterial({
-  color:0xffd66e,emissive:0xffb52e,emissiveIntensity:2,
-  metalness:.6,roughness:.2
- })
-);
-star.position.y=5.25;
-treeGroup.add(star);
+    (function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.82)";
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+        f.y += f.v;
+        f.x += f.d;
+        if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
+      }
+      requestAnimationFrame(drawSnow);
+    })();
 
-const starLight=new THREE.PointLight(0xffc75e,5,8);
-starLight.position.copy(star.position);
-treeGroup.add(starLight);
-
-// Disco lights
-const discoColors=[0xff1744,0x00d9ff,0xffd000,0xc000ff,0x00ff88,0xff6b00];
-for(let i=0;i<6;i++){
- const light=new THREE.PointLight(discoColors[i],0,13);
- light.position.set(Math.cos(i)*5,2+i%3,Math.sin(i)*5);
- scene.add(light);
- lights.push(light);
-}
-
-// Snow particles
-const snowCount=2600;
-const snowPositions=new Float32Array(snowCount*3);
-const snowSpeeds=[];
-for(let i=0;i<snowCount;i++){
- snowPositions[i*3]=(Math.random()-.5)*24;
- snowPositions[i*3+1]=Math.random()*15;
- snowPositions[i*3+2]=(Math.random()-.5)*22;
- snowSpeeds.push(.012+Math.random()*.035);
-}
-const snowGeometry=new THREE.BufferGeometry();
-snowGeometry.setAttribute("position",new THREE.BufferAttribute(snowPositions,3));
-snow=new THREE.Points(
- snowGeometry,
- new THREE.PointsMaterial({
-  color:0xffffff,size:.055,transparent:true,opacity:.85,
-  sizeAttenuation:true
- })
-);
-scene.add(snow);
-
-// Small stars in the sky
-const starsGeometry=new THREE.BufferGeometry();
-const starPositions=[];
-for(let i=0;i<500;i++){
- starPositions.push(
-  (Math.random()-.5)*60,
-  Math.random()*24,
-  -10-Math.random()*30
- );
-}
-starsGeometry.setAttribute("position",new THREE.Float32BufferAttribute(starPositions,3));
-const skyStars=new THREE.Points(
- starsGeometry,
- new THREE.PointsMaterial({color:0xffe7bd,size:.045})
-);
-scene.add(skyStars);
-
-// Audio analyser
-function setupAudio(){
- audioContext=new (window.AudioContext||window.webkitAudioContext)();
- const source=audioContext.createMediaElementSource(music);
- analyser=audioContext.createAnalyser();
- analyser.fftSize=256;
- analyser.smoothingTimeConstant=.78;
- source.connect(analyser);
- analyser.connect(audioContext.destination);
- dataArray=new Uint8Array(analyser.frequencyBinCount);
-}
-
-function getBass(){
- if(!analyser)return 0;
- analyser.getByteFrequencyData(dataArray);
- let sum=0;
- for(let i=0;i<12;i++)sum+=dataArray[i];
- return Math.min(1,(sum/12)/150);
-}
-
-// Message animation
-function showMessage(text){
- messageWords=text.trim().split(/\s+/).filter(Boolean);
- if(!messageWords.length)messageWords=["Merry","Christmas","❤️"];
-
- messageScene.classList.add("visible");
- fullMessage.classList.remove("show");
- fullMessage.textContent="";
- let index=0;
-
- function nextWord(){
-  if(index>=messageWords.length){
-   messageWord.classList.add("out");
-   setTimeout(()=>{
-    messageWord.textContent="";
-    fullMessage.textContent=messageWords.join(" ");
-    fullMessage.classList.add("show");
-   },400);
-   return;
-  }
-
-  messageWord.classList.add("out");
-  setTimeout(()=>{
-   messageWord.textContent=messageWords[index];
-   messageWord.classList.remove("out");
-   index++;
-
-   // Faster words as the song progresses
-   const delay=music.duration?
-    Math.max(260,Math.min(650,music.duration*1000/(messageWords.length+5))):450;
-   messageTimer=setTimeout(nextWord,delay);
-  },300);
- }
- nextWord();
-}
-
-function startParty(){
- if(started)return;
- started=true;
-
- const message=document.getElementById("userMessage").value ||
-  "Wishing you a Christmas filled with love, happiness and beautiful memories.";
-
- const names=document.getElementById("personNames").value
-  .split(",").map(n=>n.trim()).filter(Boolean).slice(0,6);
-
- document.getElementById("names").textContent=names.join("  ✦  ");
-
- intro.style.opacity="0";
- intro.style.transform="scale(1.08)";
- setTimeout(()=>intro.style.display="none",2000);
-
- world.classList.add("show");
-
- try{
-  setupAudio();
-  audioContext.resume();
- }catch(e){console.log(e)}
-
- music.volume=.85;
- music.currentTime=0;
- music.play().catch(()=>{
-  document.getElementById("hint").textContent="Tap the page once to start the music.";
- });
-
- // Start the message after the music begins
- setTimeout(()=>showMessage(message),1800);
-
- // Reveal tree after the message begins
- setTimeout(()=>{
-  sceneStarted=true;
-  flash.style.opacity=".65";
-  setTimeout(()=>flash.style.opacity="0",350);
- },4500);
-
- setTimeout(()=>{
-  messageScene.classList.remove("visible");
- },Math.max(12000,message.length*180+8000));
-
- document.getElementById("replay").classList.add("show");
-}
-
-document.getElementById("startBtn").addEventListener("click",startParty);
-
-document.getElementById("replay").addEventListener("click",()=>{
- if(messageTimer)clearTimeout(messageTimer);
- music.currentTime=0;
- music.play().catch(()=>{});
- const msg=document.getElementById("userMessage").value ||
- "Wishing you a magical Christmas!";
- showMessage(msg);
- messageScene.classList.add("visible");
-});
-
-// Animation
-const clock=new THREE.Clock();
-
-function animate(){
- requestAnimationFrame(animate);
- const time=clock.getElapsedTime();
-
- bass+=(getBass()-bass)*.18;
-
- // Tree movement and bass shake
- if(sceneStarted){
-  treeGroup.scale.setScalar(1+bass*.055);
-  treeGroup.rotation.y=Math.sin(time*.35)*.045;
-  treeGroup.position.y=Math.sin(time*2)*bass*.09;
- }else{
-  treeGroup.scale.setScalar(1);
- }
-
- star.rotation.y=time*.8;
- star.rotation.z=Math.sin(time)*.12;
- star.scale.setScalar(1+bass*.22);
-
- // Disco lighting
- lights.forEach((light,i)=>{
-  const a=time*(.5+i*.08)+i*Math.PI/3;
-  light.position.set(Math.cos(a)*5,1.5+(i%3)*1.3,Math.sin(a)*5);
-  light.intensity=sceneStarted?(3+bass*12):0;
- });
-
- // Snow falling
- const positions=snow.geometry.attributes.position.array;
- for(let i=0;i<snowCount;i++){
-  positions[i*3+1]-=snowSpeeds[i]*(1+bass*2);
-  positions[i*3]+=Math.sin(time+i)*.002;
-  if(positions[i*3+1]<0){
-   positions[i*3+1]=15;
-   positions[i*3]=(Math.random()-.5)*24;
-  }
- }
- snow.geometry.attributes.position.needsUpdate=true;
-
- // Camera bass shake
- if(sceneStarted){
-  camera.position.x=Math.sin(time*18)*bass*.12;
-  camera.position.y=5+Math.cos(time*16)*bass*.1;
- }
-
- // Lighting pulses
- starLight.intensity=5+bass*8;
- groundGlow.intensity=sceneStarted?8+bass*8:3;
-
- controls.update();
- renderer.render(scene,camera);
-}
-animate();
-
-window.addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-</script>
+    runSequence();
+  </script>
 </body>
 </html>
