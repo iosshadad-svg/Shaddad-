@@ -3,242 +3,201 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Year Surprise ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surprise Bouquet ❤️</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap');
-
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;overflow-x:hidden;
-  background:#080609;color:white;
-  font-family:'Cairo',sans-serif;
-  display:flex;justify-content:center;align-items:center;
+body{margin:0;background:#09050c;color:white;font-family:Arial,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.panel{
+ position:relative;z-index:2;width:min(92%,470px);margin:55px auto;
+ padding:25px;background:#130b18ed;border:1px solid #ff55b5;
+ border-radius:20px;box-shadow:0 0 30px #a90062;text-align:center
 }
-canvas{
-  position:fixed;inset:0;width:100%;height:100%;
-  opacity:.65;z-index:0;
+h1{color:#ff83cb;text-shadow:0 0 15px #ff168d}
+p{color:#eac6dd}
+.entry{display:flex;gap:8px;margin:10px 0}
+input{
+ flex:1;min-width:0;padding:12px;border-radius:9px;
+ border:1px solid #a33b7c;background:#09050c;color:white;font-size:16px
 }
-.scene{
-  position:relative;z-index:2;width:100%;max-width:850px;
-  min-height:100vh;padding:35px 12px 50px;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;
-}
-h1{
-  color:#ff70c8;font-size:clamp(24px,5vw,42px);
-  text-shadow:0 0 12px #ff168d,0 0 30px #ff168d;
-  margin:0 0 5px;animation:flicker 3s infinite;
-}
-.subtitle{color:#ffc7e8;font-size:14px;margin-bottom:25px}
-.bouquet{
-  width:min(95vw,590px);height:460px;position:relative;
-  margin:auto;
-}
-.rose{
-  position:absolute;width:112px;height:145px;
-  display:flex;flex-direction:column;align-items:center;
-  opacity:0;transform:translateY(100px) scale(.3);
-  animation:appear .8s forwards;
-  filter:drop-shadow(0 0 10px #ff168d);
-}
-.rose:nth-child(1){left:8%;top:35%;animation-delay:.5s}
-.rose:nth-child(2){left:27%;top:8%;animation-delay:1s}
-.rose:nth-child(3){left:43%;top:0%;width:135px;z-index:3;animation-delay:1.5s}
-.rose:nth-child(4){right:25%;top:12%;animation-delay:2s}
-.rose:nth-child(5){right:5%;top:36%;animation-delay:2.5s}
-.rose:nth-child(6){left:27%;top:54%;animation-delay:3s}
-.rose:nth-child(7){right:25%;top:55%;animation-delay:3.5s}
-
-.name{
-  background:#090609;border:2px solid #ff9cdb;
-  color:#fff;padding:2px 13px;border-radius:5px;
-  font-size:13px;font-weight:900;white-space:nowrap;
-  box-shadow:0 0 12px #ff168d;margin-bottom:7px;
-}
-.big .name{color:#ffe65a;border-color:#ffe65a;font-size:16px}
-.flower{
-  position:relative;width:78px;height:78px;
-  border-radius:50%;
-  background:
-   radial-gradient(circle at 50% 50%,#ffb6e5 0 10%,transparent 11%),
-   radial-gradient(ellipse at 50% 8%,#ff8bd1 0 24%,transparent 26%),
-   radial-gradient(ellipse at 92% 35%,#ff3ba9 0 24%,transparent 26%),
-   radial-gradient(ellipse at 78% 88%,#e9007d 0 24%,transparent 26%),
-   radial-gradient(ellipse at 20% 88%,#ff55b6 0 24%,transparent 26%),
-   radial-gradient(ellipse at 8% 35%,#ff8bd1 0 24%,transparent 26%),
-   radial-gradient(circle,#b00060,#ff168d);
-  border:2px solid #ffb1df;
-  box-shadow:0 0 12px #ff168d,0 0 25px #f00086,inset 0 0 15px #ffb2dc;
-}
-.face{
-  position:absolute;left:50%;top:48%;
-  transform:translate(-50%,-50%);
-  display:flex;align-items:center;gap:10px;
-  color:#210015;font-size:18px;font-weight:900;
-  text-shadow:0 0 2px white;
-}
-.mouth{font-size:17px;margin-top:13px}
-.glasses{
-  position:absolute;top:24px;left:50%;
-  transform:translateX(-50%);font-size:21px;
-}
-.stem{
-  width:5px;height:55px;background:linear-gradient(#63ff9d,#087a46);
-  box-shadow:0 0 8px #00ff83;border-radius:8px;
-}
-.leaf{
-  position:absolute;width:25px;height:12px;
-  background:#16bd68;border-radius:100% 0 100% 0;
-  top:105px;left:57px;transform:rotate(-25deg);
-}
-.wrapper{
-  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-  width:300px;height:125px;
-  background:linear-gradient(120deg,#301027,#9c185c,#3c0a2a);
-  clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);
-  border:2px solid #ff80c9;
-  box-shadow:0 0 25px #ff168d;
-}
-.ribbon{
-  position:absolute;bottom:55px;left:50%;transform:translateX(-50%);
-  width:48px;height:35px;border:7px solid #ffb5e0;
-  border-radius:50%;z-index:5;
-  box-shadow:0 0 12px #ff168d;
-}
-.ribbon:after{
-  content:'';position:absolute;left:25px;top:-7px;
-  width:40px;height:35px;border:7px solid #ffb5e0;
-  border-radius:50%;
-}
-.message{
-  margin-top:12px;color:#fff;font-size:clamp(16px,3vw,23px);
-  text-shadow:0 0 12px #ff168d;
-  animation:glow 2s infinite alternate;
-}
+.remove{background:#6b123f;color:white;border:0;border-radius:9px;padding:0 13px}
 button{
-  margin-top:20px;padding:12px 25px;border:1px solid #ff8bce;
-  border-radius:30px;background:#4b0b34;color:white;
-  font-family:inherit;font-size:15px;cursor:pointer;
-  box-shadow:0 0 18px #ff168d;
+ border:0;border-radius:25px;padding:12px 20px;
+ background:#b01870;color:white;font-size:15px;cursor:pointer;margin:8px
 }
-button:hover{background:#a00062;transform:scale(1.05)}
-@keyframes appear{
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes glow{
-  from{text-shadow:0 0 5px #ff168d}
-  to{text-shadow:0 0 20px #ff168d,0 0 35px #ff168d}
-}
-@keyframes flicker{50%{opacity:.8}}
-@media(max-width:500px){
- .bouquet{height:390px;transform:scale(.85);transform-origin:top center;margin-bottom:-45px}
- .rose{width:90px}
- .flower{width:65px;height:65px}
- .rose:nth-child(3){width:110px}
- .wrapper{width:260px}
-}
+button:disabled{opacity:.35}
+#app{display:none}
+#stage{position:relative;z-index:2;text-align:center;padding:25px 8px}
+#art{width:100%;max-width:650px;height:auto}
+#music{background:#260d24;border:1px solid #ff55b5}
 </style>
 </head>
 <body>
 <canvas id="matrix"></canvas>
 
-<main class="scene">
+<section class="panel" id="setup">
+ <h1>🌹 باقة الأصدقاء 🌹</h1>
+ <p>اختار أسماء الأشخاص اللي تريد تهديهم المفاجأة</p>
+ <div id="entries"></div>
+ <button id="add">＋ إضافة اسم</button>
+ <p id="counter">0 / 6 أشخاص</p>
+ <p>اختار صاحب الوردة الرئيسية ⭐</p>
+ <select id="main" style="width:100%;padding:12px;background:#09050c;color:white;border:1px solid #a33b7c;border-radius:9px">
+  <option value="">بدون اسم مميز</option>
+ </select>
+ <button id="create">🎁 اصنع المفاجأة</button>
+</section>
+
+<section id="app">
+ <div id="stage">
   <h1>HAPPY NEW YEAR ❤️</h1>
-  <div class="subtitle">A special surprise for special people ✨</div>
+  <p>THE CRAZY BOUQUET</p>
+  <canvas id="art" width="650" height="650"></canvas>
+  <h2 style="color:#ff91d2">سنة جديدة حلوة عليكم ❤️</h2>
+  <p>وتبقون أحلى وردات 😂</p>
+  <button id="music">🎵 شغّل الأغنية</button>
+  <button onclick="location.reload()">↩️ تغيير الأسماء</button>
+ </div>
+</section>
 
-  <div class="bouquet">
-    <div class="wrapper"></div>
-    <div class="ribbon"></div>
-
-    <div class="rose">
-      <div class="name">بشير</div>
-      <div class="flower"><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose">
-      <div class="name">شداد</div>
-      <div class="flower"><div class="glasses">🕶️</div><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose big">
-      <div class="name">عمر ⭐</div>
-      <div class="flower">
-        <div class="glasses">🕶️</div>
-        <div class="face">• •<span class="mouth">ᴗ</span></div>
-      </div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose">
-      <div class="name">عبود</div>
-      <div class="flower"><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose">
-      <div class="name">مجتبى</div>
-      <div class="flower"><div class="glasses">🕶️</div><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose">
-      <div class="name">سعد</div>
-      <div class="flower"><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-
-    <div class="rose">
-      <div class="name">سعد</div>
-      <div class="flower"><div class="face">• •<span class="mouth">ᴗ</span></div></div>
-      <div class="stem"></div><div class="leaf"></div>
-    </div>
-  </div>
-
-  <div class="message">سنة جديدة حلوة عليكم ❤️🎄<br>وتبقون أحلى وردات 😂</div>
-  <button id="musicBtn">🎵 شغّل المفاجأة</button>
-  <audio id="song" src="christmas-song.mp3" loop></audio>
-</main>
+<audio id="song" src="christmas-song.mp3" loop></audio>
 
 <script>
-// Matrix background
-const canvas=document.getElementById('matrix');
-const ctx=canvas.getContext('2d');
-let w,h,columns,drops;
-function resize(){
-  w=canvas.width=innerWidth;
-  h=canvas.height=innerHeight;
-  columns=Math.floor(w/18);
-  drops=Array(columns).fill(1);
-}
-resize();addEventListener('resize',resize);
-const chars="01アイウエオカキクケコ#$%&";
-function draw(){
-  ctx.fillStyle="rgba(8,6,9,.12)";
-  ctx.fillRect(0,0,w,h);
-  ctx.fillStyle="#ff399f";
-  ctx.font="15px monospace";
-  drops.forEach((y,i)=>{
-    ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,y*18);
-    if(y*18>h&&Math.random()>.975)drops[i]=0;
-    drops[i]++;
-  });
-}
-setInterval(draw,45);
+const entries=document.getElementById("entries");
+const add=document.getElementById("add");
+const main=document.getElementById("main");
+const counter=document.getElementById("counter");
+let names=[];
 
-// Music button
-const song=document.getElementById('song');
-const btn=document.getElementById('musicBtn');
-btn.addEventListener('click',async()=>{
-  if(song.paused){
-    try{await song.play();btn.textContent="⏸️ إيقاف الموسيقى";}
-    catch(e){btn.textContent="تعذر تشغيل الموسيقى";}
-  }else{
-    song.pause();btn.textContent="🎵 شغّل المفاجأة";
+function update(){
+ names=[...entries.querySelectorAll("input")].map(i=>i.value.trim());
+ counter.textContent=names.filter(Boolean).length+" / 6 أشخاص";
+ main.innerHTML='<option value="">بدون اسم مميز</option>';
+ names.forEach(n=>{
+  if(n)main.add(new Option(n,n));
+ });
+ add.disabled=entries.children.length>=6;
+}
+function addInput(value=""){
+ if(entries.children.length>=6)return;
+ const row=document.createElement("div");row.className="entry";
+ const input=document.createElement("input");
+ input.placeholder="اكتب الاسم...";
+ input.maxLength=18;input.value=value;
+ input.oninput=update;
+ const del=document.createElement("button");
+ del.className="remove";del.textContent="×";
+ del.onclick=()=>{row.remove();update()};
+ row.append(input,del);entries.append(row);update();
+}
+add.onclick=()=>addInput();
+addInput();
+
+document.getElementById("create").onclick=()=>{
+ const chosen=[...entries.querySelectorAll("input")]
+ .map(i=>i.value.trim()).filter(Boolean);
+ if(!chosen.length){alert("اكتب اسم واحد على الأقل ❤️");return}
+ if(new Set(chosen).size!==chosen.length){
+  alert("لا تكرر نفس الاسم ❤️");return;
+ }
+ if(chosen.length>6)return;
+ const special=main.value;
+ document.getElementById("setup").style.display="none";
+ document.getElementById("app").style.display="block";
+ startBouquet(chosen,special);
+};
+
+const bg=document.getElementById("matrix");
+const b=bg.getContext("2d");
+let drops=[];
+function resize(){
+ bg.width=innerWidth;bg.height=innerHeight;
+ drops=Array(Math.ceil(innerWidth/18)).fill(0);
+}
+resize();onresize=resize;
+function rain(){
+ b.fillStyle="rgba(9,5,12,.16)";
+ b.fillRect(0,0,bg.width,bg.height);
+ b.fillStyle="#ff369e";b.font="14px monospace";
+ drops.forEach((y,i)=>{
+  b.fillText("01アイウ",i*18,y*18);
+  if(y*18>bg.height&&Math.random()>.97)drops[i]=0;
+  drops[i]++;
+ });
+ requestAnimationFrame(rain);
+}
+rain();
+
+function startBouquet(names,special){
+ const c=document.getElementById("art");
+ const x=c.getContext("2d");
+ let frame=0;
+ const positions=[
+  [115,340],[205,245],[325,190],[445,245],[535,340],[325,370]
+ ];
+ function flower(cx,cy,index,big){
+  const s=big?12:9;
+  const colors=["#ff8bd1","#ff42ad","#ed087f","#bd0067"];
+  for(let j=0;j<12;j++){
+   let a=j*Math.PI/6;
+   x.fillStyle=colors[(j+index)%4];
+   x.fillRect(cx+Math.cos(a)*s*2.2-s,cy+Math.sin(a)*s*2.2-s,s*2,s*2);
   }
-});
+  x.fillStyle="#ffb9df";x.fillRect(cx-s,cy-s,s*2,s*2);
+  if(index%3===1){
+   x.fillStyle="#ffde43";
+   x.fillRect(cx-17,cy-6,13,10);x.fillRect(cx+4,cy-6,13,10);
+   x.fillRect(cx-5,cy-3,10,4);
+  }else{
+   x.fillStyle="#280019";
+   x.fillRect(cx-13,cy-4,5,7);x.fillRect(cx+8,cy-4,5,7);
+  }
+  x.fillStyle="#310019";x.fillRect(cx-5,cy+12,11,3);
+  x.fillStyle="#138447";x.fillRect(cx-2,cy+32,4,65);
+  x.fillStyle="#21c76a";x.fillRect(cx-23,cy+53,22,8);
+ }
+ function draw(){
+  frame++;
+  x.clearRect(0,0,650,650);
+  let grad=x.createLinearGradient(0,0,650,650);
+  grad.addColorStop(0,"#100817");grad.addColorStop(1,"#24071c");
+  x.fillStyle=grad;x.fillRect(0,0,650,650);
+  // bouquet wrapping
+  x.fillStyle="#651344";
+  x.beginPath();x.moveTo(100,390);x.lineTo(550,390);
+  x.lineTo(475,620);x.lineTo(175,620);x.closePath();x.fill();
+  x.strokeStyle="#ff75c7";x.lineWidth=3;x.stroke();
+  names.forEach((n,i)=>{
+   let pos=positions[i],isMain=n===special;
+   let delay=i*25;
+   let p=Math.min(1,Math.max(0,(frame-delay)/30));
+   if(p<=0)return;
+   x.save();x.globalAlpha=p;
+   x.translate(pos[0],pos[1]+(1-p)*80);
+   x.scale(p,p);
+   flower(0,0,i,isMain);
+   x.font="bold "+(isMain?17:14)+"px Arial";
+   let w=x.measureText(n).width+24;
+   x.fillStyle=isMain?"#ffe15a":"#ff9bd7";
+   x.fillRect(-w/2,-62,w,29);
+   x.fillStyle="#100914";
+   x.fillRect(-w/2+2,-60,w-4,25);
+   x.fillStyle=isMain?"#ffe15a":"white";
+   x.textAlign="center";x.fillText(n,0,-42);
+   x.restore();
+  });
+  if(frame<300)requestAnimationFrame(draw);
+ }
+ draw();
+}
+document.getElementById("music").onclick=async()=>{
+ const s=document.getElementById("song");
+ if(s.paused){
+  try{await s.play();document.getElementById("music").textContent="⏸ إيقاف الأغنية"}
+  catch(e){alert("تأكد أن ملف الأغنية موجود بجانب index.html")}
+ }else{s.pause();document.getElementById("music").textContent="🎵 شغّل الأغنية"}
+};
 </script>
 </body>
 </html>
