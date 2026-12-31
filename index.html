@@ -1,567 +1,83 @@
 
-<!DOCTYPE html>
-<html lang="ar">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas Wonderland 3D</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;
- background:#06151b;color:white;
- font-family:Arial,sans-serif;
-}
-canvas{display:block}
-#intro{
- position:fixed;inset:0;z-index:10;
- display:grid;place-items:center;
- padding:18px;
- background:
- radial-gradient(ellipse at 50% 35%,#225642 0%,#102e2b 40%,#06151b 100%);
-}
-.panel{
- width:min(480px,95vw);
- max-height:95vh;overflow:auto;
- padding:28px;
- text-align:center;
- border:1px solid #d9b65e;
- border-radius:25px;
- background:linear-gradient(145deg,#102b2b,#071719);
- box-shadow:0 0 65px #e5b84a35, inset 0 0 25px #ffffff08;
-}
-.logo{font-size:58px;filter:drop-shadow(0 0 15px #ffd66b)}
-h1{font-size:29px;color:#ffdc8b;margin:8px 0}
-.sub{font-size:13px;color:#b8d5c7;line-height:1.7}
-.section{
- text-align:right;color:#f1ce78;
- font-size:14px;margin:16px 0 7px
-}
-input,textarea{
- width:100%;margin:5px 0;padding:12px;
- background:#0b2023;color:white;
- border:1px solid #997b43;border-radius:10px;
- font-size:15px;outline:none
-}
-textarea{height:85px;resize:vertical}
-input:focus,textarea:focus{border-color:#ffdb82}
-button{
- border:0;border-radius:12px;padding:13px 23px;
- background:linear-gradient(135deg,#ffe18a,#bd8135);
- color:#19231c;font-weight:bold;font-size:15px;
- cursor:pointer
-}
-button:active{transform:scale(.97)}
-#start{width:100%;margin-top:17px;font-size:17px}
-.top{
- position:fixed;top:15px;z-index:5;
- display:none
-}
-#music{right:15px}
-#share{left:15px}
-#banner{
- display:none;position:fixed;z-index:5;
- top:75px;left:50%;transform:translateX(-50%);
- width:min(600px,88vw);
- padding:15px 20px;text-align:center;
- color:#ffe8aa;font-size:19px;
- border:1px solid #e9c66c;border-radius:16px;
- background:#08251edc;
- box-shadow:0 0 30px #e4bd5233;
- backdrop-filter:blur(10px);
-}
-#hint{
- display:none;position:fixed;bottom:14px;left:50%;
- transform:translateX(-50%);z-index:4;
- padding:9px 15px;border-radius:20px;
- color:#e4e9dc;background:#061c19c9;
- font-size:12px;white-space:nowrap;
-}
-#notice{
- display:none;position:fixed;z-index:20;
- bottom:50px;left:50%;transform:translateX(-50%);
- padding:12px 18px;background:#102b25;
- border:1px solid #d9b65e;border-radius:12px;
- font-size:13px;text-align:center;
-}
-</style>
-</head>
-<body>
+// Character click greeting system
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
 
-<div id="intro">
- <div class="panel">
-  <div class="logo">🎄</div>
-  <h1>Christmas Wonderland</h1>
-  <div class="sub">Your own magical Christmas world</div>
-
-  <div class="section">🎅 أسماء المشاركين (لحد 6 أشخاص)</div>
-  <div id="fields"></div>
-
-  <div class="section">💌 معايدتك الخاصة</div>
-  <textarea id="greeting" maxlength="180"
-   placeholder="اكتب معايدتك هنا..."></textarea>
-
-  <button id="start">✨ ابدأ الحفلة</button>
-  <div class="sub" style="margin-top:12px">
-   اكتب الأسماء والمعايدة واضغط بدء المفاجأة
-  </div>
- </div>
-</div>
-
-<button class="top" id="music">🔊 الموسيقى</button>
-<button class="top" id="share">🔗 مشاركة</button>
-<div id="banner"></div>
-<div id="hint">اسحب لتدوير العالم ثلاثي الأبعاد</div>
-<div id="notice"></div>
-
-<audio id="audio" loop>
- <source src="christmas-song.mp3" type="audio/mpeg">
-</audio>
-
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-const $=id=>document.getElementById(id);
-const palette=[
- 0xffd65a,0xf13e56,0x52d9ff,
- 0x65e69b,0xc58aff,0xffffff
+const greetingMessages = [
+ "🎄 Merry Christmas! Wishing you endless happiness!",
+ "🎅 Ho Ho Ho! May your year be full of magic!",
+ "🎁 Sending you love, joy and beautiful memories!",
+ "✨ May all your wishes come true!",
+ "❤️ Happy New Year! Stay happy and blessed!",
+ "🥳 Let the celebrations begin!"
 ];
 
-let scene,camera,renderer,clock;
-let dancers=[],snow,tree,star;
-let angle=0,targetAngle=0;
-let camHeight=6,targetHeight=6;
-let dragging=false,lastX=0,lastY=0;
-let started=false,partyNames=[],partyGreeting='';
-let noticeTimer;
+const popup = document.createElement('div');
+popup.style.cssText = `
+ position:fixed;
+ top:50%;left:50%;
+ transform:translate(-50%,-50%) scale(.7);
+ z-index:30;
+ display:none;
+ width:min(390px,85vw);
+ padding:30px 22px;
+ text-align:center;
+ color:#ffe6a1;
+ font-size:21px;
+ line-height:1.7;
+ border:2px solid #f2cd76;
+ border-radius:22px;
+ background:linear-gradient(145deg,#123c2d,#071b20);
+ box-shadow:0 0 55px #e9bd5b88;
+ transition:transform .25s ease,opacity .25s ease;
+`;
+document.body.appendChild(popup);
 
-for(let i=1;i<=6;i++){
- const input=document.createElement('input');
- input.placeholder='اسم المشارك '+i;
- input.maxLength=18;
- input.id='name'+i;
- $('fields').appendChild(input);
+const closePopup=document.createElement('button');
+closePopup.textContent='✨ Close';
+closePopup.style.cssText='margin-top:15px';
+closePopup.onclick=()=>{
+ popup.style.display='none';
+};
+popup.appendChild(closePopup);
+
+function showGreeting(name){
+ const messages=[
+  `🎄 Merry Christmas, ${name}! Wishing you a magical year!`,
+  `❤️ ${name}, may your days be filled with love and happiness!`,
+  `🎅 Ho Ho Ho! Santa sends special wishes to ${name}!`,
+  `✨ ${name}, may all your dreams come true!`,
+  `🎁 Happy New Year, ${name}!`
+ ];
+ popup.firstChild?.remove();
+ const text=document.createElement('div');
+ text.textContent=messages[
+  Math.floor(Math.random()*messages.length)
+ ];
+ popup.insertBefore(text,closePopup);
+ popup.style.display='block';
+ popup.style.transform='translate(-50%,-50%) scale(1)';
 }
 
-function showNotice(text){
- $('notice').textContent=text;
- $('notice').style.display='block';
- clearTimeout(noticeTimer);
- noticeTimer=setTimeout(()=>$('notice').style.display='none',3000);
-}
-
-function mat(color,rough=.55,metal=0){
- return new THREE.MeshStandardMaterial({
-  color,roughness:rough,metalness:metal
+const clickableMeshes=[];
+dancers.forEach((d,i)=>{
+ d.group.traverse(obj=>{
+  if(obj.isMesh)clickableMeshes.push({mesh:obj,dancer:d,index:i});
  });
-}
-
-function cube(parent,w,h,d,color,x,y,z){
- const m=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),mat(color)
- );
- m.position.set(x,y,z);
- m.castShadow=true;
- m.receiveShadow=true;
- parent.add(m);
- return m;
-}
-
-function ball(parent,r,color,x,y,z){
- const m=new THREE.Mesh(
-  new THREE.SphereGeometry(r,18,18),mat(color,.3)
- );
- m.position.set(x,y,z);
- m.castShadow=true;
- parent.add(m);
- return m;
-}
-
-function labelSprite(text){
- const c=document.createElement('canvas');
- c.width=512;c.height=128;
- const ctx=c.getContext('2d');
- ctx.font='bold 55px Arial';
- ctx.textAlign='center';
- ctx.textBaseline='middle';
- ctx.shadowColor='#ffe19a';
- ctx.shadowBlur=18;
- ctx.fillStyle='#fff1c1';
- ctx.fillText(text,256,64,480);
- const texture=new THREE.CanvasTexture(c);
- const s=new THREE.Sprite(
-  new THREE.SpriteMaterial({map:texture,transparent:true})
- );
- s.scale.set(2.1,.53,1);
- return s;
-}
-
-function setup(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x071b20);
- scene.fog=new THREE.FogExp2(0x071b20,.017);
-
- camera=new THREE.PerspectiveCamera(
-  50,innerWidth/innerHeight,.1,100
- );
- camera.position.set(0,6,17);
- camera.lookAt(0,3,0);
-
- renderer=new THREE.WebGLRenderer({
-  antialias:true,powerPreference:'high-performance'
- });
- renderer.setSize(innerWidth,innerHeight);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.25;
- document.body.appendChild(renderer.domElement);
-
- scene.add(new THREE.HemisphereLight(0xc9e9ff,0x17412e,2));
-
- const key=new THREE.DirectionalLight(0xffe4b4,3);
- key.position.set(-7,12,8);
- key.castShadow=true;
- scene.add(key);
-
- const ground=new THREE.Mesh(
-  new THREE.CircleGeometry(17,80),
-  mat(0x143c30,.9)
- );
- ground.rotation.x=-Math.PI/2;
- ground.position.y=-.15;
- ground.receiveShadow=true;
- scene.add(ground);
-
- createTree();
- createEnvironment();
- createGifts();
- createSnow();
-}
-
-function createTree(){
- tree=new THREE.Group();
- scene.add(tree);
-
- for(let i=0;i<5;i++){
-  const cone=new THREE.Mesh(
-   new THREE.ConeGeometry(3.15-i*.53,2.05,48),
-   mat(0x08723d,.85)
-  );
-  cone.position.y=.95+i*1.15;
-  cone.castShadow=true;
-  tree.add(cone);
- }
-
- cube(tree,.8,1.4,.8,0x70421d,0,.5,0);
-
- // Tree ornaments
- for(let i=0;i<115;i++){
-  const y=.65+Math.random()*5.6;
-  const r=(3.05-y*.38)*(.75+Math.random()*.2);
-  const a=Math.random()*Math.PI*2;
-  const color=palette[i%palette.length];
-  const o=ball(tree,.075,color,
-   Math.cos(a)*r,y,Math.sin(a)*r);
-  o.material.emissive=new THREE.Color(color);
-  o.material.emissiveIntensity=.7;
- }
-
- // Spiral light
- const points=[];
- for(let i=0;i<250;i++){
-  const y=.35+i/250*6.1;
-  const r=(3-y*.38)*1.03;
-  const a=i*.15;
-  points.push(new THREE.Vector3(
-   Math.cos(a)*r,y,Math.sin(a)*r
-  ));
- }
- const spiral=new THREE.Mesh(
-  new THREE.TubeGeometry(
-   new THREE.CatmullRomCurve3(points),250,.027,6,false
-  ),
-  new THREE.MeshBasicMaterial({color:0xffd75e})
- );
- tree.add(spiral);
-
- star=new THREE.Mesh(
-  new THREE.OctahedronGeometry(.48,1),
-  new THREE.MeshStandardMaterial({
-   color:0xffe18a,emissive:0xffb72e,
-   emissiveIntensity:2.2
-  })
- );
- star.position.y=7.1;
- tree.add(star);
-}
-
-function createEnvironment(){
- // Light strings overhead
- for(let row=0;row<3;row++){
-  const pts=[];
-  for(let i=0;i<=40;i++){
-   const x=-12+i*.6;
-   const z=-7+row*7;
-   const y=9+Math.sin(i*.19+row)*.45;
-   pts.push(new THREE.Vector3(x,y,z));
-  }
-  const wire=new THREE.Mesh(
-   new THREE.TubeGeometry(
-    new THREE.CatmullRomCurve3(pts),100,.025,5,false
-   ),mat(0x987b47)
-  );
-  scene.add(wire);
-
-  for(let i=0;i<20;i++){
-   const x=-11.7+i*1.2;
-   const z=-7+row*7;
-   const y=9+Math.sin(i*.38+row)*.45;
-   const color=palette[(i+row)%palette.length];
-   const bulb=ball(scene,.12,color,x,y,z);
-   bulb.material.emissive=new THREE.Color(color);
-   bulb.material.emissiveIntensity=2;
-   const lamp=new THREE.PointLight(color,2.5,3.5);
-   lamp.position.copy(bulb.position);
-   scene.add(lamp);
-  }
- }
-
- // Side hanging lights
- for(const side of [-1,1]){
-  for(let i=0;i<9;i++){
-   const x=side*10,z=-7+i*1.7;
-   const pts=[
-    new THREE.Vector3(x,8,z),
-    new THREE.Vector3(x,5.5,z),
-    new THREE.Vector3(x,3,z)
-   ];
-   scene.add(new THREE.Mesh(
-    new THREE.TubeGeometry(
-     new THREE.CatmullRomCurve3(pts),20,.02,5,false
-    ),mat(0xc7a052)
-   ));
-   for(let j=0;j<3;j++){
-    const color=palette[(i+j)%palette.length];
-    const bulb=ball(scene,.1,color,x,8-j*2.5,z);
-    bulb.material.emissive=new THREE.Color(color);
-    bulb.material.emissiveIntensity=1.8;
-   }
-  }
- }
-}
-
-function createGifts(){
- const colors=[0xc93245,0x23864f,0xdab94e,0x345fa8];
- for(let i=0;i<22;i++){
-  const a=Math.random()*Math.PI*2;
-  const r=3.8+Math.random()*5;
-  const size=.35+Math.random()*.45;
-  const g=new THREE.Group();
-  g.position.set(Math.cos(a)*r,size/2,Math.sin(a)*r);
-  scene.add(g);
-  cube(g,size,size,size,colors[i%4],0,0,0);
-  cube(g,size+.03,.07,.09,0xffe18a,0,0,0);
-  cube(g,.09,size+.03,size+.03,0xffe18a,0,0,0);
-  ball(g,.1,0xffe18a,0,size/2+.1,0);
- }
-}
-
-function createSnow(){
- const geo=new THREE.BufferGeometry();
- const p=[];
- for(let i=0;i<1600;i++){
-  p.push((Math.random()-.5)*30,
-   Math.random()*15,(Math.random()-.5)*25);
- }
- geo.setAttribute('position',
-  new THREE.Float32BufferAttribute(p,3));
- snow=new THREE.Points(geo,
-  new THREE.PointsMaterial({
-   color:0xffffff,size:.06,transparent:true,opacity:.8
-  }));
- scene.add(snow);
-}
-
-function createDancer(name,i){
- const group=new THREE.Group();
- const a=i/partyNames.length*Math.PI*2;
- const r=5.5;
- group.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
- group.rotation.y=-a+Math.PI/2;
- scene.add(group);
-
- const body=new THREE.Group();
- group.add(body);
- const shirts=[0xc83243,0x276cb1,0x21864b,
-  0x933b9d,0xd17b25,0x238a91];
- const skin=0xffc38d;
-
- cube(body,.7,.82,.44,shirts[i],0,1.4,0);
- cube(body,.6,.6,.6,skin,0,2.12,0);
- ball(body,.045,0x161616,-.14,2.18,.31);
- ball(body,.045,0x161616,.14,2.18,.31);
-
- cube(body,.68,.17,.68,0xf4f1e8,0,2.5,0);
- const hat=new THREE.Mesh(
-  new THREE.ConeGeometry(.34,.72,24),mat(0xc72c39)
- );
- hat.position.set(0,2.92,0);
- body.add(hat);
- ball(body,.12,0xffffff,.1,3.3,0);
-
- const arms=[];
- for(const side of [-1,1]){
-  const arm=new THREE.Group();
-  arm.position.set(side*.43,1.75,0);
-  body.add(arm);
-  cube(arm,.22,.65,.22,skin,0,-.3,0);
-  ball(arm,.13,skin,0,-.65,0);
-  arms.push(arm);
- }
-
- const legs=[];
- for(const side of [-1,1]){
-  const leg=new THREE.Group();
-  leg.position.set(side*.2,1.02,0);
-  body.add(leg);
-  cube(leg,.26,.63,.27,0x273c60,0,-.3,0);
-  cube(leg,.29,.15,.4,0x15191d,0,-.64,.06);
-  legs.push(leg);
- }
-
- const label=labelSprite(name);
- label.position.set(0,-.25,.2);
- group.add(label);
-
- dancers.push({group,body,arms,legs,phase:i*1.2});
-}
-
-function startParty(){
- if(started)return;
- partyNames=[];
- for(let i=1;i<=6;i++){
-  const v=$('name'+i).value.trim();
-  if(v)partyNames.push(v);
- }
- partyGreeting=$('greeting').value.trim();
-
- if(!partyNames.length){
-  showNotice('اكتب اسم واحد على الأقل 🎄');
-  return;
- }
-
- started=true;
- $('intro').style.display='none';
-
- if(partyGreeting){
-  $('banner').textContent='✨ '+partyGreeting+' ✨';
-  $('banner').style.display='block';
- }
-
- $('music').style.display='block';
- $('share').style.display='block';
- $('hint').style.display='block';
-
- setup();
- partyNames.forEach(createDancer);
- clock=new THREE.Clock();
- animate();
-
- $('audio').play().catch(()=>{
-  showNotice('اضغط زر الموسيقى لتشغيل الصوت');
- });
-}
-
-function animate(){
- requestAnimationFrame(animate);
- const t=clock.getElapsedTime();
-
- tree.rotation.y=Math.sin(t*.25)*.07;
- star.rotation.y=t*1.4;
- star.rotation.z=Math.sin(t)*.1;
-
- dancers.forEach(d=>{
-  const p=t*3.2+d.phase;
-  d.group.position.y=Math.abs(Math.sin(p))*.23;
-  d.body.rotation.z=Math.sin(p)*.1;
-  d.arms[0].rotation.z=Math.sin(p)*.95;
-  d.arms[1].rotation.z=-Math.sin(p)*.95;
-  d.legs[0].rotation.x=Math.sin(p)*.48;
-  d.legs[1].rotation.x=-Math.sin(p)*.48;
- });
-
- const pos=snow.geometry.attributes.position.array;
- for(let i=1;i<pos.length;i+=3){
-  pos[i]-=.035;
-  if(pos[i]<0)pos[i]=15;
- }
- snow.geometry.attributes.position.needsUpdate=true;
-
- angle+=(targetAngle-angle)*.04;
- camHeight+=(targetHeight-camHeight)*.04;
- camera.position.set(
-  Math.sin(angle)*17,camHeight,Math.cos(angle)*17
- );
- camera.lookAt(0,3,0);
- renderer.render(scene,camera);
-}
-
-$('start').addEventListener('click',startParty);
-
-$('music').addEventListener('click',()=>{
- const a=$('audio');
- if(a.paused)a.play().catch(()=>showNotice('تعذر تشغيل الموسيقى'));
- else a.pause();
 });
 
-$('share').addEventListener('click',async()=>{
- const u=new URL(location.href);
- u.searchParams.set('names',partyNames.join('|'));
- u.searchParams.set('message',partyGreeting);
- try{
-  await navigator.clipboard.writeText(u.href);
-  showNotice('تم نسخ الرابط');
- }catch(e){
-  prompt('انسخ الرابط:',u.href);
- }
-});
-
-window.addEventListener('pointerdown',e=>{
+renderer.domElement.addEventListener('click',e=>{
  if(!started)return;
- dragging=true;lastX=e.clientX;lastY=e.clientY;
+ pointer.x=(e.clientX/innerWidth)*2-1;
+ pointer.y=-(e.clientY/innerHeight)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hits=raycaster.intersectObjects(
+  clickableMeshes.map(x=>x.mesh),false
+ );
+ if(hits.length){
+  const item=clickableMeshes.find(
+   x=>x.mesh===hits[0].object
+  );
+  if(item)showGreeting(partyNames[item.index]);
+ }
 });
-window.addEventListener('pointerup',()=>dragging=false);
-window.addEventListener('pointercancel',()=>dragging=false);
-window.addEventListener('pointermove',e=>{
- if(!dragging||!started)return;
- targetAngle+=(e.clientX-lastX)*.006;
- targetHeight=Math.max(3.5,Math.min(9,
-  targetHeight+(e.clientY-lastY)*.02
- ));
- lastX=e.clientX;lastY=e.clientY;
-});
-
-window.addEventListener('resize',()=>{
- if(!renderer)return;
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
-
-// Restore shared party information
-const params=new URLSearchParams(location.search);
-if(params.has('names')){
- const saved=params.get('names').split('|');
- saved.forEach((n,i)=>{
-  if(i<6)$('name'+(i+1)).value=n;
- });
- $('greeting').value=params.get('message')||'';
-}
-</script>
-</body>
-</html>
-
