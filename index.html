@@ -1,584 +1,574 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>باقة بيكسل كود للشلة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --primary: #D9386A;
-      --secondary: #F4B860;
-      --bg: #3D1122;
-      --accent: #FF5E99;
-      --ink: #FFF7FA;
-      --muted: #F3C6D6;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 94, 153, 0.35);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Magic 2026</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
 
-    body {
-      min-height: 100vh;
-      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 50% 10%, rgba(255, 94, 153, 0.25), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(244, 184, 96, 0.16), transparent 42%),
-        linear-gradient(170deg, #57172F 0%, var(--bg) 55%, #1C060E 100%);
-      display: flex;
-      justify-content: center;
-      padding: 16px 12px 48px;
-      overflow-x: hidden;
-    }
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030711;color:white;
+ overflow:hidden;font-family:Cairo,sans-serif
+}
+button{cursor:pointer;font-family:inherit}
+#intro{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
+ background:radial-gradient(ellipse at 50% 80%,#17233b,#080d19 55%,#02040a);
+ transition:opacity 1.8s,transform 1.8s;
+}
+.intro-small{letter-spacing:5px;color:#d5b878;font-size:11px}
+#intro h1{
+ font:italic 600 clamp(40px,7vw,75px) 'Playfair Display';
+ color:#f6dfac;text-shadow:0 0 35px #d7a84b;
+ margin:20px 0 8px
+}
+.intro-sub{color:#bcb9b1;font-size:13px;margin-bottom:22px}
+textarea,input{
+ width:min(440px,90vw);background:#101827;
+ color:white;border:1px solid #8e7448;border-radius:7px;
+ padding:13px;margin:6px;font:13px Cairo;outline:none
+}
+textarea{height:85px;resize:none}
+.start{
+ margin-top:18px;padding:14px 36px;border:0;border-radius:30px;
+ background:linear-gradient(120deg,#f6e5b2,#bc8c3c);
+ color:#17120a;font-weight:800;letter-spacing:2px;
+ box-shadow:0 0 30px #e1bd6b55
+}
+#world{position:fixed;inset:0;opacity:0;transition:opacity 3s}
+#world.show{opacity:1}
+#world canvas{display:block}
+#top{
+ position:fixed;top:20px;left:0;right:0;z-index:3;
+ text-align:center;letter-spacing:5px;color:#e9d5a5;
+ font:11px 'Playfair Display';pointer-events:none
+}
+#lyrics{
+ position:fixed;z-index:8;inset:0;
+ display:flex;justify-content:center;align-items:center;
+ flex-direction:column;text-align:center;
+ pointer-events:none;padding:25px;
+ opacity:0;transition:opacity .7s
+}
+#lyrics.active{opacity:1}
+.lyric-label{
+ font:11px 'Playfair Display';letter-spacing:5px;
+ color:#e9ca83;margin-bottom:28px;
+ text-shadow:0 0 20px #e9b84c
+}
+#lyricLine{
+ direction:rtl;display:flex;justify-content:center;
+ align-items:center;flex-wrap:wrap;gap:8px;
+ max-width:1000px;min-height:100px;
+ font-size:clamp(28px,6.2vw,67px);
+ font-weight:800;line-height:1.8;
+}
+.word{
+ display:inline-block;color:#fff3d6;
+ text-shadow:0 0 12px #e8c16a,0 0 35px #d69c43;
+ opacity:0;filter:blur(12px);
+ transform:translateY(45px) scale(.65) rotateX(-50deg);
+ animation:wordIn .65s cubic-bezier(.16,1,.3,1) forwards;
+}
+.word:nth-child(odd){color:#f7d68e}
+@keyframes wordIn{
+ 0%{opacity:0;filter:blur(15px);transform:translateY(45px) scale(.5) rotateX(-50deg)}
+ 65%{opacity:1;filter:blur(0);transform:translateY(-7px) scale(1.13) rotateX(0)}
+ 100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+#lyricLine.exit .word{
+ animation:wordOut .45s ease forwards
+}
+@keyframes wordOut{
+ to{opacity:0;filter:blur(15px);transform:translateY(-35px) scale(1.3)}
+}
+#lyricLine.big .word{
+ color:#ffe1a0;
+ text-shadow:0 0 18px #ffb52d,0 0 65px #ff8c25;
+}
+#lyricLine.party .word{
+ color:#fff;
+ text-shadow:0 0 15px #fff,0 0 35px #ff3c8a,0 0 65px #00bfff;
+}
+#lyricLine.final .word{
+ font-size:clamp(34px,7vw,78px);
+ color:#ffe4a1;
+ text-shadow:0 0 25px gold,0 0 70px #ffb52d;
+}
+#personalEnd{
+ position:fixed;z-index:9;left:5%;right:5%;top:50%;
+ transform:translateY(-50%);
+ text-align:center;opacity:0;pointer-events:none;
+ transition:opacity 2s;
+}
+#personalEnd.show{opacity:1}
+#personalEnd .heading{
+ font:italic clamp(25px,5vw,48px) 'Playfair Display';
+ color:#ffe5b1;text-shadow:0 0 35px gold
+}
+#personalEnd .message{
+ font-size:clamp(16px,3vw,27px);line-height:2;
+ color:#fff2d8;max-width:850px;margin:20px auto;
+ white-space:pre-wrap
+}
+#names{
+ position:fixed;bottom:20px;left:0;right:0;
+ z-index:4;text-align:center;color:#ffe0a0;
+ text-shadow:0 0 20px gold;font-size:16px;
+ pointer-events:none
+}
+#flash{
+ position:fixed;inset:0;z-index:15;
+ background:white;opacity:0;pointer-events:none
+}
+#replay{
+ position:fixed;bottom:17px;right:15px;z-index:22;
+ background:#101827cc;color:#ffe0a0;
+ border:1px solid #bda16b;border-radius:25px;
+ padding:9px 17px;opacity:0;pointer-events:none
+}
+#replay.show{opacity:1;pointer-events:auto}
+#progress{
+ position:fixed;bottom:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,#ffdf8b,#fff,#ffac32);
+ z-index:25;box-shadow:0 0 15px gold
+}
+@media(max-width:600px){
+ #lyricLine{gap:5px;line-height:1.9}
+ .lyric-label{margin-bottom:16px}
+ #names{font-size:12px}
+}
+</style>
 
-    .app {
-      width: min(1140px, 100%);
-      display: grid;
-      gap: 16px;
-    }
-
-    header {
-      text-align: center;
-      display: grid;
-      gap: 6px;
-      padding: 4px 8px;
-    }
-
-    .tag {
-      justify-self: center;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--secondary);
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(244, 184, 96, 0.35);
-    }
-
-    h1 {
-      font-family: "Cairo", system-ui, sans-serif;
-      font-size: clamp(1.45rem, 3.8vw, 2.3rem);
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: clamp(0.88rem, 2.2vw, 1rem);
-    }
-
-    /* Responsive Layout: Mobile (1 col) -> Desktop/Laptop (2 cols) */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (min-width: 900px) {
-      .layout {
-        grid-template-columns: 1.35fr 0.85fr;
-        gap: 20px;
-      }
-      body {
-        padding: 24px 20px 56px;
-      }
-    }
-
-    .screen-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 94, 153, 0.45);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.52);
-      background: #240813;
-    }
-
-    @media (min-width: 900px) {
-      .screen-card {
-        aspect-ratio: 16 / 10;
-      }
-    }
-
-    canvas#scene {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .hud-top {
-      position: absolute;
-      inset: 12px 12px auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .pill-info {
-      pointer-events: auto;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(28, 6, 14, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-family: "Cairo", sans-serif;
-      font-size: clamp(0.8rem, 2.2vw, 0.9rem);
-      font-weight: 700;
-      color: var(--secondary);
-      backdrop-filter: blur(8px);
-    }
-
-    .eq {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 34px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(28, 6, 14, 0.8);
-      border: 1px solid rgba(255, 94, 153, 0.45);
-      cursor: pointer;
-    }
-
-    .eq i {
-      display: block;
-      width: 4px;
-      height: 8px;
-      border-radius: 3px;
-      background: var(--secondary);
-      transition: height 0.12s ease;
-    }
-
-    .sidebar {
-      display: grid;
-      gap: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px;
-      backdrop-filter: blur(10px);
-    }
-
-    .note-box {
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(28, 6, 14, 0.65);
-      border: 1px solid rgba(244, 184, 96, 0.3);
-      color: var(--ink);
-      font-size: 0.95rem;
-      line-height: 1.65;
-      text-align: center;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-
-    .chip {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(217, 56, 106, 0.24);
-      border: 1px solid rgba(255, 94, 153, 0.48);
-      color: var(--ink);
-      font-family: "Cairo", sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .chip.active {
-      background: var(--secondary);
-      color: #240b14;
-      border-color: var(--secondary);
-    }
-
-    .form {
-      display: grid;
-      gap: 10px;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(24, 5, 12, 0.78);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus { border-color: var(--secondary); }
-
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-family: "Cairo", sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    button:active { transform: scale(0.97); }
-
-    .btn-rose { background: linear-gradient(135deg, var(--accent), var(--primary)); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, var(--secondary), #e0983b); color: #240b14; }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #240813;
-      color: var(--secondary);
-      border: 1px solid var(--secondary);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: "Cairo", sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      opacity: 0;
-      transition: 0.22s ease;
-      pointer-events: none;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
+
 <body>
-  <div class="app">
-    <header>
-      <div class="tag">✨ سنة جديدة • متجاوب للتلفون واللابتوب</div>
-      <h1>باقة بيكسل كود إلى الشلة</h1>
-      <p class="sub" id="subtitle">اضغط على أي اسم أو شغّل النغمة من الأيقونة</p>
-    </header>
 
-    <div class="layout">
-      <section class="screen-card">
-        <canvas id="scene" width="1200" height="750"></canvas>
-        <div class="hud-top">
-          <div class="pill-info" id="activeBadge">إلى: عمر</div>
-          <button class="eq" id="soundBtn" type="button" title="تشغيل/إيقاف نغمة" aria-label="تشغيل أو إيقاف الصوت">
-            <i></i><i></i><i></i><i></i><i></i><i></i>
-          </button>
-        </div>
-      </section>
+<section id="intro">
+ <div class="intro-small">A LITTLE CHRISTMAS MAGIC</div>
+ <h1>Christmas Surprise</h1>
+ <div class="intro-sub">Something beautiful is waiting for you...</div>
+ <textarea id="userMessage" placeholder="اكتب رسالتك الخاصة هنا..."></textarea>
+ <input id="personNames" placeholder="الأسماء (افصل بينها بفاصلة، 6 أشخاص كحد أقصى)">
+ <button class="start" id="startBtn">START THE MAGIC ✨</button>
+ <div style="font-size:10px;color:#777;margin-top:17px">Turn up your volume ♡</div>
+</section>
 
-      <aside class="sidebar">
-        <div class="note-box" id="noteBox">اختر اسماً من الشلة لعرض رسالته.</div>
+<div id="world"></div>
+<div id="top">CHRISTMAS · 2026</div>
 
-        <div class="chips" id="chips"></div>
+<section id="lyrics">
+ <div class="lyric-label">♪ &nbsp; MERRY CHRISTMAS &nbsp; ♪</div>
+ <div id="lyricLine"></div>
+</section>
 
-        <div class="form">
-          <input id="nameInput" type="text" maxlength="18" placeholder="اسم صديق من الشلة" />
-          <input id="noteInput" type="text" maxlength="80" placeholder="رسالة قصيرة له (اختياري)" />
-          <button class="btn-rose" id="addBtn" type="button">إضافة للباقة</button>
-        </div>
+<div id="personalEnd">
+ <div class="heading">A little message for you ♡</div>
+ <div class="message" id="finalMessage"></div>
+</div>
 
-        <div class="actions">
-          <button class="btn-gold" id="shareBtn" type="button">نسخ الرابط</button>
-          <button class="btn-ghost" id="resetBtn" type="button">استعادة الشلة</button>
-        </div>
-      </aside>
-    </div>
-  </div>
+<div id="names"></div>
+<div id="flash"></div>
+<div id="progress"></div>
+<button id="replay">REPLAY ↻</button>
 
-  <div class="toast" id="toast">تم</div>
+<audio id="music" src="christmas-song.mp3" preload="auto"></audio>
 
-  <script>
-    (function () {
-      var defaults = [
-        { name: "عمر", note: "سنة جديدة مليئة بالخير واللمة الحلوة" },
-        { name: "شداد", note: "حضورك دايم يضبط الجو" },
-        { name: "عبود", note: "أيامك كلها ضحك ونجاح" },
-        { name: "بشير", note: "أطيب قلب في الشلة" },
-        { name: "مجتبى", note: "نجمة السنة الجديدة بلا منازع" },
-        { name: "سعد", note: "راحة بال وسلام دائم" }
-      ];
+<script type="module">
+import * as THREE from "three";
 
-      function clone(list) {
-        return list.map(function (x) { return { name: x.name, note: x.note }; });
-      }
+const $=id=>document.getElementById(id);
+const music=$("music");
 
-      function decodeHash() {
-        try {
-          var m = (location.hash || "").match(/data=([^&]+)/);
-          if (!m) return null;
-          var bin = atob(decodeURIComponent(m[1]));
-          var bytes = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          var arr = JSON.parse(new TextDecoder().decode(bytes));
-          if (!Array.isArray(arr)) return null;
-          return arr.filter(function (x) { return x && typeof x.name === "string" && x.name.trim(); });
-        } catch (e) { return null; }
-      }
+const lyrics=[
+ {text:"آني وياك هذا العيد، وكريسمسنا جديد",style:"normal"},
+ {text:"شجرة نجيب يمها شموع، وتضوّي من بعيد",style:"normal"},
+ {text:"راس السنة هالمرة، أسوّي بالفرح",style:"big"},
+ {text:"بابا نويل نجيبه، يرقصلي هجّ",style:"party"},
+ {text:"والدي جي نعلّيه، ونلمّ الجهال",style:"party"},
+ {text:"خلهم يكولون، شعلوها الربع",style:"party"},
+ {text:"نويل ابن بابا، إجه يدك بالطبل",style:"big"},
+ {text:"آها إجه يدك بالطبل",style:"party"},
+ {text:"آه يا كريسمس، يا كريسمس يا حبيبي",style:"final"}
+];
 
-      function encodeHash(list) {
-        try {
-          var bytes = new TextEncoder().encode(JSON.stringify(list));
-          var bin = "";
-          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-          return "#data=" + encodeURIComponent(btoa(bin));
-        } catch (e) { return ""; }
-      }
+// توزيع تقريبي على مدة الأغنية.
+// بعد رفع ملف الصوت نضبط توقيت كل مقطع بالثواني.
+const cuePoints=[0,.105,.215,.325,.435,.545,.655,.765,.875,1];
 
-      var members = decodeHash() || clone(defaults);
-      if (!members.length) members = clone(defaults);
-      var currentIdx = 0;
+let currentLine=-1;
+let started=false;
+let sceneReady=false;
+let analyser=null;
+let audioContext=null;
+let dataArray=null;
+let bass=0;
+let flashPower=0;
+let discoOn=false;
 
-      var chipsEl = document.getElementById("chips");
-      var noteBox = document.getElementById("noteBox");
-      var activeBadge = document.getElementById("activeBadge");
-      var subtitle = document.getElementById("subtitle");
-      var toastEl = document.getElementById("toast");
-      var nameInput = document.getElementById("nameInput");
-      var noteInput = document.getElementById("noteInput");
+function showLyric(index){
+ const box=$("lyricLine");
+ const line=lyrics[index];
+ if(!line)return;
 
-      var toastTimer = null;
-      function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2100);
-      }
+ box.className="";
+ if(line.style==="big")box.classList.add("big");
+ if(line.style==="party")box.classList.add("party");
+ if(line.style==="final")box.classList.add("final");
 
-      function syncHash() {
-        try {
-          var h = encodeHash(members);
-          if (h) location.replace(h);
-        } catch (e) {}
-      }
+ const words=line.text.split(/\s+/);
+ box.innerHTML="";
 
-      function selectMember(idx) {
-        if (!members[idx]) return;
-        currentIdx = idx;
-        var m = members[idx];
-        activeBadge.textContent = "إلى: " + m.name;
-        subtitle.textContent = "باقة الشلة — " + members.length + " أسماء";
-        noteBox.textContent = m.name + ": " + (m.note || "كل عام وأنت بخير");
-        renderChips();
-      }
+ words.forEach((word,i)=>{
+  const span=document.createElement("span");
+  span.className="word";
+  span.textContent=word;
+  span.style.animationDelay=(i*.085)+"s";
+  box.appendChild(span);
+ });
 
-      function renderChips() {
-        chipsEl.innerHTML = "";
-        members.forEach(function (m, i) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "chip" + (i === currentIdx ? " active" : "");
-          b.textContent = m.name;
-          b.onclick = function () { selectMember(i); pulse = 1; };
-          chipsEl.appendChild(b);
-        });
-      }
+ $("lyrics").classList.add("active");
 
-      function addMember() {
-        var n = nameInput.value.trim();
-        var note = noteInput.value.trim() || "سنة خير ونجاح على الشلة";
-        if (!n) return toast("اكتب الاسم أولاً");
-        members.push({ name: n, note: note });
-        nameInput.value = "";
-        noteInput.value = "";
-        currentIdx = members.length - 1;
-        pulse = 1.4;
-        syncHash();
-        selectMember(currentIdx);
-        toast("تمت إضافة " + n);
-      }
+ if(index===5){
+  discoOn=true;
+  triggerFlash(.65);
+ }
+ if(index===6){
+  triggerFlash(.85);
+ }
+ if(index===7){
+  triggerFlash(.7);
+ }
+ if(index===8){
+  discoOn=true;
+  triggerFlash(1);
+ }
+}
 
-      document.getElementById("addBtn").onclick = addMember;
-      nameInput.onkeydown = function (e) { if (e.key === "Enter") addMember(); };
+function triggerFlash(power){
+ flashPower=Math.max(flashPower,power);
+ $("flash").style.transition="none";
+ $("flash").style.opacity=power*.65;
+ setTimeout(()=>{
+  $("flash").style.transition="opacity .7s";
+  $("flash").style.opacity="0";
+ },90);
+}
 
-      document.getElementById("shareBtn").onclick = function () {
-        syncHash();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(location.href).then(function () {
-            toast("تم نسخ رابط الباقة");
-          }).catch(function () { toast("انسخ الرابط من شريط العنوان"); });
-        } else {
-          toast("انسخ الرابط من شريط العنوان");
-        }
-      };
+function updateLyrics(){
+ if(!started||!music.duration||!isFinite(music.duration))return;
 
-      document.getElementById("resetBtn").onclick = function () {
-        members = clone(defaults);
-        currentIdx = 0;
-        syncHash();
-        selectMember(0);
-        toast("تمت استعادة الشلة");
-      };
+ const progress=music.currentTime/music.duration;
+ $("progress").style.width=(progress*100)+"%";
 
-      // Audio chime toggle
-      var audioCtx = null, soundTimer = null, playing = false;
-      var eqBars = Array.prototype.slice.call(document.querySelectorAll("#soundBtn i"));
-      var notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
-      var step = 0;
+ let index=lyrics.length-1;
+ for(let i=0;i<cuePoints.length-1;i++){
+  if(progress>=cuePoints[i]&&progress<cuePoints[i+1]){
+   index=i;break;
+  }
+ }
 
-      function playTone(freq) {
-        try {
-          var Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          var osc = audioCtx.createOscillator();
-          var gain = audioCtx.createGain();
-          osc.type = "triangle";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
-          osc.connect(gain).connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.38);
-        } catch (e) {}
-      }
+ if(index!==currentLine){
+  currentLine=index;
+  showLyric(index);
+ }
 
-      document.getElementById("soundBtn").onclick = function () {
-        playing = !playing;
-        if (playing) {
-          toast("تشغيل النغمة الاحتفالية");
-          soundTimer = setInterval(function () {
-            playTone(notes[step % notes.length]);
-            step++;
-          }, 320);
-        } else {
-          clearInterval(soundTimer);
-          toast("تم إيقاف النغمة");
-        }
-      };
+ if(progress>=.98&&!$("personalEnd").classList.contains("show")){
+  $("lyrics").classList.remove("active");
+  $("personalEnd").classList.add("show");
+ }
+}
 
-      // Pixel bouquet + math/code background
-      var canvas = document.getElementById("scene");
-      var ctx = canvas.getContext("2d");
-      var W = canvas.width, H = canvas.height;
-      var formulas = ["∑ n=1", "e^{iπ}+1=0", "010110", "Δx→0", "λ=2026", "∫ f(x)dx", "∞", "{crew}"];
-      var glyphs = [];
-      for (var i = 0; i < 24; i++) {
-        glyphs.push({
-          text: formulas[i % formulas.length],
-          x: Math.random() * W,
-          y: Math.random() * H,
-          v: 0.45 + Math.random() * 0.85,
-          a: 0.14 + Math.random() * 0.24
-        });
-      }
+music.addEventListener("timeupdate",updateLyrics);
+music.addEventListener("ended",()=>{
+ $("lyrics").classList.remove("active");
+ $("personalEnd").classList.add("show");
+});
 
-      var pulse = 0;
-      var roses = [
-        { dx: -115, dy: -65, face: "^_^" },
-        { dx: 115, dy: -62, face: "o_o" },
-        { dx: -68, dy: -135, face: ">_<" },
-        { dx: 72, dy: -132, face: "^w^" },
-        { dx: 0, dy: -175, face: "*_*" },
-        { dx: 0, dy: -88, face: "^_^" }
-      ];
+function setupAudio(){
+ audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ analyser=audioContext.createAnalyser();
+ analyser.fftSize=256;
+ analyser.smoothingTimeConstant=.72;
+ const source=audioContext.createMediaElementSource(music);
+ source.connect(analyser);
+ analyser.connect(audioContext.destination);
+ dataArray=new Uint8Array(analyser.frequencyBinCount);
+}
 
-      function drawPixelRose(x, y, face, scale) {
-        var s = 10 * scale;
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = "#FF5E99";
-        ctx.fillRect(-3.5 * s, -3 * s, 7 * s, 6 * s);
-        ctx.fillStyle = "#D9386A";
-        ctx.fillRect(-2.5 * s, -2 * s, 5 * s, 4.5 * s);
-        ctx.fillStyle = "#FFF7FA";
-        ctx.font = "700 " + Math.round(16 * scale) + "px 'Cairo', sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(face, 0, 0);
-        ctx.restore();
-      }
+function getBass(){
+ if(!analyser)return 0;
+ analyser.getByteFrequencyData(dataArray);
+ let sum=0;
+ for(let i=0;i<12;i++)sum+=dataArray[i];
+ return Math.min(1,(sum/12)/150);
+}
 
-      function render(t) {
-        ctx.clearRect(0, 0, W, H);
+// THREE.JS SCENE
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050914);
+scene.fog=new THREE.FogExp2(0x050914,.018);
 
-        ctx.font = "600 22px monospace";
-        for (var i = 0; i < glyphs.length; i++) {
-          var g = glyphs[i];
-          ctx.fillStyle = "rgba(244, 184, 96, " + g.a + ")";
-          ctx.fillText(g.text, g.x, g.y);
-          g.y -= g.v;
-          if (g.y < -20) { g.y = H + 20; g.x = Math.random() * W; }
-        }
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+camera.position.set(0,4.6,13);
+camera.lookAt(0,2.6,0);
 
-        var cx = W * 0.5, cy = H * 0.66;
-        var sway = Math.sin((t || 0) * 0.0022) * 8;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+$("world").appendChild(renderer.domElement);
 
-        ctx.strokeStyle = "#52B788";
-        ctx.lineWidth = 10;
-        for (var r = 0; r < roses.length; r++) {
-          ctx.beginPath();
-          ctx.moveTo(cx, cy + 115);
-          ctx.lineTo(cx + roses[r].dx + sway * 0.4, cy + roses[r].dy);
-          ctx.stroke();
-        }
+scene.add(new THREE.HemisphereLight(0xc4d9ff,0x15201a,1.5));
 
-        ctx.fillStyle = "#F4B860";
-        ctx.beginPath();
-        ctx.moveTo(cx - 175, cy - 10);
-        ctx.lineTo(cx + 175, cy - 10);
-        ctx.lineTo(cx + 55, cy + 185);
-        ctx.lineTo(cx - 55, cy + 185);
-        ctx.closePath();
-        ctx.fill();
+const mainLight=new THREE.DirectionalLight(0xffe0a0,2.5);
+mainLight.position.set(-5,9,7);
+scene.add(mainLight);
 
-        var sc = 1 + pulse * 0.14;
-        for (var j = 0; j < roses.length; j++) {
-          var rs = roses[j];
-          drawPixelRose(cx + rs.dx + sway, cy + rs.dy + Math.cos((t || 0) * 0.003 + j) * 4, rs.face, sc);
-        }
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(18,64),
+ new THREE.MeshStandardMaterial({color:0x111b29,roughness:.85})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.15;
+scene.add(floor);
 
-        var active = members[currentIdx];
-        if (active) {
-          ctx.fillStyle = "#240813";
-          ctx.fillRect(cx - 150, cy + 68, 300, 56);
-          ctx.strokeStyle = "#FF5E99";
-          ctx.lineWidth = 3;
-          ctx.strokeRect(cx - 150, cy + 68, 300, 56);
-          ctx.fillStyle = "#FFF7FA";
-          ctx.font = "800 30px 'Cairo', sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(active.name, cx, cy + 97);
-        }
+// TREE
+const tree=new THREE.Group();
+scene.add(tree);
 
-        for (var b = 0; b < eqBars.length; b++) {
-          var h = playing
-            ? 8 + Math.abs(Math.sin((t || 0) * 0.01 + b * 1.1)) * 16
-            : 6 + (b % 2) * 3;
-          eqBars[b].style.height = h + "px";
-        }
+const greens=[
+ new THREE.MeshStandardMaterial({color:0x07502f,roughness:.85}),
+ new THREE.MeshStandardMaterial({color:0x08633a,roughness:.85}),
+ new THREE.MeshStandardMaterial({color:0x073e28,roughness:.85})
+];
 
-        if (pulse > 0) pulse = Math.max(0, pulse - 0.04);
-        requestAnimationFrame(render);
-      }
+for(let i=0;i<7;i++){
+ const cone=new THREE.Mesh(
+  new THREE.ConeGeometry(1.95-i*.245,1.5,32),
+  greens[i%3]
+ );
+ cone.position.y=.75+i*.65;
+ cone.castShadow=true;
+ tree.add(cone);
+}
 
-      renderChips();
-      selectMember(0);
-      requestAnimationFrame(render);
-    })();
-  </script>
+const trunk=new THREE.Mesh(
+ new THREE.CylinderGeometry(.2,.3,1,16),
+ new THREE.MeshStandardMaterial({color:0x714323})
+);
+trunk.position.y=.25;
+tree.add(trunk);
+
+// STAR
+const star=new THREE.Mesh(
+ new THREE.OctahedronGeometry(.38,1),
+ new THREE.MeshStandardMaterial({
+  color:0xffd77c,emissive:0xffb52e,
+  emissiveIntensity:2,metalness:.6,roughness:.2
+ })
+);
+star.position.y=5.35;
+tree.add(star);
+
+const starLight=new THREE.PointLight(0xffce70,8,9);
+starLight.position.copy(star.position);
+tree.add(starLight);
+
+// SPIRAL
+const points=[];
+for(let i=0;i<500;i++){
+ const t=i/499;
+ const a=t*Math.PI*10;
+ const r=1.85-t*1.55;
+ points.push(new THREE.Vector3(Math.cos(a)*r,.7+t*4.5,Math.sin(a)*r));
+}
+const spiral=new THREE.CatmullRomCurve3(points);
+tree.add(new THREE.Mesh(
+ new THREE.TubeGeometry(spiral,500,.012,5,false),
+ new THREE.MeshStandardMaterial({color:0xffd17b,emissive:0x8e5716})
+));
+
+const bulbColors=[0xffd56e,0xff557a,0x59d9ff,0xffffff,0xb98aff];
+const bulbs=[];
+for(let i=0;i<130;i++){
+ const p=spiral.getPoint(i/129);
+ const color=bulbColors[i%5];
+ const bulb=new THREE.Mesh(
+  new THREE.SphereGeometry(.055,10,10),
+  new THREE.MeshStandardMaterial({
+   color,emissive:color,emissiveIntensity:1.5
+  })
+ );
+ bulb.position.copy(p);
+ tree.add(bulb);
+ bulbs.push(bulb);
+}
+
+// BAUBLES
+for(let i=0;i<35;i++){
+ const h=.15+Math.random()*.75;
+ const a=Math.random()*Math.PI*2;
+ const r=1.8*(1-h)+.12;
+ const ball=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,14,14),
+  new THREE.MeshStandardMaterial({
+   color:bulbColors[i%5],metalness:.7,roughness:.2
+  })
+ );
+ ball.position.set(Math.cos(a)*r,.8+h*4.4,Math.sin(a)*r);
+ tree.add(ball);
+}
+
+// DISCO
+const discoColors=[0xff1744,0x00bfff,0xffd000,0xc000ff,0x00ff88,0xff6b00];
+const discoLights=[];
+for(let i=0;i<6;i++){
+ const light=new THREE.PointLight(discoColors[i],0,18,2);
+ light.position.set(Math.cos(i)*6,4,Math.sin(i)*6);
+ scene.add(light);
+ discoLights.push(light);
+}
+
+// SNOW
+const snowCount=2600;
+const snowPositions=new Float32Array(snowCount*3);
+const snowSpeed=[];
+for(let i=0;i<snowCount;i++){
+ snowPositions[i*3]=(Math.random()-.5)*25;
+ snowPositions[i*3+1]=Math.random()*16;
+ snowPositions[i*3+2]=(Math.random()-.5)*22;
+ snowSpeed.push(.012+Math.random()*.035);
+}
+const snowGeo=new THREE.BufferGeometry();
+snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPositions,3));
+const snow=new THREE.Points(
+ snowGeo,
+ new THREE.PointsMaterial({
+  color:0xffffff,size:.065,transparent:true,opacity:.9
+ })
+);
+scene.add(snow);
+
+// ANIMATION
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ bass+=(getBass()-bass)*.2;
+
+ if(sceneReady){
+  tree.rotation.y=Math.sin(t*.3)*.04;
+  tree.rotation.z=Math.sin(t*15)*bass*.025;
+  tree.scale.setScalar(1+bass*.045);
+  tree.position.y=Math.sin(t*16)*bass*.06;
+ }else{
+  tree.scale.setScalar(1);
+ }
+
+ star.rotation.y=t*.8;
+ star.rotation.z=Math.sin(t)*.12;
+ star.scale.setScalar(1+bass*.18);
+ starLight.intensity=8+bass*45;
+
+ bulbs.forEach((b,i)=>{
+  b.material.emissiveIntensity=
+   1.5+Math.sin(t*3+i*.5)*.6+bass*7;
+ });
+
+ discoLights.forEach((l,i)=>{
+  const a=t*(.7+i*.12)+i*Math.PI/3;
+  l.position.set(Math.cos(a)*6,3+Math.sin(t*2+i)*2,Math.sin(a)*6);
+  l.intensity=sceneReady&&discoOn?
+   22+Math.max(0,Math.sin(t*5+i*2))*45+bass*90:0;
+ });
+
+ const p=snow.geometry.attributes.position.array;
+ for(let i=0;i<snowCount;i++){
+  p[i*3+1]-=snowSpeed[i]*(1+bass*2);
+  p[i*3]+=Math.sin(t+i)*.0015;
+  if(p[i*3+1]<-.2){
+   p[i*3+1]=16;
+   p[i*3]=(Math.random()-.5)*25;
+  }
+ }
+ snow.geometry.attributes.position.needsUpdate=true;
+
+ renderer.render(scene,camera);
+}
+animate();
+
+async function start(){
+ if(started)return;
+
+ const message=$("userMessage").value.trim()||
+ "كل سنة وأنتم أجمل الناس، أتمنى لكم سنة مليانة فرح وحب وذكريات حلوة ❤️";
+
+ const names=$("personNames").value.split(",")
+  .map(n=>n.trim()).filter(Boolean).slice(0,6);
+
+ $("names").textContent=names.join(" ✦ ");
+
+ $("finalMessage").textContent=message;
+
+ try{
+  setupAudio();
+  await audioContext.resume();
+  music.volume=.9;
+  await music.play();
+ }catch(e){
+  alert("تعذر تشغيل الأغنية. تأكد من وجود ملف christmas-song.mp3 بنفس مجلد index.html.");
+  return;
+ }
+
+ started=true;
+ currentLine=-1;
+ sceneReady=true;
+ discoOn=false;
+
+ $("intro").style.opacity="0";
+ $("intro").style.transform="scale(1.08)";
+ $("world").classList.add("show");
+
+ setTimeout(()=>{
+  $("intro").style.display="none";
+ },1800);
+
+ setTimeout(()=>triggerFlash(.8),4000);
+ $("replay").classList.add("show");
+}
+
+$("startBtn").addEventListener("click",start);
+
+$("replay").addEventListener("click",()=>{
+ if(!started)return;
+ music.currentTime=0;
+ $("personalEnd").classList.remove("show");
+ $("lyrics").classList.remove("active");
+ $("progress").style.width="0";
+ currentLine=-1;
+ discoOn=false;
+ music.play();
+});
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+
+</script>
 </body>
 </html>
