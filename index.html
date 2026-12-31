@@ -1,147 +1,574 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>شجرة الضوء</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Magic 2026</title>
+
 <style>
-:root{color-scheme:dark}
-html,body{margin:0;height:100%;overflow:hidden;background:#070a1f}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
-#msg{position:fixed;top:45%;left:16px;right:16px;text-align:center;color:#fff;font:16px system-ui,sans-serif}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030711;color:white;
+ overflow:hidden;font-family:Cairo,sans-serif
+}
+button{cursor:pointer;font-family:inherit}
+#intro{
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
+ background:radial-gradient(ellipse at 50% 80%,#17233b,#080d19 55%,#02040a);
+ transition:opacity 1.8s,transform 1.8s;
+}
+.intro-small{letter-spacing:5px;color:#d5b878;font-size:11px}
+#intro h1{
+ font:italic 600 clamp(40px,7vw,75px) 'Playfair Display';
+ color:#f6dfac;text-shadow:0 0 35px #d7a84b;
+ margin:20px 0 8px
+}
+.intro-sub{color:#bcb9b1;font-size:13px;margin-bottom:22px}
+textarea,input{
+ width:min(440px,90vw);background:#101827;
+ color:white;border:1px solid #8e7448;border-radius:7px;
+ padding:13px;margin:6px;font:13px Cairo;outline:none
+}
+textarea{height:85px;resize:none}
+.start{
+ margin-top:18px;padding:14px 36px;border:0;border-radius:30px;
+ background:linear-gradient(120deg,#f6e5b2,#bc8c3c);
+ color:#17120a;font-weight:800;letter-spacing:2px;
+ box-shadow:0 0 30px #e1bd6b55
+}
+#world{position:fixed;inset:0;opacity:0;transition:opacity 3s}
+#world.show{opacity:1}
+#world canvas{display:block}
+#top{
+ position:fixed;top:20px;left:0;right:0;z-index:3;
+ text-align:center;letter-spacing:5px;color:#e9d5a5;
+ font:11px 'Playfair Display';pointer-events:none
+}
+#lyrics{
+ position:fixed;z-index:8;inset:0;
+ display:flex;justify-content:center;align-items:center;
+ flex-direction:column;text-align:center;
+ pointer-events:none;padding:25px;
+ opacity:0;transition:opacity .7s
+}
+#lyrics.active{opacity:1}
+.lyric-label{
+ font:11px 'Playfair Display';letter-spacing:5px;
+ color:#e9ca83;margin-bottom:28px;
+ text-shadow:0 0 20px #e9b84c
+}
+#lyricLine{
+ direction:rtl;display:flex;justify-content:center;
+ align-items:center;flex-wrap:wrap;gap:8px;
+ max-width:1000px;min-height:100px;
+ font-size:clamp(28px,6.2vw,67px);
+ font-weight:800;line-height:1.8;
+}
+.word{
+ display:inline-block;color:#fff3d6;
+ text-shadow:0 0 12px #e8c16a,0 0 35px #d69c43;
+ opacity:0;filter:blur(12px);
+ transform:translateY(45px) scale(.65) rotateX(-50deg);
+ animation:wordIn .65s cubic-bezier(.16,1,.3,1) forwards;
+}
+.word:nth-child(odd){color:#f7d68e}
+@keyframes wordIn{
+ 0%{opacity:0;filter:blur(15px);transform:translateY(45px) scale(.5) rotateX(-50deg)}
+ 65%{opacity:1;filter:blur(0);transform:translateY(-7px) scale(1.13) rotateX(0)}
+ 100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+#lyricLine.exit .word{
+ animation:wordOut .45s ease forwards
+}
+@keyframes wordOut{
+ to{opacity:0;filter:blur(15px);transform:translateY(-35px) scale(1.3)}
+}
+#lyricLine.big .word{
+ color:#ffe1a0;
+ text-shadow:0 0 18px #ffb52d,0 0 65px #ff8c25;
+}
+#lyricLine.party .word{
+ color:#fff;
+ text-shadow:0 0 15px #fff,0 0 35px #ff3c8a,0 0 65px #00bfff;
+}
+#lyricLine.final .word{
+ font-size:clamp(34px,7vw,78px);
+ color:#ffe4a1;
+ text-shadow:0 0 25px gold,0 0 70px #ffb52d;
+}
+#personalEnd{
+ position:fixed;z-index:9;left:5%;right:5%;top:50%;
+ transform:translateY(-50%);
+ text-align:center;opacity:0;pointer-events:none;
+ transition:opacity 2s;
+}
+#personalEnd.show{opacity:1}
+#personalEnd .heading{
+ font:italic clamp(25px,5vw,48px) 'Playfair Display';
+ color:#ffe5b1;text-shadow:0 0 35px gold
+}
+#personalEnd .message{
+ font-size:clamp(16px,3vw,27px);line-height:2;
+ color:#fff2d8;max-width:850px;margin:20px auto;
+ white-space:pre-wrap
+}
+#names{
+ position:fixed;bottom:20px;left:0;right:0;
+ z-index:4;text-align:center;color:#ffe0a0;
+ text-shadow:0 0 20px gold;font-size:16px;
+ pointer-events:none
+}
+#flash{
+ position:fixed;inset:0;z-index:15;
+ background:white;opacity:0;pointer-events:none
+}
+#replay{
+ position:fixed;bottom:17px;right:15px;z-index:22;
+ background:#101827cc;color:#ffe0a0;
+ border:1px solid #bda16b;border-radius:25px;
+ padding:9px 17px;opacity:0;pointer-events:none
+}
+#replay.show{opacity:1;pointer-events:auto}
+#progress{
+ position:fixed;bottom:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,#ffdf8b,#fff,#ffac32);
+ z-index:25;box-shadow:0 0 15px gold
+}
+@media(max-width:600px){
+ #lyricLine{gap:5px;line-height:1.9}
+ .lyric-label{margin-bottom:16px}
+ #names{font-size:12px}
+}
 </style>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
 </head>
+
 <body>
-<canvas id="sky"></canvas>
-<div id="msg">جاري التحميل… (إذا بقت هذه الرسالة فتأكد من الإنترنت)</div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script>
-const msg=document.getElementById("msg");
-try{
-const sky=document.getElementById("sky"),x=sky.getContext("2d");
-const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(40,1,.1,100);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-document.body.appendChild(renderer.domElement);
 
-const c=document.createElement("canvas");c.width=c.height=64;
-const g=c.getContext("2d"),grad=g.createRadialGradient(32,32,0,32,32,32);
-grad.addColorStop(0,"#fff");grad.addColorStop(.35,"rgba(255,255,255,.6)");grad.addColorStop(1,"rgba(255,255,255,0)");
-g.fillStyle=grad;g.fillRect(0,0,64,64);
-const tex=new THREE.CanvasTexture(c);
-const tree=new THREE.Group();scene.add(tree);
-function cloud(n,size,hex,place){
- const pos=[];for(let i=0;i<n;i++)pos.push(...place(i,i/n));
- const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
- const p=new THREE.Points(geo,new THREE.PointsMaterial({size,color:hex,map:tex,transparent:true,depthWrite:false}));
- tree.add(p);return p;
-}
-// أغصان مرتبة بطبقات متناظرة
-const branches=[],wood=[0,0,0,0,5.4,0];
-for(let k=0;k<10;k++){
- const h=k/10,len=2.5*(1-h)+.35,n=Math.round(11-h*5);
- for(let j=0;j<n;j++)branches.push({a:(j+(k%2)/2)/n*Math.PI*2,y:.9+h*4.4,len});
-}
-function on(b,u,side=0){
- const r=u*b.len;
- return [Math.cos(b.a)*r-Math.sin(b.a)*side,b.y-.5*u+.3*u*u*u,Math.sin(b.a)*r+Math.cos(b.a)*side];
-}
-branches.forEach(b=>{for(let i=0;i<6;i++)wood.push(...on(b,i/6),...on(b,(i+1)/6))});
-const woodGeo=new THREE.BufferGeometry();
-woodGeo.setAttribute("position",new THREE.Float32BufferAttribute(wood,3));
-tree.add(new THREE.LineSegments(woodGeo,new THREE.LineBasicMaterial({color:0x9a6a3c})));
-[0x1f9d55,0x2fc46c,0x137a43].forEach(hex=>cloud(branches.length*28,.085,hex,i=>{
- const b=branches[i%branches.length],u=.12+Math.random()*.88;
- return on(b,u,(Math.random()-.5)*.5*(1.1-u));
-}));
-const lights=cloud(branches.length,.22,0xffd36b,i=>on(branches[i],1));
-cloud(220,.09,0xfff0c0,(i,f)=>{const a=f*Math.PI*9,r=(1-f)*2.7+.2;return [Math.cos(a)*r,.5+f*4.9,Math.sin(a)*r]});
-const star=cloud(1,1.4,0xffd36b,()=>[0,5.65,0]);
+<section id="intro">
+ <div class="intro-small">A LITTLE CHRISTMAS MAGIC</div>
+ <h1>Christmas Surprise</h1>
+ <div class="intro-sub">Something beautiful is waiting for you...</div>
+ <textarea id="userMessage" placeholder="اكتب رسالتك الخاصة هنا..."></textarea>
+ <input id="personNames" placeholder="الأسماء (افصل بينها بفاصلة، 6 أشخاص كحد أقصى)">
+ <button class="start" id="startBtn">START THE MAGIC ✨</button>
+ <div style="font-size:10px;color:#777;margin-top:17px">Turn up your volume ♡</div>
+</section>
 
-// ثلج وهدايا وأرض ثلجية
-const snow=cloud(700,.09,0xffffff,()=>[(Math.random()-.5)*20,Math.random()*10,(Math.random()-.5)*12]);
-scene.add(snow);
-const fc=document.createElement("canvas");fc.width=fc.height=64;
-const f=fc.getContext("2d");f.translate(32,32);f.strokeStyle="#fff";f.lineWidth=4;f.lineCap="round";
-for(let i=0;i<6;i++){
- f.rotate(Math.PI/3);f.beginPath();
- f.moveTo(0,0);f.lineTo(0,-28);
- f.moveTo(0,-16);f.lineTo(8,-24);f.moveTo(0,-16);f.lineTo(-8,-24);
- f.stroke();
-}
-snow.material.map=new THREE.CanvasTexture(fc);
-snow.material.size=.2;
-snow.material.opacity=.85;
-const block=(geo,hex,px,py,pz)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:hex}));m.position.set(px,py,pz);scene.add(m)};
-block(new THREE.CylinderGeometry(3,3.2,.12,48),0xdfe9ff,0,-.06,0);
-[[-1.8,1,.65,0xc4182f],[1.7,1.2,.55,0x1d8a55],[.7,2.1,.45,0xb3202a]].forEach(([px,pz,s,hex])=>{
- block(new THREE.BoxGeometry(s,s,s),hex,px,s/2,pz);
- block(new THREE.BoxGeometry(s*1.04,s*1.04,s*.16),0xf2c14e,px,s/2,pz);
-});
+<div id="world"></div>
+<div id="top">CHRISTMAS · 2026</div>
 
-// عنوان العيد
-const title=document.createElement("div");
-title.dir="ltr";
-title.style.cssText="position:fixed;left:0;right:0;top:calc(16px + env(safe-area-inset-top,0px));text-align:center;z-index:2;font:400 clamp(36px,11vw,72px) 'Great Vibes',cursive;pointer-events:none";
-[..."Merry Christmas"].forEach((ch,i)=>{
- const span=document.createElement("span");
- span.textContent=ch;
- span.style.cssText="display:inline-block;white-space:pre;color:"+(i<5?"#ff6b6b":"#ffe4a8")+";text-shadow:0 0 8px currentColor,0 0 26px #ffb52d";
- span.animate([{transform:"translateY(0)"},{transform:"translateY(-8px)"},{transform:"translateY(0)"}],{duration:1800,delay:i*100,iterations:Infinity,easing:"ease-in-out"});
- title.appendChild(span);
-});
-const font=document.createElement("link");
-font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap";
-document.head.appendChild(font);
-document.body.appendChild(title);
+<section id="lyrics">
+ <div class="lyric-label">♪ &nbsp; MERRY CHRISTMAS &nbsp; ♪</div>
+ <div id="lyricLine"></div>
+</section>
 
-// ألعاب نارية
-let w,h,sparks=[],last=0;
-function resize(){
- w=sky.width=innerWidth;h=sky.height=innerHeight;
- x.fillStyle="#070a1f";x.fillRect(0,0,w,h);
- renderer.setSize(innerWidth,innerHeight);
- camera.aspect=w/h;
- camera.position.set(0,3.8,Math.max(11.5,7.5/camera.aspect));
- camera.lookAt(0,2.8,0);camera.updateProjectionMatrix();
-}
-addEventListener("resize",resize);resize();
-function burst(px,py){
- const hue=Math.random()*360,power=Math.min(w,h)/130;
- for(let i=0;i<70;i++){
-  const a=Math.random()*6.283,s=(.4+Math.random()*.6)*power;
-  sparks.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,hue});
- }
-}
-addEventListener("pointerdown",e=>burst(e.clientX,e.clientY));
+<div id="personalEnd">
+ <div class="heading">A little message for you ♡</div>
+ <div class="message" id="finalMessage"></div>
+</div>
 
-function animate(ms){
- requestAnimationFrame(animate);
- const t=ms/1000;
- if(t-last>.55){last=t;burst(Math.random()*w,h*(.08+Math.random()*.45))}
- x.fillStyle="rgba(7,10,31,.2)";x.fillRect(0,0,w,h);
- sparks=sparks.filter(p=>(p.life-=.014)>0);
- sparks.forEach(p=>{
-  p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.04;
-  x.fillStyle=`hsla(${p.hue},100%,68%,${p.life})`;x.fillRect(p.x,p.y,3,3);
+<div id="names"></div>
+<div id="flash"></div>
+<div id="progress"></div>
+<button id="replay">REPLAY ↻</button>
+
+<audio id="music" src="christmas-song.mp3" preload="auto"></audio>
+
+<script type="module">
+import * as THREE from "three";
+
+const $=id=>document.getElementById(id);
+const music=$("music");
+
+const lyrics=[
+ {text:"آني وياك هذا العيد، وكريسمسنا جديد",style:"normal"},
+ {text:"شجرة نجيب يمها شموع، وتضوّي من بعيد",style:"normal"},
+ {text:"راس السنة هالمرة، أسوّي بالفرح",style:"big"},
+ {text:"بابا نويل نجيبه، يرقصلي هجّ",style:"party"},
+ {text:"والدي جي نعلّيه، ونلمّ الجهال",style:"party"},
+ {text:"خلهم يكولون، شعلوها الربع",style:"party"},
+ {text:"نويل ابن بابا، إجه يدك بالطبل",style:"big"},
+ {text:"آها إجه يدك بالطبل",style:"party"},
+ {text:"آه يا كريسمس، يا كريسمس يا حبيبي",style:"final"}
+];
+
+// توزيع تقريبي على مدة الأغنية.
+// بعد رفع ملف الصوت نضبط توقيت كل مقطع بالثواني.
+const cuePoints=[0,.105,.215,.325,.435,.545,.655,.765,.875,1];
+
+let currentLine=-1;
+let started=false;
+let sceneReady=false;
+let analyser=null;
+let audioContext=null;
+let dataArray=null;
+let bass=0;
+let flashPower=0;
+let discoOn=false;
+
+function showLyric(index){
+ const box=$("lyricLine");
+ const line=lyrics[index];
+ if(!line)return;
+
+ box.className="";
+ if(line.style==="big")box.classList.add("big");
+ if(line.style==="party")box.classList.add("party");
+ if(line.style==="final")box.classList.add("final");
+
+ const words=line.text.split(/\s+/);
+ box.innerHTML="";
+
+ words.forEach((word,i)=>{
+  const span=document.createElement("span");
+  span.className="word";
+  span.textContent=word;
+  span.style.animationDelay=(i*.085)+"s";
+  box.appendChild(span);
  });
- tree.rotation.y=t*.2;
- star.material.size=1.4+Math.sin(t*3)*.2;
- lights.material.size=.22+Math.sin(t*4)*.05;
- const fall=snow.geometry.attributes.position;
- for(let i=0;i<fall.count;i++){
-  const y=fall.getY(i)-.012-(i%5)*.003;
-  fall.setY(i,y<0?10:y);
-  fall.setX(i,fall.getX(i)+Math.sin(t+i)*.002);
+
+ $("lyrics").classList.add("active");
+
+ if(index===5){
+  discoOn=true;
+  triggerFlash(.65);
  }
- fall.needsUpdate=true;
+ if(index===6){
+  triggerFlash(.85);
+ }
+ if(index===7){
+  triggerFlash(.7);
+ }
+ if(index===8){
+  discoOn=true;
+  triggerFlash(1);
+ }
+}
+
+function triggerFlash(power){
+ flashPower=Math.max(flashPower,power);
+ $("flash").style.transition="none";
+ $("flash").style.opacity=power*.65;
+ setTimeout(()=>{
+  $("flash").style.transition="opacity .7s";
+  $("flash").style.opacity="0";
+ },90);
+}
+
+function updateLyrics(){
+ if(!started||!music.duration||!isFinite(music.duration))return;
+
+ const progress=music.currentTime/music.duration;
+ $("progress").style.width=(progress*100)+"%";
+
+ let index=lyrics.length-1;
+ for(let i=0;i<cuePoints.length-1;i++){
+  if(progress>=cuePoints[i]&&progress<cuePoints[i+1]){
+   index=i;break;
+  }
+ }
+
+ if(index!==currentLine){
+  currentLine=index;
+  showLyric(index);
+ }
+
+ if(progress>=.98&&!$("personalEnd").classList.contains("show")){
+  $("lyrics").classList.remove("active");
+  $("personalEnd").classList.add("show");
+ }
+}
+
+music.addEventListener("timeupdate",updateLyrics);
+music.addEventListener("ended",()=>{
+ $("lyrics").classList.remove("active");
+ $("personalEnd").classList.add("show");
+});
+
+function setupAudio(){
+ audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ analyser=audioContext.createAnalyser();
+ analyser.fftSize=256;
+ analyser.smoothingTimeConstant=.72;
+ const source=audioContext.createMediaElementSource(music);
+ source.connect(analyser);
+ analyser.connect(audioContext.destination);
+ dataArray=new Uint8Array(analyser.frequencyBinCount);
+}
+
+function getBass(){
+ if(!analyser)return 0;
+ analyser.getByteFrequencyData(dataArray);
+ let sum=0;
+ for(let i=0;i<12;i++)sum+=dataArray[i];
+ return Math.min(1,(sum/12)/150);
+}
+
+// THREE.JS SCENE
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050914);
+scene.fog=new THREE.FogExp2(0x050914,.018);
+
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+camera.position.set(0,4.6,13);
+camera.lookAt(0,2.6,0);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+$("world").appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xc4d9ff,0x15201a,1.5));
+
+const mainLight=new THREE.DirectionalLight(0xffe0a0,2.5);
+mainLight.position.set(-5,9,7);
+scene.add(mainLight);
+
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(18,64),
+ new THREE.MeshStandardMaterial({color:0x111b29,roughness:.85})
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.15;
+scene.add(floor);
+
+// TREE
+const tree=new THREE.Group();
+scene.add(tree);
+
+const greens=[
+ new THREE.MeshStandardMaterial({color:0x07502f,roughness:.85}),
+ new THREE.MeshStandardMaterial({color:0x08633a,roughness:.85}),
+ new THREE.MeshStandardMaterial({color:0x073e28,roughness:.85})
+];
+
+for(let i=0;i<7;i++){
+ const cone=new THREE.Mesh(
+  new THREE.ConeGeometry(1.95-i*.245,1.5,32),
+  greens[i%3]
+ );
+ cone.position.y=.75+i*.65;
+ cone.castShadow=true;
+ tree.add(cone);
+}
+
+const trunk=new THREE.Mesh(
+ new THREE.CylinderGeometry(.2,.3,1,16),
+ new THREE.MeshStandardMaterial({color:0x714323})
+);
+trunk.position.y=.25;
+tree.add(trunk);
+
+// STAR
+const star=new THREE.Mesh(
+ new THREE.OctahedronGeometry(.38,1),
+ new THREE.MeshStandardMaterial({
+  color:0xffd77c,emissive:0xffb52e,
+  emissiveIntensity:2,metalness:.6,roughness:.2
+ })
+);
+star.position.y=5.35;
+tree.add(star);
+
+const starLight=new THREE.PointLight(0xffce70,8,9);
+starLight.position.copy(star.position);
+tree.add(starLight);
+
+// SPIRAL
+const points=[];
+for(let i=0;i<500;i++){
+ const t=i/499;
+ const a=t*Math.PI*10;
+ const r=1.85-t*1.55;
+ points.push(new THREE.Vector3(Math.cos(a)*r,.7+t*4.5,Math.sin(a)*r));
+}
+const spiral=new THREE.CatmullRomCurve3(points);
+tree.add(new THREE.Mesh(
+ new THREE.TubeGeometry(spiral,500,.012,5,false),
+ new THREE.MeshStandardMaterial({color:0xffd17b,emissive:0x8e5716})
+));
+
+const bulbColors=[0xffd56e,0xff557a,0x59d9ff,0xffffff,0xb98aff];
+const bulbs=[];
+for(let i=0;i<130;i++){
+ const p=spiral.getPoint(i/129);
+ const color=bulbColors[i%5];
+ const bulb=new THREE.Mesh(
+  new THREE.SphereGeometry(.055,10,10),
+  new THREE.MeshStandardMaterial({
+   color,emissive:color,emissiveIntensity:1.5
+  })
+ );
+ bulb.position.copy(p);
+ tree.add(bulb);
+ bulbs.push(bulb);
+}
+
+// BAUBLES
+for(let i=0;i<35;i++){
+ const h=.15+Math.random()*.75;
+ const a=Math.random()*Math.PI*2;
+ const r=1.8*(1-h)+.12;
+ const ball=new THREE.Mesh(
+  new THREE.SphereGeometry(.12,14,14),
+  new THREE.MeshStandardMaterial({
+   color:bulbColors[i%5],metalness:.7,roughness:.2
+  })
+ );
+ ball.position.set(Math.cos(a)*r,.8+h*4.4,Math.sin(a)*r);
+ tree.add(ball);
+}
+
+// DISCO
+const discoColors=[0xff1744,0x00bfff,0xffd000,0xc000ff,0x00ff88,0xff6b00];
+const discoLights=[];
+for(let i=0;i<6;i++){
+ const light=new THREE.PointLight(discoColors[i],0,18,2);
+ light.position.set(Math.cos(i)*6,4,Math.sin(i)*6);
+ scene.add(light);
+ discoLights.push(light);
+}
+
+// SNOW
+const snowCount=2600;
+const snowPositions=new Float32Array(snowCount*3);
+const snowSpeed=[];
+for(let i=0;i<snowCount;i++){
+ snowPositions[i*3]=(Math.random()-.5)*25;
+ snowPositions[i*3+1]=Math.random()*16;
+ snowPositions[i*3+2]=(Math.random()-.5)*22;
+ snowSpeed.push(.012+Math.random()*.035);
+}
+const snowGeo=new THREE.BufferGeometry();
+snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPositions,3));
+const snow=new THREE.Points(
+ snowGeo,
+ new THREE.PointsMaterial({
+  color:0xffffff,size:.065,transparent:true,opacity:.9
+ })
+);
+scene.add(snow);
+
+// ANIMATION
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ bass+=(getBass()-bass)*.2;
+
+ if(sceneReady){
+  tree.rotation.y=Math.sin(t*.3)*.04;
+  tree.rotation.z=Math.sin(t*15)*bass*.025;
+  tree.scale.setScalar(1+bass*.045);
+  tree.position.y=Math.sin(t*16)*bass*.06;
+ }else{
+  tree.scale.setScalar(1);
+ }
+
+ star.rotation.y=t*.8;
+ star.rotation.z=Math.sin(t)*.12;
+ star.scale.setScalar(1+bass*.18);
+ starLight.intensity=8+bass*45;
+
+ bulbs.forEach((b,i)=>{
+  b.material.emissiveIntensity=
+   1.5+Math.sin(t*3+i*.5)*.6+bass*7;
+ });
+
+ discoLights.forEach((l,i)=>{
+  const a=t*(.7+i*.12)+i*Math.PI/3;
+  l.position.set(Math.cos(a)*6,3+Math.sin(t*2+i)*2,Math.sin(a)*6);
+  l.intensity=sceneReady&&discoOn?
+   22+Math.max(0,Math.sin(t*5+i*2))*45+bass*90:0;
+ });
+
+ const p=snow.geometry.attributes.position.array;
+ for(let i=0;i<snowCount;i++){
+  p[i*3+1]-=snowSpeed[i]*(1+bass*2);
+  p[i*3]+=Math.sin(t+i)*.0015;
+  if(p[i*3+1]<-.2){
+   p[i*3+1]=16;
+   p[i*3]=(Math.random()-.5)*25;
+  }
+ }
+ snow.geometry.attributes.position.needsUpdate=true;
+
  renderer.render(scene,camera);
 }
-requestAnimationFrame(animate);
-msg.remove();
-}catch(e){msg.textContent="تعذر عرض الشجرة على هذا المتصفح: "+e.message}
+animate();
+
+async function start(){
+ if(started)return;
+
+ const message=$("userMessage").value.trim()||
+ "كل سنة وأنتم أجمل الناس، أتمنى لكم سنة مليانة فرح وحب وذكريات حلوة ❤️";
+
+ const names=$("personNames").value.split(",")
+  .map(n=>n.trim()).filter(Boolean).slice(0,6);
+
+ $("names").textContent=names.join(" ✦ ");
+
+ $("finalMessage").textContent=message;
+
+ try{
+  setupAudio();
+  await audioContext.resume();
+  music.volume=.9;
+  await music.play();
+ }catch(e){
+  alert("تعذر تشغيل الأغنية. تأكد من وجود ملف christmas-song.mp3 بنفس مجلد index.html.");
+  return;
+ }
+
+ started=true;
+ currentLine=-1;
+ sceneReady=true;
+ discoOn=false;
+
+ $("intro").style.opacity="0";
+ $("intro").style.transform="scale(1.08)";
+ $("world").classList.add("show");
+
+ setTimeout(()=>{
+  $("intro").style.display="none";
+ },1800);
+
+ setTimeout(()=>triggerFlash(.8),4000);
+ $("replay").classList.add("show");
+}
+
+$("startBtn").addEventListener("click",start);
+
+$("replay").addEventListener("click",()=>{
+ if(!started)return;
+ music.currentTime=0;
+ $("personalEnd").classList.remove("show");
+ $("lyrics").classList.remove("active");
+ $("progress").style.width="0";
+ currentLine=-1;
+ discoOn=false;
+ music.play();
+});
+
+window.addEventListener("resize",()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+
 </script>
 </body>
 </html>
