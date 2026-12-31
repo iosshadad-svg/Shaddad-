@@ -1,348 +1,549 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بطاقة كريسماس تفاعلية</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>شجرة كريسماس الشلة — GitHub Pages</title>
   <style>
+    :root {
+      --bg: #07111e;
+      --panel: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 214, 128, 0.28);
+      --gold: #ffd680;
+      --rose: #ff5978;
+      --mint: #4be3b0;
+      --text: #fff9f0;
+      --muted: #b8c6d8;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: #fff8ee;
+      color: var(--text);
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.16), transparent 42%),
-        radial-gradient(circle at 80% 80%, rgba(255, 77, 109, 0.16), transparent 45%),
-        linear-gradient(155deg, #0b1628 0%, #11223a 55%, #070e1a 100%);
-      overflow: hidden;
+        radial-gradient(circle at 50% 10%, rgba(255, 214, 128, 0.14), transparent 38%),
+        radial-gradient(circle at 15% 85%, rgba(75, 227, 176, 0.1), transparent 42%),
+        linear-gradient(170deg, #0f2338 0%, var(--bg) 72%, #040912 100%);
+      padding: 22px 14px 48px;
+      display: flex;
+      justify-content: center;
     }
 
-    canvas#fx {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .scene {
-      position: relative;
-      z-index: 2;
-      width: min(430px, 100%);
+    .app {
+      width: min(860px, 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      perspective: 1100px;
+      gap: 16px;
     }
 
-    .card {
-      position: relative;
-      width: 100%;
-      padding: 36px 26px;
-      border-radius: 28px;
+    .head {
       text-align: center;
-      overflow: hidden;
-      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
-      border: 1px solid rgba(255, 209, 102, 0.38);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.16s ease-out;
-      touch-action: none;
+      max-width: 600px;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      pointer-events: none;
-      background: radial-gradient(
-        circle at var(--gx, 50%) var(--gy, 20%),
-        rgba(255, 255, 255, 0.28),
-        transparent 45%
-      );
-      opacity: var(--glare, 0.45);
-      transition: opacity 0.2s ease;
-    }
-
-    .badge {
-      position: relative;
+    .pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 700;
-      color: #ffd166;
-      background: rgba(255, 209, 102, 0.15);
-      border: 1px solid rgba(255, 209, 102, 0.35);
-      margin-bottom: 14px;
-    }
-
-    .icon {
-      position: relative;
-      font-size: 3.4rem;
+      color: var(--gold);
+      background: rgba(255, 214, 128, 0.12);
+      border: 1px solid var(--border);
       margin-bottom: 10px;
-      filter: drop-shadow(0 12px 22px rgba(255, 209, 102, 0.35));
     }
 
     h1 {
-      position: relative;
-      font-size: 1.72rem;
-      margin-bottom: 10px;
-      line-height: 1.35;
+      font-size: clamp(1.55rem, 4vw, 2.3rem);
+      margin-bottom: 6px;
     }
 
-    .recipient {
-      color: #ffd166;
-      text-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+    .sub {
+      color: var(--muted);
+      font-size: 0.96rem;
     }
 
-    p {
-      position: relative;
-      color: #d7e0ec;
-      line-height: 1.75;
-      font-size: 0.98rem;
-      margin-bottom: 22px;
-    }
-
-    .btn {
-      position: relative;
-      border: 0;
-      border-radius: 14px;
-      padding: 13px 24px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      cursor: pointer;
-      color: #1b1204;
-      background: linear-gradient(135deg, #ffd166, #f4a261);
-      box-shadow: 0 10px 26px rgba(255, 209, 102, 0.35);
-      transition: transform 0.15s ease, filter 0.2s ease;
-    }
-
-    .btn:hover { filter: brightness(1.06); }
-    .btn:active { transform: scale(0.96); }
-
-    .editor {
+    .form-bar {
       width: 100%;
-      display: flex;
-      gap: 8px;
+      max-width: 660px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr auto;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
     }
 
-    .editor input {
-      flex: 1;
+    @media (max-width: 640px) {
+      .form-bar { grid-template-columns: 1fr; }
+    }
+
+    input {
+      width: 100%;
       padding: 12px 14px;
-      border-radius: 13px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(0,0,0,0.4);
-      color: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(3, 9, 18, 0.65);
+      color: var(--text);
       font-size: 0.95rem;
       outline: none;
     }
+    input:focus { border-color: var(--gold); }
 
-    .editor input:focus { border-color: #ffd166; }
-
-    .editor button {
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      border-radius: 13px;
-      padding: 0 16px;
-      font-weight: 700;
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.93rem;
       cursor: pointer;
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+    button:active { transform: scale(0.96); }
+    button:hover { filter: brightness(1.08); }
+
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #e59f3c); color: #1a1205; }
+    .btn-rose { background: linear-gradient(135deg, var(--rose), #b81d48); color: #fff; }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .status {
-      font-size: 0.82rem;
-      color: #9fb2c8;
-      text-align: center;
+    .stage {
+      position: relative;
+      width: min(440px, 94vw);
+      aspect-ratio: 1 / 1.04;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #193854, #0a1726 75%);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6);
     }
+
+    .stage.shake { animation: stageShake 0.55s ease; }
+    @keyframes stageShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-1deg); }
+      50% { transform: translateX(8px) rotate(1deg); }
+      75% { transform: translateX(-5px); }
+    }
+
+    canvas#treeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .tags {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .tag {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+      max-width: 118px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: floatTag 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatTag {
+      from { transform: translate(-50%, -52%) rotate(-2deg); }
+      to   { transform: translate(-50%, -46%) rotate(2deg); }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 560px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer.open { display: flex; }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f2920;
+      color: #dcfff0;
+      border: 1px solid var(--mint);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      opacity: 0;
+      transition: 0.25s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <canvas id="fx"></canvas>
+  <main class="app">
+    <header class="head">
+      <div class="pill">🎄 كريسماس الشلة • نسخة جديدة</div>
+      <h1>شجرة الشلة التفاعلية</h1>
+      <p class="sub" id="summary">أضف اسمك على الشجرة أو اضغط على أي اسم لقراءة وتعديل رسالته</p>
+    </header>
 
-  <div class="scene">
-    <div class="card" id="tiltCard">
-      <div class="badge">✨ تحية خاصة</div>
-      <div class="icon">🎄</div>
-      <h1>كل عام وأنت بخير يا <span class="recipient" id="recipientName">عمر</span></h1>
-      <p>
-        أتمنى لك أياماً مليئة بالخير، الضحكات الصادقة،
-        واللمة الحلوة اللي تشبه قلبك الطيب.
-      </p>
-      <button class="btn" id="celebrateBtn" type="button">اضغط للاحتفال 🎉</button>
+    <div class="form-bar">
+      <input id="nameInput" type="text" maxlength="16" placeholder="الاسم (مثال: عمر)" />
+      <input id="noteInput" type="text" maxlength="70" placeholder="رسالة قصيرة له (اختياري)" />
+      <button class="btn-gold" id="addBtn" type="button">إضافة ✨</button>
     </div>
 
-    <div class="editor">
-      <input id="nameInput" type="text" maxlength="20" placeholder="غيّر الاسم هنا..." />
-      <button id="updateBtn" type="button">تحديث</button>
+    <section class="stage" id="stage">
+      <canvas id="treeCanvas" width="880" height="915"></canvas>
+      <div class="tags" id="tags"></div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-rose" id="burstBtn" type="button">هز الثلج والأنوار ❄️</button>
+      <button class="btn-gold" id="shareBtn" type="button">نسخ رابط المشاركة</button>
+      <button class="btn-soft" id="resetBtn" type="button">استعادة الشلة</button>
     </div>
 
-    <div class="status" id="statusBar">جاهز — يعمل محلياً بدون إنترنت</div>
-  </div>
+    <section class="drawer" id="drawer">
+      <div class="drawer-top">
+        <strong id="drawerTitle">الاسم</strong>
+        <button class="btn-soft" id="closeDrawer" type="button" style="padding:6px 12px;">إغلاق</button>
+      </div>
+      <input id="drawerInput" type="text" maxlength="90" placeholder="اكتب رسالة خاصة..." />
+      <div class="drawer-btns">
+        <button class="btn-gold" id="saveNote" type="button" style="padding:8px 14px;">حفظ</button>
+        <button class="btn-rose" id="removeMember" type="button" style="padding:8px 14px;">حذف</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم</div>
 
   <script>
     (function () {
-      var card = document.getElementById("tiltCard");
-      var celebrateBtn = document.getElementById("celebrateBtn");
-      var updateBtn = document.getElementById("updateBtn");
+      var defaults = [
+        { name: "عمر", note: "عمود الشلة وراعي اللمة" },
+        { name: "شداد", note: "حضورك يرفع الحماس" },
+        { name: "عبود", note: "سنة مليئة بالخير والضحك" },
+        { name: "بشير", note: "أطيب قلب في كل موسم" },
+        { name: "مجتبى", note: "نجمة الشجرة بلا منازع" },
+        { name: "سعد", note: "سلام وراحة بال دائمة" }
+      ];
+
+      var colors = [
+        "linear-gradient(145deg,#ff5978,#b3163b)",
+        "linear-gradient(145deg,#ffd680,#c87c19)",
+        "linear-gradient(145deg,#4be3b0,#12755f)",
+        "linear-gradient(145deg,#66a6ff,#2348a8)",
+        "linear-gradient(145deg,#c77dff,#5a189a)"
+      ];
+
+      var spots = [
+        [50, 27],
+        [41, 40], [59, 40],
+        [33, 53], [50, 51], [67, 53],
+        [25, 66], [41, 65], [59, 65], [75, 66],
+        [21, 78], [36, 77], [50, 77], [64, 77], [79, 78]
+      ];
+
+      function clone(arr) {
+        return arr.map(function (x) { return { name: x.name, note: x.note }; });
+      }
+
+      function encodeHash(list) {
+        try {
+          var bytes = new TextEncoder().encode(JSON.stringify(list));
+          var bin = "";
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return "#data=" + encodeURIComponent(btoa(bin));
+        } catch (e) { return ""; }
+      }
+
+      function decodeHash() {
+        try {
+          var h = window.location.hash || "";
+          var match = h.match(/data=([^&]+)/);
+          if (!match) return null;
+          var bin = atob(decodeURIComponent(match[1]));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var list = JSON.parse(new TextDecoder().decode(bytes));
+          if (!Array.isArray(list)) return null;
+          return list.filter(function (x) { return x && typeof x.name === "string" && x.name.trim(); });
+        } catch (e) { return null; }
+      }
+
+      var members = decodeHash() || clone(defaults);
+      if (!members.length) members = clone(defaults);
+
+      var selected = -1;
+      var boost = 0;
+
+      var tagsEl = document.getElementById("tags");
+      var summaryEl = document.getElementById("summary");
+      var toastEl = document.getElementById("toast");
+      var stageEl = document.getElementById("stage");
+      var drawerEl = document.getElementById("drawer");
+      var drawerTitle = document.getElementById("drawerTitle");
+      var drawerInput = document.getElementById("drawerInput");
       var nameInput = document.getElementById("nameInput");
-      var recipientName = document.getElementById("recipientName");
-      var statusBar = document.getElementById("statusBar");
+      var noteInput = document.getElementById("noteInput");
 
-      function setTilt(clientX, clientY) {
-        var rect = card.getBoundingClientRect();
-        var px = (clientX - rect.left) / rect.width;
-        var py = (clientY - rect.top) / rect.height;
-        var ry = (px - 0.5) * 24;
-        var rx = (0.5 - py) * 24;
-
-        card.style.setProperty("--rx", rx.toFixed(2) + "deg");
-        card.style.setProperty("--ry", ry.toFixed(2) + "deg");
-        card.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-        card.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
-        card.style.setProperty("--glare", "0.85");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
       }
 
-      function resetTilt() {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-        card.style.setProperty("--gx", "50%");
-        card.style.setProperty("--gy", "20%");
-        card.style.setProperty("--glare", "0.45");
+      function syncHash() {
+        try {
+          var next = encodeHash(members);
+          if (next) window.location.replace(next);
+        } catch (e) {}
       }
 
-      card.addEventListener("pointermove", function (e) {
-        setTilt(e.clientX, e.clientY);
-      });
-      card.addEventListener("pointerleave", resetTilt);
-
-      var canvas = document.getElementById("fx");
-      var ctx = canvas.getContext("2d");
-      var W = 0;
-      var H = 0;
-      var snow = [];
-      var confetti = [];
-      var palette = ["#ffd166", "#ff4d6d", "#06d6a0", "#4cc9f0", "#ffffff"];
-
-      function resize() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth;
-        H = window.innerHeight;
-        canvas.width = Math.floor(W * dpr);
-        canvas.height = Math.floor(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        if (!snow.length) {
-          for (var i = 0; i < 65; i++) {
-            snow.push({
-              x: Math.random() * W,
-              y: Math.random() * H,
-              r: Math.random() * 2.4 + 0.9,
-              vy: Math.random() * 1.1 + 0.4,
-              vx: (Math.random() - 0.5) * 0.6
-            });
-          }
-        }
-      }
-
-      window.addEventListener("resize", resize);
-      resize();
-
-      function burstConfetti(originX, originY, count, spreadAngle) {
-        for (var i = 0; i < count; i++) {
-          var angle = spreadAngle + (Math.random() - 0.5) * 1.15;
-          var speed = Math.random() * 7 + 3.5;
-          confetti.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 2.2,
-            w: Math.random() * 9 + 5,
-            h: Math.random() * 5 + 3,
-            rot: Math.random() * Math.PI * 2,
-            vr: (Math.random() - 0.5) * 0.25,
-            color: palette[i % palette.length],
-            life: 1
+      function renderTags() {
+        tagsEl.innerHTML = "";
+        members.forEach(function (m, idx) {
+          var pos = spots[idx % spots.length];
+          var extra = Math.floor(idx / spots.length);
+          var el = document.createElement("div");
+          el.className = "tag";
+          el.style.left = (pos[0] + (extra ? ((idx * 13) % 10 - 5) : 0)) + "%";
+          el.style.top = (pos[1] + (extra ? ((idx * 7) % 8 - 4) : 0)) + "%";
+          el.style.background = colors[idx % colors.length];
+          el.style.animationDelay = ((idx * 0.25) % 1.4) + "s";
+          el.textContent = m.name;
+          el.addEventListener("click", function () {
+            selected = idx;
+            boost = 90;
+            drawerTitle.textContent = "رسالة " + m.name;
+            drawerInput.value = m.note || "";
+            drawerEl.classList.add("open");
+            showToast(m.name + ": " + (m.note || "بدون رسالة"));
           });
-        }
+          tagsEl.appendChild(el);
+        });
+        summaryEl.textContent = "عدد الأسماء على الشجرة: " + members.length + " — اضغط على أي اسم لفتح رسالته";
+        syncHash();
       }
 
-      function fireCelebration() {
-        burstConfetti(W * 0.5, H * 0.55, 85, -Math.PI / 2);
-        setTimeout(function () {
-          burstConfetti(W * 0.12, H * 0.72, 40, -Math.PI / 3);
-          burstConfetti(W * 0.88, H * 0.72, 40, (-2 * Math.PI) / 3);
-        }, 160);
-        statusBar.textContent = "تم إطلاق الاحتفال 🎉";
-      }
-
-      celebrateBtn.addEventListener("click", fireCelebration);
-
-      function updateName() {
-        var val = nameInput.value.trim();
-        if (!val) return;
-        recipientName.textContent = val;
+      function addMember() {
+        var n = nameInput.value.trim();
+        var note = noteInput.value.trim() || "دفء كريسماس يليق بصحبتنا";
+        if (!n) return showToast("اكتب الاسم أولاً");
+        members.push({ name: n, note: note });
         nameInput.value = "";
-        fireCelebration();
+        noteInput.value = "";
+        boost = 120;
+        renderTags();
+        showToast("تمت إضافة " + n + " ✨");
       }
 
-      updateBtn.addEventListener("click", updateName);
-      nameInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") updateName();
+      document.getElementById("addBtn").addEventListener("click", addMember);
+      nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addMember(); });
+
+      document.getElementById("saveNote").addEventListener("click", function () {
+        if (selected < 0 || !members[selected]) return;
+        members[selected].note = drawerInput.value.trim() || "دفء كريسماس يليق بصحبتنا";
+        syncHash();
+        showToast("تم حفظ الرسالة");
       });
 
-      function tick() {
-        ctx.clearRect(0, 0, W, H);
+      document.getElementById("removeMember").addEventListener("click", function () {
+        if (selected < 0 || !members[selected]) return;
+        var gone = members[selected].name;
+        members.splice(selected, 1);
+        selected = -1;
+        drawerEl.classList.remove("open");
+        renderTags();
+        showToast("تم حذف " + gone);
+      });
 
-        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-        for (var i = 0; i < snow.length; i++) {
-          var s = snow[i];
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-          s.y += s.vy;
-          s.x += s.vx;
-          if (s.y > H + 8) {
-            s.y = -8;
-            s.x = Math.random() * W;
-          }
+      document.getElementById("closeDrawer").addEventListener("click", function () {
+        selected = -1;
+        drawerEl.classList.remove("open");
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        members = clone(defaults);
+        selected = -1;
+        drawerEl.classList.remove("open");
+        renderTags();
+        showToast("تمت استعادة الشلة");
+      });
+
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        syncHash();
+        var link = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(function () {
+            showToast("تم نسخ رابط المشاركة");
+          }).catch(function () {
+            showToast("انسخ الرابط من شريط العنوان");
+          });
+        } else {
+          showToast("انسخ الرابط من شريط العنوان");
         }
+      });
 
-        var next = [];
-        for (var j = 0; j < confetti.length; j++) {
-          var p = confetti[j];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.16;
-          p.vx *= 0.99;
-          p.rot += p.vr;
-          p.life -= 0.012;
+      var canvas = document.getElementById("treeCanvas");
+      var ctx = canvas.getContext("2d");
+      var W = canvas.width;
+      var H = canvas.height;
 
-          (p.life > 0.02 && p.y < H + 40) {
-            ctx.save();
-            ctx.globalAlpha = Math.max(0, p.life);
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-            next.push(p);
-          }
-        }
-        confetti = next;
-
-        requestAnimationFrame(tick);
+      var flakes = [];
+      for (var i = 0; i < 110; i++) {
+        flakes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 3.4 + 1.4,
+          vy: Math.random() * 1.4 + 0.6,
+          vx: (Math.random() - 0.5) * 0.8
+        });
       }
 
-      requestAnimationFrame(tick);
+      document.getElementById("burstBtn").addEventListener("click", function () {
+        stageEl.classList.remove("shake");
+        void stageEl.offsetWidth;
+        stageEl.classList.add("shake");
+        boost = 180;
+        for (var j = 0; j < flakes.length; j++) {
+          flakes[j].vy = Math.random() * 6 + 3;
+          flakes[j].vx = (Math.random() - 0.5) * 9;
+        }
+        showToast("اشتعلت الأنوار والثلج ❄️");
+      });
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        var glow = boost > 0 ? 1.4 : 1;
+
+        // Trunk
+        ctx.fillStyle = "#56321e";
+        ctx.fillRect(W * 0.455, H * 0.81, W * 0.09, H * 0.11);
+
+        // Tree tiers
+        var tiers = [
+          { top: 0.62, bot: 0.85, w: 0.34, c1: "#0f4e3c", c2: "#217f60" },
+          { top: 0.45, bot: 0.70, w: 0.28, c1: "#145e48", c2: "#299470" },
+          { top: 0.29, bot: 0.54, w: 0.21, c1: "#197056", c2: "#35ab82" },
+          { top: 0.17, bot: 0.37, w: 0.14, c1: "#218466", c2: "#44c296" }
+        ];
+
+        for (var k = 0; k < tiers.length; k++) {
+          var tr = tiers[k];
+          var g = ctx.createLinearGradient(0, H * tr.top, 0, H * tr.bot);
+          g.addColorStop(0, tr.c2);
+          g.addColorStop(1, tr.c1);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5, H * tr.top);
+          ctx.quadraticCurveTo(W * (0.5 + tr.w), H * ((tr.top + tr.bot) * 0.54), W * (0.5 + tr.w), H * tr.bot);
+          ctx.quadraticCurveTo(W * 0.5, H * (tr.bot - 0.05), W * (0.5 - tr.w), H * tr.bot);
+          ctx.quadraticCurveTo(W * (0.5 - tr.w), H * ((tr.top + tr.bot) * 0.54), W * 0.5, H * tr.top);
+          ctx.fill();
+        }
+
+        // Lights
+        var palette = ["#ff5978", "#ffd680", "#4be3b0", "#7cc6fe"];
+        for (var b = 0; b < 26; b++) {
+          var p = b / 25;
+          var y = H * (0.24 + p * 0.57);
+          var x = W * 0.5 + Math.sin(p * Math.PI * 5) * W * (0.07 + p * 0.23);
+          ctx.save();
+          ctx.shadowColor = palette[b % 4];
+          ctx.shadowBlur = 16 * glow;
+          ctx.fillStyle = palette[b % 4];
+          ctx.beginPath();
+          ctx.arc(x, y, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Star
+        ctx.save();
+        ctx.translate(W * 0.5, H * 0.14);
+        ctx.rotate(Math.sin((t || 0) * 0.002) * 0.09);
+        ctx.shadowColor = "#ffd680";
+        ctx.shadowBlur = 28 * glow;
+        ctx.fillStyle = "#ffe599";
+        ctx.beginPath();
+        for (var s = 0; s < 10; s++) {
+          var rad = s % 2 === 0 ? 34 : 15;
+          var ang = (s * Math.PI) / 5 - Math.PI / 2;
+          if (s === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+          else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Snow
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        for (var f = 0; f < flakes.length; f++) {
+          var fl = flakes[f];
+          ctx.beginPath();
+          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+          ctx.fill();
+          fl.y += fl.vy;
+          fl.x += fl.vx;
+          fl.vy += (0.85 - fl.vy) * 0.02;
+          fl.vx *= 0.985;
+          if (fl.y > H + 10) { fl.y = -10; fl.x = Math.random() * W; }
+          if (fl.x < -10) fl.x = W + 10;
+          if (fl.x > W + 10) fl.x = -10;
+        }
+
+        if (boost > 0) boost--;
+        requestAnimationFrame(draw);
+      }
+
+      renderTags();
+      requestAnimationFrame(draw);
     })();
   </script>
 </body>
