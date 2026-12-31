@@ -1,390 +1,89 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Christmas Surprise 🎄</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#030308;color:white;
- font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden
-}
-#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.screen{
- position:relative;z-index:2;min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;padding:25px 14px;text-align:center
-}
-.panel{
- width:min(94%,460px);padding:27px 22px;
- border:1px solid #b94c9c;border-radius:22px;
- background:rgba(12,8,19,.94);
- box-shadow:0 0 35px #9e176b, inset 0 0 25px #35102e
-}
-h1{
- color:#ff79ca;font-size:clamp(26px,6vw,42px);
- text-shadow:0 0 12px #ff168d,0 0 30px #ff168d
-}
-p{color:#e8c7df;line-height:1.7}
-.entry{display:flex;gap:8px;margin:10px 0}
-input{
- flex:1;min-width:0;padding:13px;
- border:1px solid #a44a85;border-radius:10px;
- background:#08060d;color:white;font-size:16px
-}
-button{
- border:1px solid #ff78c9;border-radius:30px;
- padding:12px 23px;background:#581044;color:white;
- font-size:15px;cursor:pointer;margin:8px;
- box-shadow:0 0 18px #db168b
-}
-button:disabled{opacity:.35}
-.remove{padding:8px 15px;background:#6b153e}
-#show{display:none}
-#sceneTitle{
- font-size:clamp(26px,5vw,46px);color:#ff7aca;
- text-shadow:0 0 20px #ff168d;margin:0 0 5px
-}
-#subtitle{font-size:14px;color:#f3c8e5}
-#treeCanvas{
- display:block;width:min(100%,1000px);height:auto;
- filter:drop-shadow(0 0 16px rgba(255,30,160,.2))
-}
-#finalMessage{
- opacity:0;transform:translateY(20px);
- transition:opacity 2s,transform 2s;
- text-shadow:0 0 15px #ff168d;
- font-size:clamp(17px,3vw,27px)
-}
-#finalMessage.visible{opacity:1;transform:translateY(0)}
-.controls{display:flex;justify-content:center;flex-wrap:wrap}
-</style>
-</head>
-<body>
-<canvas id="matrix"></canvas>
-
-<section class="screen" id="setup">
- <div class="panel">
-  <h1>🎄 Christmas Surprise</h1>
-  <p>اصنع شجرة خاصة بأسماء الأشخاص اللي تحبهم ❤️</p>
-  <div id="entries"></div>
-  <button id="add">＋ إضافة اسم</button>
-  <p id="count">0 / 6 أشخاص</p>
-  <button id="start">✨ ابدأ المفاجأة</button>
- </div>
-</section>
-
-<section class="screen" id="show">
- <h1 id="sceneTitle">HAPPY NEW YEAR ❤️</h1>
- <div id="subtitle">✨ A special surprise for special people</div>
- <canvas id="treeCanvas" width="1000" height="820"></canvas>
- <div id="finalMessage">
-  <div>🎄 سنة جديدة حلوة عليكم ❤️</div>
-  <div>وتبقون منورين حياتنا 😂✨</div>
- </div>
- <div class="controls">
-  <button id="music">🎵 شغّل الأغنية</button>
-  <button onclick="location.reload()">↩ تغيير الأسماء</button>
- </div>
-</section>
-
-<audio id="song" src="christmas-song.mp3" loop></audio>
-
-<script>
-// MATRIX BACKGROUND
-const bg=document.getElementById("matrix");
-const bx=bg.getContext("2d");
-let drops=[],bw,bh;
-function resizeBG(){
- bw=bg.width=innerWidth;
- bh=bg.height=innerHeight;
- drops=Array.from({length:Math.ceil(bw/19)},()=>Math.random()*-80);
-}
-resizeBG();addEventListener("resize",resizeBG);
-const symbols="アイウエオカキクケコ0123456789#$%";
-function rain(){
- bx.fillStyle="rgba(3,3,8,.15)";
- bx.fillRect(0,0,bw,bh);
- bx.font="14px monospace";
- drops.forEach((y,i)=>{
-  bx.fillStyle=Math.random()>.5?"#c83a8e":"#71315f";
-  bx.globalAlpha=.3+Math.random()*.4;
-  bx.fillText(symbols[Math.floor(Math.random()*symbols.length)],i*19,y*19);
-  drops[i]+=1.1+Math.random()*1.4;
-  if(drops[i]*19>bh&&Math.random()>.97)drops[i]=0;
- });
- bx.globalAlpha=1;
- requestAnimationFrame(rain);
-}
-rain();
-
-// NAME FORM
-const entries=document.getElementById("entries");
-const add=document.getElementById("add");
-function update(){
- const n=[...entries.querySelectorAll("input")].filter(a=>a.value.trim()).length;
- document.getElementById("count").textContent=n+" / 6 أشخاص";
- add.disabled=entries.children.length>=6;
-}
-function addName(){
- if(entries.children.length>=6)return;
- const row=document.createElement("div");
- row.className="entry";
- const input=document.createElement("input");
- input.placeholder="اسم الشخص";
- input.maxLength=18;
- input.oninput=update;
- const remove=document.createElement("button");
- remove.className="remove";
- remove.textContent="×";
- remove.onclick=()=>{row.remove();update()};
- row.append(input,remove);
- entries.append(row);update();
-}
-add.onclick=addName;addName();
-
-// CINEMATIC CHRISTMAS TREE
-const canvas=document.getElementById("treeCanvas");
-const ctx=canvas.getContext("2d");
-let ornaments=[],particles=[],snow=[];
-let beginning=0,animationStarted=false;
-
-const rand=(a,b)=>a+Math.random()*(b-a);
-const ease=v=>1-Math.pow(1-v,3);
-
-function createScene(names){
- ornaments=names.map((name,i)=>{
-  const positions=[
-   [365,360], [590,345], [270,470],
-   [690,480], [420,565], [570,610]
-  ];
-  const pos=positions[i];
-  return {
-   name,x:pos[0],y:pos[1],
-   color:["#ff398f","#ffd44c","#42dfff","#a87bff","#55e89b","#ff9b43"][i],
-   delay:5000+i*700
-  };
- });
- snow=Array.from({length:150},()=>({
-  x:rand(0,1000),y:rand(0,820),r:rand(1,3),speed:rand(.5,2)
- }));
- particles=Array.from({length:100},()=>({
-  x:rand(200,800),y:rand(180,760),r:rand(1,3),phase:rand(0,7)
- }));
- beginning=performance.now();
- animationStarted=true;
- requestAnimationFrame(render);
-}
-
 function drawBranch(y,width,progress){
  if(progress<=0)return;
+
  ctx.save();
+
+ const w=width*progress;
+ const top=y-185*progress;
+ const bottom=y+35*progress;
+
+ // جسم الغصن ثلاثي الأبعاد
  ctx.beginPath();
- ctx.moveTo(500,y-190*progress);
- ctx.quadraticCurveTo(500-width*.45,y-100*progress,500-width*progress,y+25*progress);
- ctx.quadraticCurveTo(500,y+45*progress,500+width*progress,y+25*progress);
- ctx.quadraticCurveTo(500+width*.45,y-100*progress,500,y-190*progress);
+ ctx.moveTo(500,top);
+
+ ctx.bezierCurveTo(
+  500-w*.22,top+30*progress,
+  500-w*.65,y-65*progress,
+  500-w,bottom
+ );
+
+ // أطراف الأغصان غير المنتظمة
+ for(let i=0;i<=12;i++){
+  const px=500-w+(w*2*i/12);
+  const py=bottom+Math.sin(i*2.4)*9*progress;
+  ctx.lineTo(px,py);
+ }
+
+ ctx.bezierCurveTo(
+  500+w*.65,y-65*progress,
+  500+w*.22,top+30*progress,
+  500,top
+ );
+
  ctx.closePath();
 
- const g=ctx.createLinearGradient(500-width,y,500+width,y);
- g.addColorStop(0,"#073b29");
- g.addColorStop(.25,"#087b43");
- g.addColorStop(.55,"#19a961");
- g.addColorStop(.8,"#087b43");
- g.addColorStop(1,"#043923");
- ctx.fillStyle=g;
- ctx.shadowColor="#00ff9d";
- ctx.shadowBlur=13;
+ const body=ctx.createLinearGradient(500-w,y,500+w,y);
+ body.addColorStop(0,"#032d1b");
+ body.addColorStop(.18,"#07552d");
+ body.addColorStop(.42,"#168c48");
+ body.addColorStop(.55,"#27b965");
+ body.addColorStop(.75,"#08743a");
+ body.addColorStop(1,"#022d1a");
+
+ ctx.fillStyle=body;
+ ctx.shadowColor="#00ff8c";
+ ctx.shadowBlur=20;
  ctx.fill();
  ctx.shadowBlur=0;
- ctx.strokeStyle="rgba(111,255,184,.45)";
+
+ // ظلال داخلية تعطي عمق
+ const shade=ctx.createLinearGradient(0,top,0,bottom);
+ shade.addColorStop(0,"rgba(255,255,255,.2)");
+ shade.addColorStop(.45,"rgba(0,0,0,0)");
+ shade.addColorStop(1,"rgba(0,0,0,.55)");
+
+ ctx.fillStyle=shade;
+ ctx.fill();
+
+ // إبر الشجر
+ for(let i=0;i<260;i++){
+  const px=rand(500-w,500+w);
+  const py=rand(top,bottom);
+
+  const normalized=Math.abs(px-500)/Math.max(1,w);
+  if(py < top+normalized*150*progress)continue;
+
+  ctx.strokeStyle=[
+   "#063d25","#0b713c","#20a95b",
+   "#49d982","#8affb5"
+  ][Math.floor(Math.random()*5)];
+
+  ctx.globalAlpha=rand(.35,.9);
+  ctx.lineWidth=rand(1,3);
+
+  ctx.beginPath();
+  ctx.moveTo(px,py);
+  ctx.lineTo(px+rand(-12,12),py+rand(5,14));
+  ctx.stroke();
+ }
+
+ // أطراف مضيئة للأغصان
+ ctx.globalAlpha=.65;
+ ctx.strokeStyle="#61e99b";
  ctx.lineWidth=2;
  ctx.stroke();
 
- // Individual pine needles
- for(let i=0;i<90;i++){
-  let px=rand(500-width*progress,500+width*progress);
-  let py=rand(y-150*progress,y+30*progress);
-  if(Math.abs(px-500)>width*progress*(py-(y-190*progress))/(220*progress))continue;
-  ctx.strokeStyle=i%3?"#24c77b":"#72e8a6";
-  ctx.globalAlpha=rand(.15,.65);
-  ctx.lineWidth=rand(1,2.5);
-  ctx.beginPath();
-  ctx.moveTo(px,py);
-  ctx.lineTo(px+rand(-9,9),py+rand(5,15));
-  ctx.stroke();
- }
  ctx.globalAlpha=1;
  ctx.restore();
 }
-
-function drawTree(t){
- const grow=ease(Math.min(1,Math.max(0,(t-500)/3200)));
- ctx.save();
- ctx.translate(500,0);
- ctx.scale(1,1);
- ctx.translate(-500,0);
-
- // trunk
- ctx.globalAlpha=grow;
- ctx.fillStyle="#75421e";
- ctx.fillRect(468,710,64,90);
- ctx.globalAlpha=1;
-
- // tree layers grow upward in sequence
- const layers=[
-  [350,180],[450,160],[545,140],[625,110]
- ];
- layers.forEach((l,i)=>{
-  let p=ease(Math.min(1,Math.max(0,(t-700-i*470)/950)));
-  drawBranch(l[0],l[1],p);
- });
-
- // glowing string lights
- if(t>2700){
-  const p=Math.min(1,(t-2700)/1500);
-  ctx.save();
-  ctx.globalAlpha=p;
-  ctx.beginPath();
-  for(let i=0;i<=120;i++){
-   let yy=220+i*3.8;
-   let xx=500+Math.sin(i*.17)*Math.min(190,(yy-160)*.32);
-   if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
-  }
-  ctx.strokeStyle="#ffd56b";
-  ctx.lineWidth=3;
-  ctx.shadowColor="#ffd34f";
-  ctx.shadowBlur=14;
-  ctx.stroke();
-  for(let i=0;i<55;i++){
-   let yy=230+i*8;
-   let xx=500+Math.sin(i*.43)*Math.min(170,(yy-160)*.33);
-   ctx.fillStyle=i%2?"#ffdf80":"#ff5eb3";
-   ctx.beginPath();ctx.arc(xx,yy,3.5+Math.sin(t/180+i)*1.5,0,Math.PI*2);ctx.fill();
-  }
-  ctx.restore();
- }
- ctx.restore();
-}
-
-function drawStar(t){
- if(t<3800)return;
- const p=Math.min(1,(t-3800)/1200);
- const pulse=1+Math.sin(t/180)*.1;
- ctx.save();
- ctx.globalAlpha=p;
- ctx.translate(500,130);
- ctx.scale(pulse,pulse);
- ctx.shadowColor="#ffe45a";ctx.shadowBlur=40;
- ctx.fillStyle="#ffe45a";
- ctx.beginPath();
- for(let i=0;i<10;i++){
-  const a=-Math.PI/2+i*Math.PI/5;
-  const r=i%2?22:48;
-  if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);
-  else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);
- }
- ctx.closePath();ctx.fill();
- ctx.restore();
-}
-
-function drawOrnaments(t){
- ornaments.forEach((o,i)=>{
-  const p=ease(Math.max(0,Math.min(1,(t-o.delay)/1300)));
-  if(p<=0)return;
-  const x=o.x+(1-p)*(i%2?-150:150);
-  const y=o.y+(1-p)*-100;
-  ctx.save();
-  ctx.globalAlpha=p;
-  ctx.strokeStyle="#e7d9df";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(x,y-48);ctx.lineTo(x,y-28);ctx.stroke();
-
-  const grad=ctx.createRadialGradient(x-10,y-12,2,x,y,30);
-  grad.addColorStop(0,"#fff4fa");
-  grad.addColorStop(.2,o.color);
-  grad.addColorStop(1,"#620c49");
-  ctx.fillStyle=grad;
-  ctx.shadowColor=o.color;ctx.shadowBlur=30;
-  ctx.beginPath();ctx.arc(x,y,28,0,Math.PI*2);ctx.fill();
-  ctx.shadowBlur=0;
-  ctx.fillStyle="rgba(255,255,255,.65)";
-  ctx.beginPath();ctx.arc(x-9,y-10,6,0,Math.PI*2);ctx.fill();
-
-  ctx.font="bold 17px Arial";
-  const width=Math.max(76,ctx.measureText(o.name).width+24);
-  ctx.fillStyle="#09050d";
-  ctx.fillRect(x-width/2,y+38,width,31);
-  ctx.strokeStyle=o.color;ctx.lineWidth=2;
-  ctx.strokeRect(x-width/2,y+38,width,31);
-  ctx.fillStyle="#fff";ctx.textAlign="center";
-  ctx.fillText(o.name,x,y+59);
-  ctx.restore();
- });
-}
-
-function render(now){
- const t=now-beginning;
- ctx.clearRect(0,0,1000,820);
-
- // Background atmospheric light
- const glow=ctx.createRadialGradient(500,420,20,500,420,460);
- glow.addColorStop(0,"rgba(0,100,60,.2)");
- glow.addColorStop(1,"rgba(0,0,0,0)");
- ctx.fillStyle=glow;ctx.fillRect(0,0,1000,820);
-
- // Camera zoom effect
- let zoom=1.25-Math.min(1,Math.max(0,(t-2000)/4200))*.25;
- ctx.save();
- ctx.translate(500,420);
- ctx.scale(zoom,zoom);
- ctx.translate(-500,-420);
-
- drawTree(t);
- drawStar(t);
- drawOrnaments(t);
-
- // Magical floating sparkles
- particles.forEach((p,i)=>{
-  const a=.3+.7*(.5+.5*Math.sin(t/280+p.phase));
-  ctx.fillStyle=`rgba(255,220,250,${a})`;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
- });
-
- // Snowfall in foreground
- snow.forEach(s=>{
-  s.y+=s.speed;
-  if(s.y>820){s.y=-5;s.x=rand(0,1000)}
-  ctx.fillStyle="rgba(255,255,255,.75)";
-  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
- });
- ctx.restore();
-
- if(t>10500)document.getElementById("finalMessage").classList.add("visible");
- requestAnimationFrame(render);
-}
-
-document.getElementById("start").onclick=()=>{
- const names=[...entries.querySelectorAll("input")]
- .map(i=>i.value.trim()).filter(Boolean);
- if(!names.length){alert("اكتب اسم واحد على الأقل ❤️");return}
- if(new Set(names).size!==names.length){alert("لا تكرر نفس الاسم");return}
- document.getElementById("setup").style.display="none";
- document.getElementById("show").style.display="flex";
- createScene(names);
-};
-
-const song=document.getElementById("song");
-document.getElementById("music").onclick=async()=>{
- const btn=document.getElementById("music");
- if(song.paused){
-  try{await song.play();btn.textContent="⏸ إيقاف الأغنية"}
-  catch(e){alert("تأكد من وجود christmas-song.mp3 بجانب index.html")}
- }else{
-  song.pause();btn.textContent="🎵 شغّل الأغنية";
- }
-};
-</script>
-</body>
-</html>
