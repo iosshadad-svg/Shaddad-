@@ -3,105 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كرة كريسماس للشلة</title>
-  <style>
-    :root {
-      --bg-deep: #07111f;
-      --bg-mid: #10243a;
-      --gold: #f7cf79;
-      --rose: #ff5c77;
-      --mint: #4be3b0;
-      --glass-edge: rgba(255, 255, 255, 0.35);
-      --text: #f7f4ec;
-      --muted: #b7c4d4;
-    }
+  <title>بطاقة معايدة تفاعلية</title>
 
+  <!-- مكتبة canvas-confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- مكتبة Vanilla Tilt -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+  <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
+      color: #fff8ee;
       background:
-        radial-gradient(circle at 50% 12%, rgba(247, 207, 121, 0.14), transparent 36%),
-        radial-gradient(circle at 18% 82%, rgba(75, 227, 176, 0.10), transparent 42%),
-        linear-gradient(175deg, var(--bg-mid) 0%, var(--bg-deep) 72%, #040912 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 22px 16px 48px;
+        radial-gradient(circle at 20% 20%, rgba(255, 209, 102, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255, 77, 109, 0.16), transparent 42%),
+        linear-gradient(155deg, #0b1628 0%, #11223a 55%, #070e1a 100%);
       overflow-x: hidden;
     }
 
-    .wrap {
-      width: min(860px, 100%);
+    .scene {
+      width: min(420px, 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 18px;
     }
 
-    header {
-      text-align: center;
-      max-width: 620px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--gold);
-      background: rgba(247, 207, 121, 0.1);
-      border: 1px solid rgba(247, 207, 121, 0.28);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(1.6rem, 4vw, 2.35rem);
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .sub {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .composer {
+    .card {
       width: 100%;
-      max-width: 660px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr auto;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 12px;
-      border-radius: 20px;
-      backdrop-filter: blur(12px);
-    }
-
-    @media (max-width: 640px) {
-      .composer { grid-template-columns: 1fr; }
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(4, 10, 20, 0.55);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(247, 207, 121, 0.16);
-    }
-
-    button {
-      border: 0;
-      border-radius: 13px;
+      padding: 36px 28px;
+      border-radius:
