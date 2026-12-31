@@ -3,590 +3,409 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D Christmas Magic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Christmas Magic</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#02050a;color:white;font-family:Arial,sans-serif;overflow:hidden}
-#world{position:fixed;inset:0}
-#world canvas{display:block}
-#setup{
- position:fixed;inset:0;z-index:10;display:flex;
- align-items:center;justify-content:center;padding:15px;
- background:radial-gradient(circle,#15251f,#02050a 75%);
-}
-.panel{
- width:min(440px,95%);padding:25px;
- background:#0c1519ed;border:1px solid #d6b45b;
- border-radius:20px;text-align:center;
- box-shadow:0 0 35px #a77b2d66;
-}
-h1{color:#ffe49a;text-shadow:0 0 18px #c99b39}
-p{color:#d5dce0;line-height:1.6}
-.entry{display:flex;gap:7px;margin:9px 0}
-input{
- flex:1;min-width:0;padding:12px;border-radius:8px;
- background:#081015;color:white;border:1px solid #9c874e;
- font-size:16px
-}
-button{
- border:1px solid #e7c36a;background:#453516;color:#fff;
- padding:12px 20px;border-radius:25px;margin:7px;
- cursor:pointer;font-size:15px
-}
-button:disabled{opacity:.35}
-.remove{background:#681c28}
-#count{color:#f2d48a}
-#hud{
- display:none;position:fixed;z-index:5;inset:0;
- pointer-events:none;text-align:center;
- padding:20px 10px;
-}
-#headline{
- font-size:clamp(25px,5vw,48px);color:#ffe8a4;
- text-shadow:0 0 12px #f4b83e,0 0 35px #f5a51e;
- letter-spacing:2px;margin:5px 0;
- animation:shine 3s infinite alternate;
-}
-#sub{color:#fff0ce;font-size:14px}
-#message{
- position:absolute;bottom:95px;left:0;right:0;
- font-size:clamp(18px,4vw,30px);
- color:#ffe7a0;text-shadow:0 0 20px #e8a52b;
- opacity:0;transform:translateY(25px);
- transition:all 2s;
-}
-#message.show{opacity:1;transform:translateY(0)}
-#controls{
- position:fixed;bottom:15px;left:0;right:0;
- z-index:6;text-align:center;
-}
-#controls button{pointer-events:auto;background:#17221cdd}
-#hint{
- position:absolute;bottom:65px;left:0;right:0;
- font-size:11px;color:#b5c7bb
-}
-@keyframes shine{to{filter:brightness(1.5)}}
+body{margin:0;background:#050812;color:#fff5dc;font-family:Cairo,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+canvas{display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 15%,#02040a99 100%);z-index:1}
+.top{position:fixed;z-index:3;top:25px;left:5%;right:5%;display:flex;justify-content:space-between;direction:ltr}
+.brand{font:13px 'Playfair Display';letter-spacing:4px;color:#e8c77a}
+button{cursor:pointer;font-family:Cairo}
+.sound,.secondary{background:#ffffff0c;color:#f5e5c4;border:1px solid #ffffff40;padding:10px 18px;border-radius:4px}
+.content{position:fixed;z-index:3;right:8%;top:50%;transform:translateY(-50%);width:390px}
+.eyebrow{font:12px 'Playfair Display';letter-spacing:3px;color:#e8c77a;margin-bottom:20px}
+h1{font:58px 'Playfair Display';line-height:1.2;margin:0 0 20px}
+h1 span{display:block;color:#e5c77e;font-style:italic}
+.lead{font-size:14px;line-height:2;color:#d2c9b9;margin-bottom:25px}
+.primary{background:linear-gradient(120deg,#f1d99b,#b98b43);color:#17120b;border:0;padding:13px 22px;font-weight:bold;border-radius:3px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.bottom{position:fixed;z-index:3;bottom:25px;left:5%;right:5%;display:flex;justify-content:space-between;direction:ltr;color:#b7a98d;font:11px 'Playfair Display';letter-spacing:2px}
+.modal{display:none;position:fixed;inset:0;z-index:8;background:#03050beF;place-items:center;padding:20px}
+.modal.open{display:grid}
+.panel{width:min(460px,100%);background:#101720;border:1px solid #c6a96b;padding:28px;border-radius:8px}
+.panel h2{text-align:center;font:32px 'Playfair Display';color:#f6e6c2}
+.panel p{text-align:center;color:#bbb;font-size:12px}
+.name-row{display:flex;gap:8px;margin:9px 0}
+.name-row input{flex:1;min-width:0;padding:12px;background:#ffffff0a;color:white;border:1px solid #ffffff30;border-radius:4px;font:13px Cairo}
+.remove{background:#ffffff10;color:white;border:1px solid #ffffff30;padding:0 14px}
+.add{width:100%;margin-top:10px;background:transparent;border:1px dashed #c9a968;color:#d8bf87;padding:10px}
+.actions{display:flex;gap:10px;margin-top:20px}.actions button{flex:1}
+@media(max-width:700px){.content{top:auto;bottom:12%;right:7%;left:7%;width:auto;text-align:center;transform:none}h1{font-size:46px}.lead{font-size:12px}.cta{justify-content:center}.eyebrow{text-align:center}}
 </style>
 </head>
 <body>
-<div id="world"></div>
-
-<section id="setup">
- <div class="panel">
-  <h1>🎄 Christmas 3D Surprise</h1>
-  <p>اختار أسماء الأشخاص اللي تريد تظهر على شجرة المفاجأة.</p>
-  <div id="entries"></div>
-  <button id="add">＋ إضافة اسم</button>
-  <div id="count">0 / 6</div>
-  <button id="start">✨ اصنع المفاجأة</button>
- </div>
-</section>
-
-<div id="hud">
- <div id="headline">MERRY CHRISTMAS</div>
- <div id="sub">A magical moment for special people ✨</div>
- <div id="message">
-  سنة جديدة حلوة عليكم ❤️<br>
-  أتمنى أيامكم كلها فرح ونجاح
- </div>
- <div id="hint">اسحب الشاشة لتدوير الشجرة • Scroll للتقريب والإبعاد</div>
+<div id="scene"></div><div class="vignette"></div>
+<header class="top">
+<div class="brand">A LITTLE CHRISTMAS MAGIC</div>
+<button class="sound" id="soundBtn">♫ PLAY MUSIC</button>
+</header>
+<main class="content">
+<div class="eyebrow">DECEMBER 2026 · MADE WITH LOVE</div>
+<h1>A season of <span>wonder.</span></h1>
+<p class="lead">بعض اللحظات تصير أحلى بوجود أشخاص مميزين…<br>خلّونا نضيف أسماءكم إلى سحر هالليلة.</p>
+<div class="cta">
+<button class="primary" id="personalize">أضيفوا أسماءكم ✦</button>
+<button class="secondary" id="replay">إعادة المشهد ↻</button>
 </div>
-
-<div id="controls" style="display:none">
- <button id="music">🎵 تشغيل الأغنية</button>
- <button id="camera">🎥 حركة الكاميرا</button>
- <button id="again">↻ إعادة المشهد</button>
+</main>
+<footer class="bottom"><span>CHRISTMAS · 2026</span><span>LET THERE BE LIGHT</span></footer>
+<div class="modal" id="modal">
+<div class="panel">
+<h2>Who’s on the tree?</h2>
+<p>اكتبوا الأسماء اللي تحبون تظهر على الشجرة (لحد 6 أسماء).</p>
+<div id="nameList"></div>
+<button class="add" id="addName">＋ إضافة اسم</button>
+<div class="actions">
+<button class="primary" id="showNames">خلّينا نبدأ ✦</button>
+<button class="secondary" id="closeModal">إلغاء</button>
 </div>
-
-<audio id="song" src="christmas-song.mp3" loop></audio>
+</div>
+</div>
+<audio id="music" src="christmas-song.mp3" loop></audio>
 
 <script type="module">
-import * as THREE from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
-import {OrbitControls} from
-"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
-
-const world=document.getElementById("world");
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x02050a);
-scene.fog=new THREE.FogExp2(0x02050a,.022);
+scene.background=new THREE.Color(0x050812);
+scene.fog=new THREE.FogExp2(0x070b15,.027);
 
-const camera=new THREE.PerspectiveCamera(
- 45,innerWidth/innerHeight,.1,150
-);
-camera.position.set(10,8,17);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+camera.position.set(8,5.1,12);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.25;
-world.appendChild(renderer.domElement);
+renderer.toneMappingExposure=1.15;
+document.querySelector('#scene').appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.dampingFactor=.045;
-controls.minDistance=9;
-controls.maxDistance=29;
+controls.enablePan=false;
+controls.minDistance=7;
+controls.maxDistance=22;
 controls.maxPolarAngle=Math.PI*.49;
-controls.target.set(0,5,0);
+controls.target.set(0,3.2,0);
+controls.autoRotate=true;
+controls.autoRotateSpeed=.35;
 
-scene.add(new THREE.HemisphereLight(0xc6e8ff,0x142317,2));
+scene.add(new THREE.HemisphereLight(0xc8d9ff,0x182018,1.6));
 
-const keyLight=new THREE.DirectionalLight(0xffe3a1,3.5);
-keyLight.position.set(-7,13,9);
-keyLight.castShadow=true;
-scene.add(keyLight);
+const key=new THREE.DirectionalLight(0xffdfaa,3.2);
+key.position.set(-5,10,7);
+key.castShadow=true;
+scene.add(key);
 
-const fillLight=new THREE.PointLight(0x2b8fff,45,35);
-fillLight.position.set(8,7,5);
-scene.add(fillLight);
+const rim=new THREE.PointLight(0x54aaff,75,22);
+rim.position.set(5,5,-4);
+scene.add(rim);
 
-const warmLight=new THREE.PointLight(0xff9c35,55,30);
-warmLight.position.set(-8,4,-5);
-scene.add(warmLight);
+const goldLight=new THREE.PointLight(0xffb84d,65,18);
+goldLight.position.set(-4,4,4);
+scene.add(goldLight);
 
-// Ground
-const ground=new THREE.Mesh(
- new THREE.CircleGeometry(18,100),
- new THREE.MeshStandardMaterial({
-  color:0x101b1a,roughness:.28,metalness:.45
- })
+const floor=new THREE.Mesh(
+new THREE.CircleGeometry(18,96),
+new THREE.MeshStandardMaterial({color:0x0c1420,metalness:.35,roughness:.5})
 );
-ground.rotation.x=-Math.PI/2;
-ground.position.y=-.12;
-ground.receiveShadow=true;
-scene.add(ground);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.08;
+scene.add(floor);
 
-// Soft floor glow
-const floorLight=new THREE.PointLight(0x168d58,30,20);
-floorLight.position.set(0,.4,0);
-scene.add(floorLight);
+const base=new THREE.Mesh(
+new THREE.CylinderGeometry(1.45,1.7,.22,64),
+new THREE.MeshStandardMaterial({color:0x17212b,metalness:.65,roughness:.3})
+);
+base.position.y=.05;
+scene.add(base);
 
-// Tree group
 const tree=new THREE.Group();
 scene.add(tree);
 
-// Main trunk
+const green=new THREE.MeshStandardMaterial({color:0x0c513b,roughness:.83});
+const darkGreen=new THREE.MeshStandardMaterial({color:0x073d31,roughness:.9});
+
 const trunk=new THREE.Mesh(
- new THREE.CylinderGeometry(.35,.65,8,16),
- new THREE.MeshStandardMaterial({
-  color:0x59351c,roughness:.9
- })
+new THREE.CylinderGeometry(.2,.34,2.3,12),
+new THREE.MeshStandardMaterial({color:0x51301e})
 );
-trunk.position.y=4;
-trunk.castShadow=true;
+trunk.position.y=1.1;
 tree.add(trunk);
 
-// Dense pine needles using InstancedMesh
-const needleGeo=new THREE.ConeGeometry(.105,.8,5);
-needleGeo.translate(0,.35,0);
-const needleMat=new THREE.MeshStandardMaterial({
- color:0x08733c,roughness:.8,
- metalness:.05
-});
-const total=3600;
-const needles=new THREE.InstancedMesh(needleGeo,needleMat,total);
+for(let tier=0;tier<8;tier++){
+const y=.85+tier*.66;
+const r=2.05-tier*.205;
+const mesh=new THREE.Mesh(
+new THREE.ConeGeometry(r,1.65,11,3),
+tier%2?green:darkGreen
+);
+mesh.position.y=y+.35;
+mesh.rotation.y=tier*.31;
+tree.add(mesh);
+}
+
+const needleGeo=new THREE.ConeGeometry(.045,.58,5);
+needleGeo.translate(0,.25,0);
+const needles=new THREE.InstancedMesh(
+needleGeo,
+new THREE.MeshStandardMaterial({color:0x287454}),
+2600
+);
 const dummy=new THREE.Object3D();
 
-for(let i=0;i<total;i++){
- const y=.8+Math.random()*8.1;
- const radius=(1-y/10)*3.15;
- const angle=Math.random()*Math.PI*2;
- const r=radius*Math.sqrt(Math.random());
- dummy.position.set(
-  Math.cos(angle)*r,y,
-  Math.sin(angle)*r
- );
- dummy.rotation.set(
-  Math.random()*.35,
-  angle,
-  (Math.random()-.5)*.5
- );
- const scale=.55+Math.random()*.8;
- dummy.scale.set(scale,scale,scale);
- dummy.updateMatrix();
- needles.setMatrixAt(i,dummy.matrix);
+for(let i=0;i<2600;i++){
+const t=Math.random();
+const y=.8+t*5.1;
+const rad=2.05*(1-t)+.08;
+const angle=Math.random()*Math.PI*2;
+const rr=rad*(.62+Math.random()*.42);
+dummy.position.set(Math.cos(angle)*rr,y,Math.sin(angle)*rr);
+dummy.rotation.set((Math.random()-.5)*.8,angle,(Math.random()-.5)*.7);
+dummy.scale.setScalar(.65+Math.random()*.8);
+dummy.updateMatrix();
+needles.setMatrixAt(i,dummy.matrix);
 }
-needles.castShadow=true;
-needles.receiveShadow=true;
 tree.add(needles);
 
-// Layered branch silhouettes
-for(let i=0;i<8;i++){
- const y=1.5+i*.95;
- const radius=3.15*(1-y/10);
- const geo=new THREE.ConeGeometry(radius,.95,12);
- const mat=new THREE.MeshStandardMaterial({
-  color:i%2?0x07562f:0x087b3d,
-  roughness:.85,flatShading:true
- });
- const branch=new THREE.Mesh(geo,mat);
- branch.position.y=y;
- branch.castShadow=true;
- branch.receiveShadow=true;
- tree.add(branch);
-}
-
-// Star at top
+// Star topper
 const starShape=new THREE.Shape();
 for(let i=0;i<10;i++){
- const a=-Math.PI/2+i*Math.PI/5;
- const r=i%2?0.42:1;
- const px=Math.cos(a)*r,py=Math.sin(a)*r;
- if(i===0)starShape.moveTo(px,py);
- else starShape.lineTo(px,py);
+const a=Math.PI/2+i*Math.PI/5;
+const r=i%2?.23:.55;
+const x=Math.cos(a)*r,y=Math.sin(a)*r;
+i?starShape.lineTo(x,y):starShape.moveTo(x,y);
 }
 starShape.closePath();
 
 const star=new THREE.Mesh(
- new THREE.ExtrudeGeometry(starShape,{
-  depth:.18,bevelEnabled:true,bevelSegments:3,
-  bevelSize:.07,bevelThickness:.07
- }),
- new THREE.MeshStandardMaterial({
-  color:0xffd65b,emissive:0xffa900,
-  emissiveIntensity:2,metalness:.7,roughness:.2
- })
+new THREE.ExtrudeGeometry(starShape,{depth:.13,bevelEnabled:true,bevelSegments:3,bevelSize:.045,bevelThickness:.04}),
+new THREE.MeshStandardMaterial({color:0xffd77d,metalness:.8,roughness:.2,emissive:0x9d5b12,emissiveIntensity:.6})
 );
-star.position.set(0,9.8,0);
+star.position.set(0,6.45,0);
 tree.add(star);
 
-const starLight=new THREE.PointLight(0xffc94b,65,12);
-starLight.position.set(0,10,0);
-tree.add(starLight);
+const starGlow=new THREE.PointLight(0xffcf70,35,5);
+starGlow.position.set(0,6.5,0);
+tree.add(starGlow);
 
-// Ornament materials
-const colors=[
- 0xff315f,0xffd34e,0x3fdcff,
- 0xb47aff,0x54edaa,0xff914a
-];
-const ornaments=[];
-const names=[];
-
-function makeNameTexture(name,color){
- const canvas=document.createElement("canvas");
- canvas.width=512;canvas.height=160;
- const ctx=canvas.getContext("2d");
- ctx.fillStyle="#090b10";
- ctx.fillRect(0,0,512,160);
- ctx.strokeStyle="#e9c875";
- ctx.lineWidth=8;
- ctx.strokeRect(5,5,502,150);
- ctx.font="bold 66px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.shadowColor=color;
- ctx.shadowBlur=20;
- ctx.fillStyle="#fff5d6";
- ctx.fillText(name,256,80);
- const texture=new THREE.CanvasTexture(canvas);
- texture.colorSpace=THREE.SRGBColorSpace;
- return texture;
-}
-
-function addOrnament(name,index){
- const y=2+index*1.05;
- const angle=index*2.4;
- const radius=2.5*(1-y/11);
- const pos=new THREE.Vector3(
-  Math.cos(angle)*radius,y,
-  Math.sin(angle)*radius
- );
- const color=colors[index%colors.length];
-
- const material=new THREE.MeshPhysicalMaterial({
-  color,metalness:.35,roughness:.08,
-  clearcoat:1,clearcoatRoughness:.04,
-  emissive:color,emissiveIntensity:.18
- });
- const ball=new THREE.Mesh(
-  new THREE.SphereGeometry(.34,40,32),material
- );
- ball.position.copy(pos);
- ball.castShadow=true;
- tree.add(ball);
-
- // Metal cap
- const cap=new THREE.Mesh(
-  new THREE.CylinderGeometry(.12,.16,.14,16),
-  new THREE.MeshStandardMaterial({
-   color:0xe7c77c,metalness:.9,roughness:.2
-  })
- );
- cap.position.set(pos.x,pos.y+.34,pos.z);
- tree.add(cap);
-
- // Hanging string
- const string=new THREE.Mesh(
-  new THREE.CylinderGeometry(.012,.012,.35,8),
-  new THREE.MeshStandardMaterial({color:0xd6c99d,metalness:.8})
- );
- string.position.set(pos.x,pos.y+.57,pos.z);
- tree.add(string);
-
- // Floating name plaque
- const texture=makeNameTexture(name,color);
- const plaque=new THREE.Mesh(
-  new THREE.PlaneGeometry(1.45,.45),
-  new THREE.MeshBasicMaterial({
-   map:texture,transparent:false,side:THREE.DoubleSide
-  })
- );
- plaque.position.set(pos.x,pos.y-.55,pos.z);
- plaque.lookAt(camera.position);
- tree.add(plaque);
-
- ornaments.push({ball,plaque,cap,string,base:pos,index});
-}
-
-// Spiral light string
-const spiralPoints=[];
-for(let i=0;i<=700;i++){
- const t=i/700;
- const y=.6+t*8.7;
- const radius=3.25*(1-t);
- const angle=t*Math.PI*2*7;
- spiralPoints.push(new THREE.Vector3(
-  Math.cos(angle)*radius,y,
-  Math.sin(angle)*radius
- ));
-}
-const spiral=new THREE.CatmullRomCurve3(spiralPoints);
-const wire=new THREE.Mesh(
- new THREE.TubeGeometry(spiral,800,.035,6,false),
- new THREE.MeshStandardMaterial({
-  color:0xffc65a,emissive:0xffa82c,
-  emissiveIntensity:1.5,metalness:.6
- })
-);
-tree.add(wire);
-
-// Tiny bulbs along the spiral
+// Spiral golden lights
+const bulbs=[];
 const bulbGeo=new THREE.SphereGeometry(.075,12,12);
-const bulbMat=new THREE.MeshStandardMaterial({
- color:0xffe4a0,emissive:0xffb72c,emissiveIntensity:3
-});
-const bulbs=new THREE.InstancedMesh(bulbGeo,bulbMat,120);
-for(let i=0;i<120;i++){
- const p=spiral.getPoint(i/120);
- dummy.position.copy(p);
- dummy.updateMatrix();
- bulbs.setMatrixAt(i,dummy.matrix);
-}
-tree.add(bulbs);
-
-// Snow particles
-const snowCount=1100;
-const snowPositions=new Float32Array(snowCount*3);
-for(let i=0;i<snowCount;i++){
- snowPositions[i*3]= (Math.random()-.5)*22;
- snowPositions[i*3+1]=Math.random()*15;
- snowPositions[i*3+2]=(Math.random()-.5)*22;
-}
-const snowGeo=new THREE.BufferGeometry();
-snowGeo.setAttribute("position",
- new THREE.BufferAttribute(snowPositions,3));
-const snow=new THREE.Points(
- snowGeo,
- new THREE.PointsMaterial({
-  color:0xffffff,size:.055,transparent:true,opacity:.85
- })
+const bulbMats=[0xffd88a,0x7ed8ff,0xff7eaa,0xfff0c4].map(c=>
+new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:2.4})
 );
+
+const points=[];
+for(let i=0;i<460;i++){
+const t=i/459;
+const y=.75+t*5.45;
+const a=t*Math.PI*13;
+const r=1.95*(1-t)+.09;
+points.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));
+}
+const curve=new THREE.CatmullRomCurve3(points);
+tree.add(new THREE.Mesh(
+new THREE.TubeGeometry(curve,700,.018,5,false),
+new THREE.MeshStandardMaterial({color:0xb88a43,metalness:.8,roughness:.3})
+));
+
+for(let i=0;i<110;i++){
+const b=new THREE.Mesh(bulbGeo,bulbMats[i%4]);
+b.position.copy(curve.getPoint(i/109));
+tree.add(b);
+bulbs.push(b);
+}
+
+// Ornaments
+const ornaments=new THREE.Group();
+tree.add(ornaments);
+const colors=[0xc84c65,0xe4bd70,0x70b7c7,0xe8e1d2];
+
+for(let i=0;i<34;i++){
+const t=.15+Math.random()*.77;
+const a=Math.random()*Math.PI*2;
+const r=1.9*(1-t)+.12;
+const m=new THREE.Mesh(
+new THREE.SphereGeometry(.13+Math.random()*.07,20,20),
+new THREE.MeshStandardMaterial({color:colors[i%4],metalness:.72,roughness:.19})
+);
+m.position.set(Math.cos(a)*r,.8+t*5.1,Math.sin(a)*r);
+ornaments.add(m);
+}
+
+// Snow
+const snowCount=1500;
+const snowGeo=new THREE.BufferGeometry();
+const snowPos=new Float32Array(snowCount*3);
+const snowVel=[];
+
+for(let i=0;i<snowCount;i++){
+snowPos[i*3]=(Math.random()-.5)*28;
+snowPos[i*3+1]=Math.random()*15;
+snowPos[i*3+2]=(Math.random()-.5)*24;
+snowVel.push(.35+Math.random()*.8);
+}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({
+color:0xe6efff,size:.045,transparent:true,opacity:.8
+}));
 scene.add(snow);
 
-// Ambient floating golden particles
-const dustCount=450;
-const dustPositions=new Float32Array(dustCount*3);
-for(let i=0;i<dustCount;i++){
- dustPositions[i*3]=(Math.random()-.5)*14;
- dustPositions[i*3+1]=Math.random()*12;
- dustPositions[i*3+2]=(Math.random()-.5)*14;
+// Floating name cards
+const labels=new THREE.Group();
+scene.add(labels);
+
+function roundRect(ctx,x,y,w,h,r){
+ctx.beginPath();
+ctx.moveTo(x+r,y);
+ctx.arcTo(x+w,y,x+w,y+h,r);
+ctx.arcTo(x+w,y+h,x,y+h,r);
+ctx.arcTo(x,y+h,x,y,r);
+ctx.arcTo(x,y,x+w,y,r);
+ctx.closePath();
 }
-const dustGeo=new THREE.BufferGeometry();
-dustGeo.setAttribute("position",
- new THREE.BufferAttribute(dustPositions,3));
-const dust=new THREE.Points(
- dustGeo,
- new THREE.PointsMaterial({
-  color:0xffd77a,size:.045,transparent:true,opacity:.7
- })
+
+function makeLabel(name,index,total){
+const c=document.createElement('canvas');
+c.width=512;c.height=160;
+const x=c.getContext('2d');
+x.fillStyle='rgba(7,13,20,.88)';
+x.strokeStyle='#e6c47b';
+x.lineWidth=5;
+roundRect(x,8,8,496,144,20);
+x.fill();x.stroke();
+x.font='600 58px Cairo,sans-serif';
+x.textAlign='center';x.textBaseline='middle';
+x.fillStyle='#fff0ce';
+x.shadowColor='#e5b85f';x.shadowBlur=18;
+x.fillText(name.slice(0,18),256,80);
+
+const tex=new THREE.CanvasTexture(c);
+tex.colorSpace=THREE.SRGBColorSpace;
+const card=new THREE.Mesh(
+new THREE.PlaneGeometry(1.8,.56),
+new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false})
 );
-scene.add(dust);
-
-// Name form
-const entries=document.getElementById("entries");
-const add=document.getElementById("add");
-function update(){
- const n=[...entries.querySelectorAll("input")]
- .filter(a=>a.value.trim()).length;
- document.getElementById("count").textContent=n+" / 6";
- add.disabled=entries.children.length>=6;
+const t=.27+(index/Math.max(total,1))*.52;
+const a=index*2.4+.4;
+const r=2.2*(1-t)+.25;
+card.position.set(Math.cos(a)*r,.95+t*4.7,Math.sin(a)*r);
+card.scale.setScalar(.001);
+labels.add(card);
 }
-function addName(){
- if(entries.children.length>=6)return;
- const row=document.createElement("div");
- row.className="entry";
- const input=document.createElement("input");
- input.placeholder="اكتب الاسم";
- input.maxLength=18;
- input.oninput=update;
- const del=document.createElement("button");
- del.className="remove";
- del.textContent="×";
- del.onclick=()=>{row.remove();update()};
- row.append(input,del);
- entries.append(row);
- update();
-}
-add.onclick=addName;
-addName();
 
-// Animation timeline
+// Name selection
+const modal=document.querySelector('#modal');
+const list=document.querySelector('#nameList');
+
+function addRow(value=''){
+const d=document.createElement('div');
+d.className='name-row';
+const inp=document.createElement('input');
+inp.placeholder='اكتب الاسم هنا';
+inp.maxLength=24;
+inp.value=value;
+const rm=document.createElement('button');
+rm.className='remove';
+rm.textContent='×';
+rm.onclick=()=>{d.remove();updateAdd()};
+d.append(inp,rm);
+list.append(d);
+updateAdd();
+inp.focus();
+}
+
+function updateAdd(){
+document.querySelector('#addName').disabled=list.children.length>=6;
+}
+
+document.querySelector('#personalize').onclick=()=>{
+modal.classList.add('open');
+if(!list.children.length)addRow();
+};
+
+document.querySelector('#closeModal').onclick=()=>modal.classList.remove('open');
+document.querySelector('#addName').onclick=()=>{if(list.children.length<6)addRow()};
+
+document.querySelector('#showNames').onclick=()=>{
+const names=[...list.querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean);
+if(!names.length){alert('اكتب اسم واحد على الأقل');return}
+labels.clear();
+names.forEach((n,i)=>makeLabel(n,i,names.length));
+modal.classList.remove('open');
+startTime=clock.getElapsedTime();
+};
+
+const music=document.querySelector('#music');
+const soundBtn=document.querySelector('#soundBtn');
+
+soundBtn.onclick=async()=>{
+if(music.paused){
+try{await music.play();soundBtn.textContent='♫ PAUSE MUSIC'}
+catch(e){alert('تأكد أن ملف christmas-song.mp3 موجود بجانب index.html')}
+}else{
+music.pause();
+soundBtn.textContent='♫ PLAY MUSIC';
+}
+};
+
 let startTime=0;
-let cinematic=true;
-let cameraMode=true;
-let started=false;
-
-function begin(names){
- names.forEach((n,i)=>addOrnament(n,i));
- document.getElementById("setup").style.display="none";
- document.getElementById("hud").style.display="block";
- document.getElementById("controls").style.display="block";
- started=true;
- startTime=performance.now();
- animate();
-}
-
-document.getElementById("start").onclick=()=>{
- const chosen=[...entries.querySelectorAll("input")]
- .map(a=>a.value.trim()).filter(Boolean);
- if(!chosen.length){alert("اكتب اسم واحد على الأقل ❤️");return}
- if(new Set(chosen).size!==chosen.length){
-  alert("لا تكرر نفس الاسم");return;
- }
- begin(chosen);
-};
-
-// Camera and full 3D movement
 const clock=new THREE.Clock();
-let elapsed=0;
-let lastFrame=0;
 
-function animate(now){
- if(!started)return;
- requestAnimationFrame(animate);
- const delta=Math.min(clock.getDelta(),.04);
- elapsed+=delta;
+document.querySelector('#replay').onclick=()=>{
+startTime=clock.getElapsedTime();
+labels.children.forEach(c=>c.scale.setScalar(.001));
+controls.autoRotate=true;
+};
 
- // Tree grows from the ground
- const grow=Math.min(1,elapsed/3.5);
- tree.scale.setScalar(THREE.MathUtils.easeOutCubic(grow));
+function animate(){
+requestAnimationFrame(animate);
+const t=clock.getElapsedTime();
+controls.update();
 
- // Cinematic camera movement
- if(cameraMode){
-  const phase=Math.min(1,elapsed/12);
-  const angle=elapsed*.13;
-  const radius=THREE.MathUtils.lerp(20,14,phase);
-  camera.position.x=Math.sin(angle)*radius;
-  camera.position.z=Math.cos(angle)*radius;
-  camera.position.y=6.8+Math.sin(elapsed*.45)*.5;
-  controls.target.set(0,5,0);
- }
+star.rotation.y=Math.sin(t*.7)*.35;
+star.rotation.z=Math.sin(t*.45)*.08;
+starGlow.intensity=27+Math.sin(t*2.4)*9;
 
- // Ornaments swing and rotate
- ornaments.forEach((o,i)=>{
-  const delay=3.8+i*.65;
-  const progress=THREE.MathUtils.clamp((elapsed-delay)/1.1,0,1);
-  o.ball.scale.setScalar(progress);
-  o.plaque.scale.setScalar(progress);
-  o.cap.scale.setScalar(progress);
-  o.string.scale.setScalar(progress);
-  o.ball.rotation.y=elapsed*.8+i;
-  o.ball.position.y=o.base.y+
-   Math.sin(elapsed*2+i)*.045;
-  o.plaque.position.y=o.base.y-.55+
-   Math.sin(elapsed*2+i)*.045;
-  o.plaque.lookAt(camera.position);
- });
+bulbs.forEach((b,i)=>{
+b.material.emissiveIntensity=1.3+Math.sin(t*2.5+i*.45)*1.2;
+b.scale.setScalar(.85+Math.sin(t*2+i)*.18);
+});
+ornaments.rotation.y=Math.sin(t*.25)*.12;
 
- // Star sparkle
- star.rotation.y=elapsed*.35;
- star.rotation.z=Math.sin(elapsed*.8)*.08;
- star.scale.setScalar(1+Math.sin(elapsed*2)*.035);
- starLight.intensity=55+Math.sin(elapsed*3)*15;
-
- // Tree gentle motion
- needles.rotation.y=Math.sin(elapsed*.3)*.025;
- wire.rotation.y=Math.sin(elapsed*.3)*.025;
- bulbs.rotation.y=wire.rotation.y;
-
- // Snow falls
- const positions=snow.geometry.attributes.position;
- for(let i=0;i<snowCount;i++){
-  let y=positions.getY(i)-delta*(.7+(i%5)*.18);
-  if(y<0)y=15;
-  positions.setY(i,y);
- }
- positions.needsUpdate=true;
-
- // Golden dust floats
- const dp=dust.geometry.attributes.position;
- for(let i=0;i<dustCount;i++){
-  let y=dp.getY(i)+delta*.15;
-  if(y>13)y=0;
-  dp.setY(i,y);
- }
- dp.needsUpdate=true;
-
- // Message reveal
- if(elapsed>12){
-  document.getElementById("message").classList.add("show");
- }
-
- controls.update();
- renderer.render(scene,camera);
+const p=snow.geometry.attributes.position.array;
+for(let i=0;i<snowCount;i++){
+p[i*3+1]-=snowVel[i]*.012;
+p[i*3]+=Math.sin(t*.4+i)*.0009;
+if(p[i*3+1]<0){
+p[i*3+1]=15;
+p[i*3]=(Math.random()-.5)*28;
 }
+}
+snow.geometry.attributes.position.needsUpdate=true;
 
-// Buttons
-const song=document.getElementById("song");
-document.getElementById("music").onclick=async()=>{
- const btn=document.getElementById("music");
- if(song.paused){
-  try{await song.play();btn.textContent="⏸ إيقاف الأغنية"}
-  catch(e){alert("تأكد أن christmas-song.mp3 موجود بجانب index.html")}
- }else{
-  song.pause();btn.textContent="🎵 تشغيل الأغنية";
- }
-};
+labels.children.forEach((c,i)=>{
+const progress=Math.max(0,Math.min(1,(t-startTime-i*.48)/1.15));
+const eased=1-Math.pow(1-progress,3);
+c.scale.setScalar(.001+eased*.95);
+c.lookAt(camera.position);
+});
 
-document.getElementById("camera").onclick=()=>{
- cameraMode=!cameraMode;
- document.getElementById("camera").textContent=
- cameraMode?"🎥 إيقاف حركة الكاميرا":"🎥 تشغيل حركة الكاميرا";
-};
+renderer.render(scene,camera);
+}
+animate();
 
-document.getElementById("again").onclick=()=>{
- ornaments.forEach(o=>{
-  tree.remove(o.ball);tree.remove(o.plaque);
-  tree.remove(o.cap);tree.remove(o.string);
- });
- ornaments.length=0;
- tree.scale.setScalar(0);
- document.getElementById("message").classList.remove("show");
- elapsed=0;
- startTime=performance.now();
-};
-
-addEventListener("resize",()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
 });
 </script>
 </body>
