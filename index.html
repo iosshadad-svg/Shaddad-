@@ -3,31 +3,33 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Magic ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Surprise ❤️</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap');
 
 *{box-sizing:border-box}
 body{
- margin:0;overflow:hidden;background:#030610;color:white;
- font-family:Cairo,sans-serif;
+ margin:0;background:#030611;color:white;overflow:hidden;
+ font-family:'Cairo',sans-serif;
 }
-#scene{position:fixed;inset:0;z-index:0}
-canvas{display:block}
+#stage{position:fixed;inset:0;width:100%;height:100%}
 #intro{
  position:fixed;inset:0;z-index:10;
  display:flex;align-items:center;justify-content:center;
  padding:20px;
  background:
- radial-gradient(ellipse at 50% 90%,#17334a55,transparent 60%),
+ radial-gradient(ellipse at 50% 90%,#1a3c5055,transparent 60%),
  linear-gradient(145deg,#02040c,#111a2c,#03040a);
+ transition:opacity 1s,visibility 1s;
 }
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
 .card{
  width:min(460px,100%);padding:32px 25px;text-align:center;
- background:#08101de8;border:1px solid #d7b66a44;
- border-radius:24px;box-shadow:0 20px 90px #0009;
+ background:rgba(8,16,29,.91);
+ border:1px solid #d7b66a44;border-radius:24px;
+ box-shadow:0 20px 90px #0009,0 0 35px #d9b15b15;
  backdrop-filter:blur(15px);
 }
 .eyebrow{color:#e9c879;letter-spacing:4px;font-size:11px}
@@ -43,8 +45,8 @@ input,textarea{
  background:#ffffff0b;color:white;font:inherit;
  text-align:center;outline:none;
 }
-textarea{min-height:80px;resize:vertical}
 input:focus,textarea:focus{border-color:#e6c16d}
+textarea{min-height:80px;resize:vertical}
 button{
  border:0;border-radius:40px;padding:13px 28px;
  background:linear-gradient(110deg,#bd8735,#ffedb1,#c18e3c);
@@ -53,70 +55,76 @@ button{
 }
 #start{width:100%;margin-top:10px}
 #hint{font-size:10px;color:#8996a9;margin-top:16px}
-
+#label{
+ position:fixed;z-index:4;top:22px;left:0;right:0;
+ text-align:center;letter-spacing:4px;font-size:10px;
+ color:#f4d99a;opacity:0;transition:1s;
+}
 #lyrics{
- position:fixed;z-index:4;top:13%;left:5%;right:5%;
+ position:fixed;z-index:4;top:12%;left:4%;right:4%;
  text-align:center;pointer-events:none;opacity:0;
+ transition:opacity .4s;
 }
 #lyricText{
  font-family:Amiri,serif;
- font-size:clamp(28px,6vw,65px);
+ font-size:clamp(27px,6vw,64px);
  color:#fff0c5;line-height:1.7;
- text-shadow:0 0 15px #ffc85b,0 0 45px #e99a24;
+ text-shadow:0 0 15px #ffc85b,0 0 45px #e99a24,0 3px 9px #000;
 }
 .word{
  display:inline-block;margin:0 4px;
- animation:wordIn .7s cubic-bezier(.16,1,.3,1) both;
+ animation:wordIn .65s cubic-bezier(.16,1,.3,1) both;
 }
 @keyframes wordIn{
- from{opacity:0;filter:blur(12px);transform:translateY(30px) scale(.65)}
- to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+ from{opacity:0;filter:blur(12px);transform:translateY(35px) scale(.65) rotate(-8deg)}
+ to{opacity:1;filter:blur(0);transform:none}
 }
 #lyrics.party .word{
  color:#ffe18a;
  text-shadow:0 0 20px #ffb62e,0 0 55px #ff7000;
+ animation-name:partyIn;
+}
+@keyframes partyIn{
+ 0%{opacity:0;filter:blur(15px);transform:scale(.3) rotate(-18deg)}
+ 65%{opacity:1;transform:scale(1.25) rotate(5deg)}
+ 100%{opacity:1;filter:blur(0);transform:scale(1)}
 }
 #messageEnd{
- position:fixed;z-index:5;left:7%;right:7%;bottom:13%;
+ position:fixed;z-index:5;left:7%;right:7%;bottom:12%;
  text-align:center;opacity:0;pointer-events:none;
- font-family:Amiri,serif;font-size:clamp(26px,5vw,50px);
- color:#ffe7a5;text-shadow:0 0 25px #ffbd51;
+ font-family:Amiri,serif;font-size:clamp(26px,5vw,48px);
+ color:#ffe7a5;text-shadow:0 0 25px #ffbd51,0 0 50px #ff9c24;
 }
 #messageEnd.show{animation:ending 2s ease forwards}
 @keyframes ending{
  from{opacity:0;transform:translateY(30px) scale(.8);filter:blur(10px)}
  to{opacity:1;transform:none;filter:blur(0)}
 }
-#label{
- position:fixed;z-index:4;top:24px;left:0;right:0;
- text-align:center;letter-spacing:5px;font-size:10px;
- color:#f4d99a;opacity:0;transition:1s;
-}
 #flash{
  position:fixed;inset:0;z-index:6;background:white;
  opacity:0;pointer-events:none;
 }
 #replay{
- position:fixed;z-index:8;bottom:25px;left:50%;
- transform:translateX(-50%);opacity:0;pointer-events:none;
+ position:fixed;z-index:8;bottom:22px;left:50%;
+ transform:translateX(-50%);
+ opacity:0;pointer-events:none;transition:opacity .5s;
 }
 #replay.show{opacity:1;pointer-events:auto}
-#loading{
- position:fixed;z-index:7;bottom:20px;left:0;right:0;
- text-align:center;font-size:11px;color:#e8d29e;
- opacity:0;pointer-events:none;
+#soundStatus{
+ position:fixed;bottom:12px;left:0;right:0;
+ z-index:7;text-align:center;color:#e6d5a6;
+ font-size:11px;pointer-events:none;
 }
 @media(max-width:600px){
  .card{padding:25px 18px}
- #lyrics{top:17%}
+ #lyrics{top:16%}
 }
 </style>
 </head>
 
 <body>
 
-<div id="scene"></div>
-<div id="flash"></div>
+<canvas id="stage"></canvas>
 
 <section id="intro">
  <div class="card">
@@ -133,27 +141,30 @@ button{
 <div id="label">MERRY CHRISTMAS · A NIGHT TO REMEMBER</div>
 <div id="lyrics"><div id="lyricText"></div></div>
 <div id="messageEnd"></div>
-<div id="loading"></div>
+<div id="flash"></div>
+<div id="soundStatus"></div>
 <button id="replay">إعادة المفاجأة ↻</button>
 
 <audio id="music" src="christmas-song.mp3" preload="auto"></audio>
 
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+<script>
+(()=>{
+'use strict';
 
+const canvas=document.getElementById('stage');
+const ctx=canvas.getContext('2d');
+const music=document.getElementById('music');
 const $=id=>document.getElementById(id);
-const music=$('music');
 
-let scene,camera,renderer,clock;
-let tree,ornaments=[],bulbs=[],spotlights=[];
-let santa,santaArms=[];
-let snow,stars;
-let audioContext,analyser,frequencyData;
-let started=false,finished=false;
-let treeShown=false,lyricIndex=-1;
-let bass=0,treeScale=0;
-let savedNames=[],savedMessage='';
+let W=innerWidth,H=innerHeight,DPR=1;
+let active=false,treeVisible=false,ended=false;
+let startTime=0,lastTime=0,elapsed=0;
+let snow=[],stars=[],lights=[],ornaments=[];
+let names=[],message='';
+let bass=0,audioContext=null,analyser=null,source=null;
+let lyricIndex=-1;
+let flashPower=0;
+let animationId=0;
 
 const lyrics=[
 'آني وياك هذا العيد، وكريسمسنا جديد',
@@ -167,429 +178,397 @@ const lyrics=[
 'آه يا كريسمس، يا كريسمس يا حبيبي'
 ];
 
-// نسب تقريبية من مدة الأغنية
+// التوقيت موزع على مدة الأغنية بشكل تقريبي
 const cues=[0,.105,.215,.325,.435,.545,.655,.765,.875];
 
-function mat(color,emissive=0,metalness=.1,roughness=.5){
- return new THREE.MeshStandardMaterial({
-  color,emissive,metalness,roughness
- });
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function resize(){
+ W=innerWidth;H=innerHeight;
+ DPR=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(W*DPR);
+ canvas.height=Math.round(H*DPR);
+ canvas.style.width=W+'px';
+ canvas.style.height=H+'px';
+ ctx.setTransform(DPR,0,0,DPR,0,0);
+ createParticles();
 }
+window.addEventListener('resize',resize);
 
-function sphere(parent,x,y,z,r,color,emissive=0){
- const m=new THREE.Mesh(
-  new THREE.SphereGeometry(r,20,20),
-  mat(color,emissive,.45,.25)
- );
- m.position.set(x,y,z);
- parent.add(m);
- return m;
-}
-
-function init(){
- scene=new THREE.Scene();
- scene.background=new THREE.Color(0x030610);
- scene.fog=new THREE.FogExp2(0x030610,.027);
-
- camera=new THREE.PerspectiveCamera(
-  43,innerWidth/innerHeight,.1,100
- );
- camera.position.set(0,3.2,11);
- camera.lookAt(0,2,0);
-
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.setSize(innerWidth,innerHeight);
- renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.35;
- $('scene').appendChild(renderer.domElement);
-
- scene.add(new THREE.AmbientLight(0x9bb5d5,1.1));
-
- const moon=new THREE.PointLight(0x9abfff,35,30);
- moon.position.set(-5,8,4);
- scene.add(moon);
-
- const warm=new THREE.PointLight(0xffcf78,35,20);
- warm.position.set(3,5,4);
- scene.add(warm);
-
- createSnow();
- createStars();
- createFloor();
-
- clock=new THREE.Clock();
- animate();
-}
-
-function createFloor(){
- const floor=new THREE.Mesh(
-  new THREE.CircleGeometry(12,64),
-  new THREE.MeshStandardMaterial({
-   color:0x101c2a,roughness:.8,metalness:.15
-  })
- );
- floor.rotation.x=-Math.PI/2;
- floor.position.y=-.65;
- scene.add(floor);
-
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(2.1,.025,8,100),
-  new THREE.MeshBasicMaterial({color:0x8e7040})
- );
- ring.rotation.x=Math.PI/2;
- ring.position.y=-.62;
- scene.add(ring);
-}
-
-function createStars(){
- const count=500;
- const positions=new Float32Array(count*3);
- for(let i=0;i<count;i++){
-  positions[i*3]=(Math.random()-.5)*25;
-  positions[i*3+1]=Math.random()*12;
-  positions[i*3+2]=-4-Math.random()*10;
+function createParticles(){
+ snow=[];
+ stars=[];
+ for(let i=0;i<Math.min(240,Math.floor(W*H/5000));i++){
+  snow.push({
+   x:rand(0,W),y:rand(0,H),r:rand(1,3.4),
+   speed:rand(25,95),drift:rand(-18,18),
+   phase:rand(0,Math.PI*2)
+  });
  }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
- stars=new THREE.Points(
-  geo,new THREE.PointsMaterial({
-   color:0xffe6b0,size:.035,transparent:true,opacity:.8
-  })
- );
- scene.add(stars);
-}
-
-function createSnow(){
- const count=2200;
- const p=new Float32Array(count*3);
- for(let i=0;i<count;i++){
-  p[i*3]=(Math.random()-.5)*19;
-  p[i*3+1]=Math.random()*12;
-  p[i*3+2]=(Math.random()-.5)*15;
+ for(let i=0;i<130;i++){
+  stars.push({
+   x:rand(0,W),y:rand(0,H*.8),
+   r:rand(.5,1.8),phase:rand(0,7)
+  });
  }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute('position',new THREE.BufferAttribute(p,3));
- snow=new THREE.Points(
-  geo,new THREE.PointsMaterial({
-   color:0xffffff,size:.055,transparent:true,opacity:.9
-  })
- );
- scene.add(snow);
 }
 
-function textTexture(value){
- const c=document.createElement('canvas');
- c.width=512;c.height=256;
- const ctx=c.getContext('2d');
- ctx.clearRect(0,0,512,256);
- ctx.shadowColor='#ffe2a0';
- ctx.shadowBlur=24;
- ctx.fillStyle='#fff1c5';
- ctx.font='bold 65px Cairo, sans-serif';
- ctx.textAlign='center';
- ctx.textBaseline='middle';
- ctx.fillText(value,256,128,480);
- const tex=new THREE.CanvasTexture(c);
- tex.colorSpace=THREE.SRGBColorSpace;
- return tex;
-}
-
-function createNameDecoration(name,index){
- const group=new THREE.Group();
- const colors=[
-  0xd8a83e,0xb83243,0x389e85,
-  0x7862bd,0xc5d7e8,0xe5d5a5
- ];
- const color=colors[index%colors.length];
-
- const ball=sphere(group,0,0,0,.32,color,color);
- ball.material.emissiveIntensity=.16;
-
- const ring=new THREE.Mesh(
-  new THREE.TorusGeometry(.35,.022,8,40),
-  mat(0xffe4a1,0x77511c,.8,.2)
- );
- ring.rotation.x=Math.PI/2;
- group.add(ring);
-
- const cap=new THREE.Mesh(
-  new THREE.CylinderGeometry(.085,.085,.09,16),
-  mat(0xffd77b,0x996020,.8,.2)
- );
- cap.position.y=.34;
- group.add(cap);
-
- const label=new THREE.Sprite(
-  new THREE.SpriteMaterial({
-   map:textTexture(name),transparent:true,depthWrite:false
-  })
- );
- label.scale.set(1.35,.68,1);
- label.position.z=.37;
- group.add(label);
-
- const t=(index+1)/(savedNames.length+1);
- const y=.65+t*2.65;
- const radius=1.65*(1-(y/4.2)*.83);
- const angle=index*2.4+.5;
-
- group.position.set(
-  Math.cos(angle)*radius,y,
-  Math.sin(angle)*radius
- );
- group.userData={
-  baseY:y,phase:index*1.7
+function geometry(){
+ const mobile=W<650;
+ return {
+  cx:mobile?W*.5:W*.48,
+  cy:H*.91,
+  base:Math.min(H*.65,W*.62),
+  top:mobile?H*.34:H*.16
  };
- tree.add(group);
- ornaments.push(group);
 }
 
-function createTree(){
- tree=new THREE.Group();
- scene.add(tree);
- ornaments=[];
- bulbs=[];
+function drawBackground(t){
+ const g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,'#030714');
+ g.addColorStop(.5,'#0a1930');
+ g.addColorStop(1,'#07101b');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 
- // جذع الشجرة
- const trunk=new THREE.Mesh(
-  new THREE.CylinderGeometry(.2,.32,.95,24),
-  mat(0x704326)
- );
- trunk.position.y=-.3;
- tree.add(trunk);
+ const glow=ctx.createRadialGradient(W*.5,H*.7,10,W*.5,H*.7,W*.7);
+ glow.addColorStop(0,'rgba(27,83,92,.23)');
+ glow.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
 
- // أغصان كثيفة على شكل طبقات متدرجة
+ stars.forEach(s=>{
+  const a=.3+.6*(.5+.5*Math.sin(t*1.5+s.phase));
+  ctx.globalAlpha=a;
+  ctx.fillStyle='#ffe7b0';
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+
+ // أرض ثلجية
+ const floor=ctx.createLinearGradient(0,H*.84,0,H);
+ floor.addColorStop(0,'#b5d8e6');
+ floor.addColorStop(1,'#253f58');
+ ctx.fillStyle=floor;
+ ctx.beginPath();
+ ctx.moveTo(0,H*.9);
+ ctx.quadraticCurveTo(W*.5,H*.82,W,H*.91);
+ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+}
+
+function drawSnow(dt,t){
+ snow.forEach(s=>{
+  s.y+=s.speed*dt;
+  s.x+=Math.sin(t+s.phase)*s.drift*dt;
+  if(s.y>H+5){s.y=-5;s.x=rand(0,W)}
+  if(s.x<-5)s.x=W+5;
+  if(s.x>W+5)s.x=-5;
+  ctx.globalAlpha=.4+s.r*.16;
+  ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+}
+
+function treePoint(g,level,angle){
+ const y=g.cy-g.base*level;
+ const radius=g.base*.35*(1-level);
+ return {x:g.cx+Math.cos(angle)*radius,y,
+  r:radius};
+}
+
+function drawTree(t){
+ const g=geometry();
+ const x=g.cx,y=g.cy,base=g.base,top=g.top;
+ const scale=clamp((elapsed-.2)*1.8,0,1);
+ const ease=1-Math.pow(1-scale,3);
+
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(ease,ease);
+ ctx.translate(-x,-y);
+
+ // ظل الشجرة
+ const shadow=ctx.createRadialGradient(x,y,5,x,y,base*.6);
+ shadow.addColorStop(0,'#0009');
+ shadow.addColorStop(1,'#0000');
+ ctx.fillStyle=shadow;
+ ctx.beginPath();ctx.ellipse(x,y,base*.6,base*.1,0,0,Math.PI*2);ctx.fill();
+
+ // الجذع
+ const trunkW=base*.09;
+ const trunkH=base*.17;
+ const trunk=ctx.createLinearGradient(x-trunkW,0,x+trunkW,0);
+ trunk.addColorStop(0,'#43251b');
+ trunk.addColorStop(.5,'#a16a3a');
+ trunk.addColorStop(1,'#392016');
+ ctx.fillStyle=trunk;
+ ctx.fillRect(x-trunkW/2,y-trunkH,trunkW,trunkH);
+
+ // فروع الشجرة بخمس طبقات
  const layers=[
-  {r:1.85,h:1.65,y:.45},
-  {r:1.55,h:1.55,y:1.2},
-  {r:1.25,h:1.5,y:2.0},
-  {r:.95,h:1.35,y:2.8},
-  {r:.62,h:1.05,y:3.45}
+  {w:.48,h:.29,y:.12},
+  {w:.40,h:.28,y:.29},
+  {w:.32,h:.26,y:.47},
+  {w:.24,h:.23,y:.65},
+  {w:.15,h:.21,y:.82}
  ];
 
  layers.forEach((l,i)=>{
-  const cone=new THREE.Mesh(
-   new THREE.ConeGeometry(l.r,l.h,48,5),
-   new THREE.MeshStandardMaterial({
-    color:i%2?0x07502f:0x0c7042,
-    roughness:.85
-   })
-  );
-  cone.position.y=l.y;
-  tree.add(cone);
+  const topY=y-base*l.y;
+  const width=base*l.w;
+  const height=base*l.h;
 
-  // أطراف أغصان صغيرة موزعة حول الطبقة
-  for(let j=0;j<28;j++){
-   const a=j/28*Math.PI*2+i*.37;
-   const rr=l.r*.78;
-   const twig=new THREE.Mesh(
-    new THREE.ConeGeometry(.11,.48,7),
-    mat(i%2?0x0b7041:0x126d40)
-   );
-   twig.position.set(
-    Math.cos(a)*rr,
-    l.y-l.h*.22,
-    Math.sin(a)*rr
-   );
-   twig.rotation.z=Math.cos(a)*-.5;
-   twig.rotation.x=Math.sin(a)*.5;
-   tree.add(twig);
-  }
+  const grad=ctx.createLinearGradient(x-width,topY,x+width,topY+height);
+  grad.addColorStop(0,'#073b2b');
+  grad.addColorStop(.35,i%2?'#087144':'#0b824c');
+  grad.addColorStop(.75,'#075034');
+  grad.addColorStop(1,'#03291f');
+
+  ctx.fillStyle=grad;
+  ctx.beginPath();
+  ctx.moveTo(x,topY-height*.35);
+  ctx.bezierCurveTo(
+   x-width*.45,topY+height*.25,
+   x-width*.95,topY+height*.55,
+   x-width,topY+height
+  );
+  ctx.quadraticCurveTo(x,topY+height*.8,x+width,topY+height);
+  ctx.bezierCurveTo(
+   x+width*.95,topY+height*.55,
+   x+width*.45,topY+height*.25,
+   x,topY-height*.35
+  );
+  ctx.fill();
+
+  // حواف مضيئة على الأغصان
+  ctx.strokeStyle='rgba(115,221,154,.32)';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(x-width*.8,topY+height*.7);
+  ctx.quadraticCurveTo(x,topY+height*.88,x+width*.8,topY+height*.7);
+  ctx.stroke();
  });
 
- // شريط الإضاءة الحلزوني
- const points=[];
- for(let i=0;i<500;i++){
-  const t=i/499;
-  const y=.05+t*3.9;
-  const r=1.83*(1-t*.9);
-  const a=t*Math.PI*13;
-  points.push(new THREE.Vector3(
-   Math.cos(a)*r,y,Math.sin(a)*r
-  ));
+ // حلزون الإضاءة
+ ctx.save();
+ ctx.shadowBlur=14;
+ ctx.shadowColor='#ffd15c';
+ ctx.strokeStyle='#ffe08a';
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ for(let i=0;i<=350;i++){
+  const u=i/350;
+  const yy=y-base*(.1+u*.79);
+  const radius=base*.35*(1-u*.9);
+  const a=u*Math.PI*11+t*.15;
+  const px=x+Math.cos(a)*radius;
+  if(i===0)ctx.moveTo(px,yy);
+  else ctx.lineTo(px,yy);
  }
- const spiral=new THREE.Mesh(
-  new THREE.TubeGeometry(
-   new THREE.CatmullRomCurve3(points),500,.025,8,false
-  ),
-  new THREE.MeshStandardMaterial({
-   color:0xffd46a,emissive:0xffa820,
-   emissiveIntensity:2.5
-  })
- );
- tree.add(spiral);
+ ctx.stroke();
+ ctx.restore();
 
- // كرات ملونة على أغصان الشجرة
- const baubleColors=[
-  0xe6b94e,0xc52e42,0x6abbd1,0xf1e7d3,0x8a6bd1
- ];
-
- for(let i=0;i<75;i++){
-  const t=.08+Math.random()*.86;
-  const y=.3+t*3.65;
-  const r=1.7*(1-t*.86);
-  const a=Math.random()*Math.PI*2;
-  const color=baubleColors[i%baubleColors.length];
-  const b=sphere(
-   tree,Math.cos(a)*r,y,Math.sin(a)*r,
-   .075+Math.random()*.045,color,color
-  );
-  b.material.emissiveIntensity=.2;
-  bulbs.push(b);
+ // نقاط الزينة الصغيرة
+ for(let i=0;i<95;i++){
+  const u=(i*.618033)%1;
+  const angle=i*2.399+t*.08;
+  const radius=base*.34*(1-u*.85);
+  const px=x+Math.cos(angle)*radius;
+  const py=y-base*(.12+u*.76);
+  const colors=['#ffe27b','#e94753','#82dfff','#fff2d0','#b99aff'];
+  ctx.save();
+  ctx.shadowColor=colors[i%colors.length];
+  ctx.shadowBlur=8;
+  ctx.fillStyle=colors[i%colors.length];
+  ctx.beginPath();
+  ctx.arc(px,py,2.2+(i%3),0,Math.PI*2);
+  ctx.fill();ctx.restore();
  }
 
- // نجمة ذهبية أعلى الشجرة
- const shape=new THREE.Shape();
+ // كرات الزينة المسماة
+ ornaments.forEach((o,i)=>{
+  const pulse=1+Math.sin(t*2+i)*.06;
+  const bx=o.x,by=o.y+Math.sin(t*1.2+i)*2;
+  ctx.save();
+  ctx.translate(bx,by);
+  ctx.scale(pulse,pulse);
+
+  ctx.strokeStyle='#e8c77b';
+  ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,-o.r-7);ctx.lineTo(0,-o.r);ctx.stroke();
+
+  const grad=ctx.createRadialGradient(-o.r*.3,-o.r*.4,1,0,0,o.r);
+  grad.addColorStop(0,'#fff3bd');
+  grad.addColorStop(.2,o.color);
+  grad.addColorStop(1,'#28131a');
+  ctx.fillStyle=grad;
+  ctx.shadowColor=o.color;
+  ctx.shadowBlur=16;
+  ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill();
+
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#fff9e9';
+  ctx.font=`bold ${Math.max(9,o.r*.52)}px Cairo`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(o.name,0,1,o.r*1.8);
+  ctx.restore();
+ });
+
+ // النجمة أعلى الشجرة
+ const starY=y-base*.91;
+ const starSize=base*.055*(1+Math.sin(t*3)*.07);
+ ctx.save();
+ ctx.translate(x,starY);
+ ctx.rotate(Math.sin(t*.8)*.1);
+ ctx.shadowColor='#ffdb65';
+ ctx.shadowBlur=35;
+ ctx.fillStyle='#ffe9a1';
+ ctx.beginPath();
  for(let i=0;i<10;i++){
-  const a=i*Math.PI/5-Math.PI/2;
-  const r=i%2===0?.43:.19;
-  const x=Math.cos(a)*r,y=Math.sin(a)*r;
-  if(i===0)shape.moveTo(x,y);
-  else shape.lineTo(x,y);
+  const a=-Math.PI/2+i*Math.PI/5;
+  const r=i%2===0?starSize:starSize*.43;
+  const px=Math.cos(a)*r,py=Math.sin(a)*r;
+  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
  }
- shape.closePath();
+ ctx.closePath();ctx.fill();
+ ctx.restore();
 
- const star=new THREE.Mesh(
-  new THREE.ShapeGeometry(shape),
-  new THREE.MeshStandardMaterial({
-   color:0xffd45e,emissive:0xffb51b,
-   emissiveIntensity:2.5,side:THREE.DoubleSide
-  })
- );
- star.position.y=4.25;
- tree.add(star);
-
- const starLight=new THREE.PointLight(0xffd36a,18,5);
- starLight.position.y=4.25;
- tree.add(starLight);
-
- // أسماء أصحاب المفاجأة
- savedNames.forEach(createNameDecoration);
-
- tree.position.set(-1.1,-.1,0);
- tree.scale.setScalar(.001);
+ ctx.restore();
 }
 
-function createSanta(){
- santa=new THREE.Group();
- scene.add(santa);
- santa.position.set(2.7,-.35,.3);
+function drawSanta(t){
+ const g=geometry();
+ const x=W<650?W*.84:W*.78;
+ const y=g.cy-g.base*.08;
+ const dance=Math.sin(t*4)*8;
+ const jump=Math.abs(Math.sin(t*3)) * 8;
 
- const red=mat(0xc51e32,0x310008);
- const white=mat(0xf5eee3);
- const skin=mat(0xf0bd91);
- const black=mat(0x17151a);
+ ctx.save();
+ ctx.translate(x,y-jump);
+ ctx.rotate(Math.sin(t*3)*.08);
+
+ // ظل
+ ctx.fillStyle='#0006';
+ ctx.beginPath();ctx.ellipse(0,8,30,8,0,0,Math.PI*2);ctx.fill();
+
+ // الرجلين
+ ctx.strokeStyle='#17151a';ctx.lineWidth=12;ctx.lineCap='round';
+ ctx.beginPath();
+ ctx.moveTo(-10,-18);ctx.lineTo(-15+dance*.3,0);
+ ctx.moveTo(10,-18);ctx.lineTo(15-dance*.3,0);
+ ctx.stroke();
 
  // الجسم
- const body=new THREE.Mesh(
-  new THREE.SphereGeometry(.55,28,24),
-  red
- );
- body.scale.set(1,.95,.8);
- body.position.y=1.05;
- santa.add(body);
+ const body=ctx.createRadialGradient(-10,-65,3,0,-48,40);
+ body.addColorStop(0,'#f44b50');
+ body.addColorStop(1,'#8d101e');
+ ctx.fillStyle=body;
+ ctx.beginPath();ctx.ellipse(0,-48,29,36,0,0,Math.PI*2);ctx.fill();
 
- // الرأس
- sphere(santa,0,1.85,0,.39,skin);
+ // الحزام
+ ctx.fillStyle='#17151a';ctx.fillRect(-26,-54,52,9);
+ ctx.fillStyle='#f4ce65';ctx.fillRect(-6,-56,12,13);
+
+ // الذراعين
+ ctx.strokeStyle='#c92335';ctx.lineWidth=14;
+ ctx.beginPath();
+ ctx.moveTo(-23,-62);ctx.lineTo(-39+dance,-85);
+ ctx.moveTo(23,-62);ctx.lineTo(39-dance,-84);
+ ctx.stroke();
+
+ ctx.fillStyle='#f5eee4';
+ ctx.beginPath();ctx.arc(-39+dance,-85,9,0,Math.PI*2);
+ ctx.arc(39-dance,-84,9,0,Math.PI*2);ctx.fill();
+
+ // الوجه
+ ctx.fillStyle='#f0bd91';
+ ctx.beginPath();ctx.arc(0,-98,23,0,Math.PI*2);ctx.fill();
 
  // اللحية
- const beard=sphere(santa,0,1.55,.12,.35,white);
- beard.scale.set(1,.7,.65);
+ ctx.fillStyle='#fff4e5';
+ ctx.beginPath();ctx.moveTo(-20,-91);
+ ctx.quadraticCurveTo(-30,-72,0,-68);
+ ctx.quadraticCurveTo(30,-72,20,-91);
+ ctx.quadraticCurveTo(0,-82,-20,-91);ctx.fill();
 
- // العيون
- sphere(santa,-.14,1.9,.34,.035,black);
- sphere(santa,.14,1.9,.34,.035,black);
+ // العين
+ ctx.fillStyle='#241719';
+ ctx.beginPath();ctx.arc(-8,-101,2.3,0,Math.PI*2);
+ ctx.arc(8,-101,2.3,0,Math.PI*2);ctx.fill();
 
- // قبعة سانتا
- const hat=new THREE.Mesh(
-  new THREE.ConeGeometry(.35,.75,24),
-  red
- );
- hat.position.set(0,2.35,0);
- hat.rotation.z=-.2;
- santa.add(hat);
- sphere(santa,-.08,2.72,0,.11,white);
+ // القبعة
+ ctx.fillStyle='#c51e32';
+ ctx.beginPath();ctx.moveTo(-23,-110);
+ ctx.lineTo(-14,-143);ctx.lineTo(17,-137);
+ ctx.lineTo(24,-108);ctx.fill();
+ ctx.fillStyle='#fff4e5';
+ ctx.fillRect(-24,-115,48,9);
+ ctx.beginPath();ctx.arc(16,-140,8,0,Math.PI*2);ctx.fill();
 
- // حزام
- const belt=new THREE.Mesh(
-  new THREE.TorusGeometry(.46,.075,8,40),
-  black
- );
- belt.position.y=1;
- belt.rotation.x=Math.PI/2;
- santa.add(belt);
+ // حركات الرقص
+ ctx.strokeStyle='#ffdc8a';ctx.lineWidth=2;
+ ctx.beginPath();
+ ctx.arc(0,-165,34+Math.sin(t*5)*4,.1,Math.PI*.8);
+ ctx.stroke();
 
- // حزام ذهبي
- const buckle=new THREE.Mesh(
-  new THREE.BoxGeometry(.18,.18,.09),
-  mat(0xffd45d,0x997020,.8,.2)
- );
- buckle.position.set(0,1,.43);
- santa.add(buckle);
-
- // الذراعان
- for(const side of [-1,1]){
-  const arm=new THREE.Group();
-  arm.position.set(side*.48,1.35,0);
-  const sleeve=new THREE.Mesh(
-   new THREE.CapsuleGeometry(.16,.55,5,12),red
-  );
-  sleeve.rotation.z=side*.8;
-  arm.add(sleeve);
-  sphere(arm,side*.25,-.24,0,.14,white);
-  santa.add(arm);
-  santaArms.push(arm);
- }
-
- // الساقان
- for(const side of [-1,1]){
-  const leg=new THREE.Mesh(
-   new THREE.CapsuleGeometry(.15,.4,5,12),
-   black
-  );
-  leg.position.set(side*.2,.42,0);
-  santa.add(leg);
- }
-
- // أرضية صغيرة تحت سانتا
- santa.scale.setScalar(.85);
+ ctx.restore();
 }
 
-function createDisco(){
- const colors=[0xff2452,0x32aaff,0xffd04c,0xb56bff];
+function drawDisco(t){
+ if(!active)return;
+ ctx.save();
+ ctx.globalCompositeOperation='screen';
+ const colors=['#ff315d','#38caff','#ffdf65','#ac6aff'];
  for(let i=0;i<4;i++){
-  const light=new THREE.SpotLight(
-   colors[i],0,20,Math.PI/6,.6,1
-  );
-  light.position.set(0,7,0);
-  light.target.position.set(0,1,0);
-  scene.add(light,light.target);
-  light.userData.phase=i*1.57;
-  spotlights.push(light);
+  const x=W*(.15+i*.23);
+  const a=t*.8+i*1.7;
+  const endX=x+Math.sin(a)*W*.35;
+  const endY=H*.7;
+  const grad=ctx.createLinearGradient(x,0,endX,endY);
+  grad.addColorStop(0,colors[i]+'55');
+  grad.addColorStop(1,colors[i]+'00');
+  ctx.fillStyle=grad;
+  ctx.beginPath();
+  ctx.moveTo(x-12,0);ctx.lineTo(endX-60,endY);
+  ctx.lineTo(endX+60,endY);ctx.lineTo(x+12,0);
+  ctx.closePath();ctx.fill();
+ }
+ ctx.restore();
+}
+
+function draw(t,dt){
+ drawBackground(t);
+ drawDisco(t);
+ drawSnow(dt,t);
+
+ if(treeVisible){
+  drawTree(t);
+  drawSanta(t);
  }
 }
 
-function flash(){
- const f=$('flash');
- f.style.transition='none';
- f.style.opacity='.55';
- requestAnimationFrame(()=>{
-  f.style.transition='opacity .9s';
-  f.style.opacity='0';
- });
-}
+function makeOrnaments(){
+ ornaments=[];
+ const palette=['#d9ad4c','#cf4051','#4bb7a0','#9580d0','#e6e1d0','#659cce'];
+ const g=geometry();
+ const cx=g.cx,base=g.base;
 
-function showTree(){
- if(treeShown)return;
- treeShown=true;
- $('label').style.opacity='1';
- flash();
+ names.forEach((name,i)=>{
+  const level=.19+(i/names.length)*.57;
+  const angle=i*2.4+1;
+  const radius=base*.32*(1-level*.85);
+  ornaments.push({
+   name:name.slice(0,13),
+   x:cx+Math.cos(angle)*radius,
+   y:g.cy-base*level,
+   r:W<650?17:22,
+   color:palette[i%palette.length]
+  });
+ });
 }
 
 function showLyric(index){
- if(index===lyricIndex)return;
+ if(index===lyricIndex||index>=lyrics.length)return;
  lyricIndex=index;
  const box=$('lyrics');
  const text=$('lyricText');
@@ -606,203 +585,137 @@ function showLyric(index){
   text.appendChild(document.createTextNode(' '));
  });
 
- if(index>=5)showTree();
+ if(index>=5)flash();
+}
+
+function flash(){
+ flashPower=1;
+ const f=$('flash');
+ f.style.transition='none';
+ f.style.opacity='.45';
+ requestAnimationFrame(()=>{
+  f.style.transition='opacity .8s';
+  f.style.opacity='0';
+ });
 }
 
 function setupAudio(){
  try{
-  audioContext=new(window.AudioContext||window.webkitAudioContext)();
-  analyser=audioContext.createAnalyser();
-  analyser.fftSize=256;
-  const source=audioContext.createMediaElementSource(music);
-  source.connect(analyser);
-  analyser.connect(audioContext.destination);
-  frequencyData=new Uint8Array(analyser.frequencyBinCount);
+  if(!audioContext){
+   audioContext=new(window.AudioContext||window.webkitAudioContext)();
+   analyser=audioContext.createAnalyser();
+   analyser.fftSize=256;
+   source=audioContext.createMediaElementSource(music);
+   source.connect(analyser);
+   analyser.connect(audioContext.destination);
+  }
+  if(audioContext.state==='suspended')audioContext.resume();
  }catch(e){
-  console.warn('Audio analyser unavailable:',e);
+  console.warn('Audio analysis unavailable',e);
  }
 }
 
-function updateBass(){
+function readBass(){
  if(!analyser)return;
- analyser.getByteFrequencyData(frequencyData);
- let sum=0;
- for(let i=0;i<16;i++)sum+=frequencyData[i];
- bass=Math.min(1,sum/16/170);
+ const data=new Uint8Array(analyser.frequencyBinCount);
+ analyser.getByteFrequencyData(data);
+ let total=0;
+ for(let i=0;i<16;i++)total+=data[i];
+ bass=clamp(total/16/170,0,1);
 }
 
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.05);
- const t=clock.elapsedTime;
-
- updateBass();
-
- // الثلج
- const p=snow.geometry.attributes.position.array;
- for(let i=0;i<p.length;i+=3){
-  p[i+1]-=dt*(.8+(i%9)*.035);
-  p[i]+=Math.sin(t+i)*dt*.025;
-  if(p[i+1]<-.5){
-   p[i+1]=10+Math.random()*3;
-   p[i]=(Math.random()-.5)*19;
-  }
- }
- snow.geometry.attributes.position.needsUpdate=true;
-
- // ظهور الشجرة وتفاعلها مع الموسيقى
- if(tree){
-  if(treeShown){
-   treeScale=Math.min(1,treeScale+dt*1.2);
-   const s=(1-Math.pow(1-treeScale,3))*(1+bass*.035);
-   tree.scale.setScalar(s);
-   tree.rotation.y+=dt*(.12+bass*.22);
-  }
-
-  ornaments.forEach(o=>{
-   o.position.y=o.userData.baseY+
-    Math.sin(t*1.5+o.userData.phase)*.045;
-  });
- }
-
- // سانتا يرقص
- if(santa&&treeShown){
-  santa.position.y=-.35+Math.abs(Math.sin(t*3))*.14;
-  santa.rotation.y=Math.sin(t*1.7)*.2;
-  santa.rotation.z=Math.sin(t*3)*.08;
-  santaArms.forEach((arm,i)=>{
-   arm.rotation.z=Math.sin(t*5+i*Math.PI)*.8;
-  });
- }
-
- // إضاءة الديسكو
- spotlights.forEach(light=>{
-  const phase=light.userData.phase;
-  light.intensity=treeShown?25+bass*75:0;
-  light.position.x=Math.sin(t*.8+phase)*5;
-  light.position.z=Math.cos(t*.8+phase)*5;
-  light.position.y=6+Math.sin(t+phase);
- });
-
- if(treeShown){
-  camera.position.x=Math.sin(t*.2)*.18;
-  camera.position.y=3.2+Math.sin(t*.8)*.04+bass*.06;
-  camera.lookAt(0,1.9,0);
- }
-
- renderer.render(scene,camera);
-}
-
-function onTime(){
- if(!music.duration)return;
+function updateSong(){
+ if(!music.duration||!isFinite(music.duration))return;
  const progress=music.currentTime/music.duration;
-
- // الشجرة تظهر مباشرة مع بداية المفاجأة،
- // ثم تشتد أجواء الحفلة مع تقدم الأغنية.
- if(progress>=.01)showTree();
-
  let index=0;
  for(let i=0;i<cues.length;i++){
   if(progress>=cues[i])index=i;
  }
  showLyric(Math.min(index,lyrics.length-1));
-
  if(progress>=.98)finish();
 }
 
 function finish(){
- if(finished)return;
- finished=true;
- showTree();
+ if(ended)return;
+ ended=true;
  $('lyrics').style.opacity='0';
- $('messageEnd').textContent=
-  savedMessage||'كل عام وأنتم بخير ❤️';
+ $('messageEnd').textContent=message||'كل عام وأنتم بخير ❤️';
  $('messageEnd').classList.add('show');
  $('replay').classList.add('show');
 }
 
+function frame(now){
+ animationId=requestAnimationFrame(frame);
+ const dt=Math.min((now-lastTime)/1000||0,.04);
+ lastTime=now;
+ elapsed+=dt;
+ readBass();
+
+ // الاهتزاز الخفيف حسب إيقاع الصوت
+ if(active&&bass>.2){
+  canvas.style.transform=`translate(${Math.sin(now*.04)*bass*2}px,${Math.cos(now*.05)*bass*1.5}px)`;
+ }else{
+  canvas.style.transform='none';
+ }
+ draw(elapsed,dt);
+}
+
 async function start(){
- if(started)return;
- started=true;
+ if(active)return;
+ active=true;
+ names=$('names').value
+  .split(/[,،\n]/).map(x=>x.trim()).filter(Boolean).slice(0,6);
+ message=$('message').value.trim();
 
- savedNames=$('names').value
-  .split(/[,،\n]/)
-  .map(x=>x.trim())
-  .filter(Boolean)
-  .slice(0,6);
+ makeOrnaments();
+ treeVisible=true;
+ elapsed=0;
+ lyricIndex=-1;
+ ended=false;
 
- savedMessage=$('message').value.trim();
-
- // إنشاء الشجرة بعد قراءة الأسماء
- createTree();
- createSanta();
- createDisco();
-
- $('intro').style.display='none';
- showTree();
+ $('intro').classList.add('hide');
+ $('label').style.opacity='1';
+ $('soundStatus').textContent='';
 
  setupAudio();
-
- if(audioContext&&audioContext.state==='suspended'){
-  await audioContext.resume();
- }
-
- music.addEventListener('timeupdate',onTime);
- music.addEventListener('ended',finish,{once:true});
 
  try{
   await music.play();
  }catch(e){
-  $('loading').textContent=
-   'تعذر تشغيل الأغنية. تأكد من وجود christmas-song.mp3 بالمجلد.';
-  $('loading').style.opacity='1';
+  $('soundStatus').textContent=
+   'ما اشتغلت الأغنية. تأكد أن christmas-song.mp3 موجود بنفس مجلد الموقع.';
  }
 }
 
-function reset(){
+function replay(){
  music.pause();
  music.currentTime=0;
- started=false;
- finished=false;
- treeShown=false;
- treeScale=0;
+ active=false;
+ treeVisible=false;
+ ended=false;
  lyricIndex=-1;
+ elapsed=0;
+ bass=0;
 
- if(tree)scene.remove(tree);
- if(santa)scene.remove(santa);
- spotlights.forEach(l=>{
-  scene.remove(l);
-  scene.remove(l.target);
- });
-
- tree=null;
- santa=null;
- ornaments=[];
- bulbs=[];
- spotlights=[];
- santaArms=[];
-
- $('intro').style.display='flex';
+ $('intro').classList.remove('hide');
  $('label').style.opacity='0';
  $('lyrics').style.opacity='0';
  $('lyricText').innerHTML='';
  $('messageEnd').classList.remove('show');
  $('messageEnd').textContent='';
  $('replay').classList.remove('show');
- $('loading').style.opacity='0';
+ $('soundStatus').textContent='';
 }
 
 $('start').addEventListener('click',start);
-$('replay').addEventListener('click',reset);
+$('replay').addEventListener('click',replay);
+music.addEventListener('timeupdate',updateSong);
+music.addEventListener('ended',finish);
 
-window.addEventListener('resize',()=>{
- if(!renderer)return;
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setSize(innerWidth,innerHeight);
-});
+resize();
+animationId=requestAnimationFrame(frame);
 
-init();
+})();
 </script>
 </body>
 </html>
