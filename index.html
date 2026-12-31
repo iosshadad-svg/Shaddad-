@@ -4,718 +4,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Christmas Surprise ❤️</title>
+<title>Christmas Surprise 🎄</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 
 *{box-sizing:border-box}
 body{
- margin:0;background:#030611;color:white;overflow:hidden;
- font-family:'Cairo',sans-serif;
+  margin:0;overflow:hidden;background:#050b19;color:white;
+  font-family:'Cairo',sans-serif;
 }
-#stage{position:fixed;inset:0;width:100%;height:100%}
-#intro{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- padding:20px;
- background:
- radial-gradient(ellipse at 50% 90%,#1a3c5055,transparent 60%),
- linear-gradient(145deg,#02040c,#111a2c,#03040a);
- transition:opacity 1s,visibility 1s;
+#scene{position:fixed;inset:0;z-index:0}
+.panel{
+  position:fixed;z-index:5;inset:0;display:flex;
+  align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(ellipse at center,rgba(9,25,47,.55),rgba(2,5,15,.9));
 }
-#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
-.card{
- width:min(460px,100%);padding:32px 25px;text-align:center;
- background:rgba(8,16,29,.91);
- border:1px solid #d7b66a44;border-radius:24px;
- box-shadow:0 20px 90px #0009,0 0 35px #d9b15b15;
- backdrop-filter:blur(15px);
+.form{
+  width:min(480px,100%);padding:28px 24px;border-radius:25px;
+  background:rgba(9,20,39,.83);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 20px 80px #0009;backdrop-filter:blur(18px);
+  text-align:center;
 }
-.eyebrow{color:#e9c879;letter-spacing:4px;font-size:11px}
-h1{
- font-family:Amiri,serif;color:#f5d995;
- font-size:clamp(37px,8vw,55px);margin:12px 0 3px;
- text-shadow:0 0 30px #dcae4b77;
-}
-.card p{font-size:13px;color:#bfc9d8;margin:8px 0 18px}
+h1{font-size:clamp(27px,6vw,39px);margin:0 0 8px;color:#ffe5a3}
+.sub{color:#c6d5e9;font-size:14px;margin-bottom:20px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 input,textarea{
- display:block;width:100%;margin:9px 0;padding:13px;
- border:1px solid #ffffff25;border-radius:12px;
- background:#ffffff0b;color:white;font:inherit;
- text-align:center;outline:none;
+  width:100%;border:1px solid #ffffff25;border-radius:12px;
+  padding:12px;background:#ffffff0d;color:white;
+  font:inherit;outline:none;text-align:center;
 }
-input:focus,textarea:focus{border-color:#e6c16d}
-textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{border-color:#e9c46a}
+textarea{margin-top:10px;resize:vertical;min-height:75px}
 button{
- border:0;border-radius:40px;padding:13px 28px;
- background:linear-gradient(110deg,#bd8735,#ffedb1,#c18e3c);
- color:#211707;font:700 15px Cairo;cursor:pointer;
- box-shadow:0 0 28px #e4b75544;
+  border:0;border-radius:30px;padding:13px 30px;margin-top:17px;
+  background:linear-gradient(120deg,#e9b949,#f5e2a0,#d79b35);
+  color:#251605;font:700 16px 'Cairo';cursor:pointer;
+  box-shadow:0 5px 25px #e9b94955;
 }
-#start{width:100%;margin-top:10px}
-#hint{font-size:10px;color:#8996a9;margin-top:16px}
-#label{
- position:fixed;z-index:4;top:22px;left:0;right:0;
- text-align:center;letter-spacing:4px;font-size:10px;
- color:#f4d99a;opacity:0;transition:1s;
+button:hover{transform:scale(1.04)}
+#message{
+  position:fixed;z-index:4;bottom:8%;left:50%;transform:translateX(-50%);
+  width:90%;text-align:center;font-size:clamp(22px,5vw,38px);
+  font-weight:900;color:#fff0b8;text-shadow:0 0 20px #ffcc55,0 0 40px #ff6688;
+  opacity:0;transition:opacity 2s;pointer-events:none;
 }
-#lyrics{
- position:fixed;z-index:4;top:12%;left:4%;right:4%;
- text-align:center;pointer-events:none;opacity:0;
- transition:opacity .4s;
+#hint{
+  position:fixed;z-index:3;top:15px;left:50%;transform:translateX(-50%);
+  color:#fff9;font-size:12px;pointer-events:none;
 }
-#lyricText{
- font-family:Amiri,serif;
- font-size:clamp(27px,6vw,64px);
- color:#fff0c5;line-height:1.7;
- text-shadow:0 0 15px #ffc85b,0 0 45px #e99a24,0 3px 9px #000;
+#fail{
+ display:none;position:fixed;z-index:10;inset:0;background:#080e1b;
+ color:white;align-items:center;justify-content:center;text-align:center;padding:25px
 }
-.word{
- display:inline-block;margin:0 4px;
- animation:wordIn .65s cubic-bezier(.16,1,.3,1) both;
-}
-@keyframes wordIn{
- from{opacity:0;filter:blur(12px);transform:translateY(35px) scale(.65) rotate(-8deg)}
- to{opacity:1;filter:blur(0);transform:none}
-}
-#lyrics.party .word{
- color:#ffe18a;
- text-shadow:0 0 20px #ffb62e,0 0 55px #ff7000;
- animation-name:partyIn;
-}
-@keyframes partyIn{
- 0%{opacity:0;filter:blur(15px);transform:scale(.3) rotate(-18deg)}
- 65%{opacity:1;transform:scale(1.25) rotate(5deg)}
- 100%{opacity:1;filter:blur(0);transform:scale(1)}
-}
-#messageEnd{
- position:fixed;z-index:5;left:7%;right:7%;bottom:12%;
- text-align:center;opacity:0;pointer-events:none;
- font-family:Amiri,serif;font-size:clamp(26px,5vw,48px);
- color:#ffe7a5;text-shadow:0 0 25px #ffbd51,0 0 50px #ff9c24;
-}
-#messageEnd.show{animation:ending 2s ease forwards}
-@keyframes ending{
- from{opacity:0;transform:translateY(30px) scale(.8);filter:blur(10px)}
- to{opacity:1;transform:none;filter:blur(0)}
-}
-#flash{
- position:fixed;inset:0;z-index:6;background:white;
- opacity:0;pointer-events:none;
-}
-#replay{
- position:fixed;z-index:8;bottom:22px;left:50%;
- transform:translateX(-50%);
- opacity:0;pointer-events:none;transition:opacity .5s;
-}
-#replay.show{opacity:1;pointer-events:auto}
-#soundStatus{
- position:fixed;bottom:12px;left:0;right:0;
- z-index:7;text-align:center;color:#e6d5a6;
- font-size:11px;pointer-events:none;
-}
-@media(max-width:600px){
- .card{padding:25px 18px}
- #lyrics{top:16%}
-}
+@media(max-width:420px){.names{grid-template-columns:1fr}}
 </style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
 </head>
 
 <body>
+<div id="scene"></div>
+<div id="hint">🎄 Christmas Celebration 🎅</div>
 
-<canvas id="stage"></canvas>
-
-<section id="intro">
- <div class="card">
-  <div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+<div class="panel" id="intro">
+ <div class="form">
+  <div style="font-size:48px">🎅🎄✨</div>
   <h1>ليلة غير عن كل ليلة</h1>
-  <p>اكتب الأسماء ورسالتك... وخلي السحر يبدأ ✨</p>
-  <input id="names" maxlength="120" placeholder="الأسماء، افصل بينها بفاصلة">
-  <textarea id="message" placeholder="اكتب رسالتك الخاصة هنا ❤️"></textarea>
-  <button id="start">ابدأ المفاجأة ✨</button>
-  <div id="hint">ارفع الصوت واستمتع باللحظة</div>
+  <div class="sub">خلّينا نبدأ احتفالنا ونزيّن شجرتنا بالأسماء ❤️</div>
+
+  <div class="names">
+   <input id="n1" maxlength="22" placeholder="الاسم الأول">
+   <input id="n2" maxlength="22" placeholder="الاسم الثاني">
+   <input id="n3" maxlength="22" placeholder="الاسم الثالث">
+   <input id="n4" maxlength="22" placeholder="الاسم الرابع">
+   <input id="n5" maxlength="22" placeholder="الاسم الخامس">
+   <input id="n6" maxlength="22" placeholder="الاسم السادس">
+  </div>
+
+  <textarea id="personal" placeholder="اكتب رسالة حلوة للمناسبة ❤️"></textarea>
+  <button id="start">يلا نحتفل! 🎉</button>
  </div>
-</section>
+</div>
 
-<div id="label">MERRY CHRISTMAS · A NIGHT TO REMEMBER</div>
-<div id="lyrics"><div id="lyricText"></div></div>
-<div id="messageEnd"></div>
-<div id="flash"></div>
-<div id="soundStatus"></div>
-<button id="replay">إعادة المفاجأة ↻</button>
-
+<div id="message"></div>
+<div id="fail">تعذّر تحميل مشهد 3D.<br>تأكد من اتصال الإنترنت وحاول تحديث الصفحة.</div>
 <audio id="music" src="christmas-song.mp3" preload="auto"></audio>
 
-<script>
-(()=>{
-'use strict';
+<script type="module">
+import * as THREE from 'three';
 
-const canvas=document.getElementById('stage');
-const ctx=canvas.getContext('2d');
+try {
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x071225);
+scene.fog=new THREE.FogExp2(0x071225,.018);
+
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,150);
+camera.position.set(0,5,17);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.35;
+host.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x9dbbff,1.5));
+const mainLight=new THREE.PointLight(0xffd68a,150,35);
+mainLight.position.set(0,8,5);scene.add(mainLight);
+
+const moonLight=new THREE.PointLight(0x477bff,100,30);
+moonLight.position.set(-8,5,-4);scene.add(moonLight);
+
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(18,80),
+ new THREE.MeshStandardMaterial({color:0x12233b,roughness:.8})
+);
+floor.rotation.x=-Math.PI/2;floor.position.y=-3.3;
+scene.add(floor);
+
+const group=new THREE.Group();scene.add(group);
+
+// Christmas tree: stacked 3D cone layers
+const greenMat=new THREE.MeshStandardMaterial({
+ color:0x08784a,roughness:.75,metalness:.05
+});
+for(let i=0;i<5;i++){
+ const h=2.25-i*.16;
+ const r=2.55-i*.43;
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(r,h,48),greenMat);
+ cone.position.set(0,-1.75+i*.88,0);
+ cone.castShadow=true;group.add(cone);
+}
+
+// Tree trunk
+const trunk=new THREE.Mesh(
+ new THREE.CylinderGeometry(.35,.48,1.3,24),
+ new THREE.MeshStandardMaterial({color:0x70401f})
+);
+trunk.position.y=-2.85;group.add(trunk);
+
+// Star
+const starMat=new THREE.MeshStandardMaterial({
+ color:0xffd34e,emissive:0xffa500,emissiveIntensity:2,
+ metalness:.7,roughness:.2
+});
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(.55,0),starMat);
+star.position.y=3.25;group.add(star);
+
+// Ornament balls
+const ballColors=[0xff334f,0xffd34e,0x36d9ff,0xff6bd6,0x70ff9a,0xffffff];
+const ornaments=[];
+const ballGeo=new THREE.SphereGeometry(.19,24,24);
+
+for(let i=0;i<48;i++){
+ const t=i/48;
+ const y=-2.15+t*4.8;
+ const radius=2.15*(1-t)+.15;
+ const angle=i*2.399;
+ const x=Math.cos(angle)*radius;
+ const z=Math.sin(angle)*radius;
+ const mat=new THREE.MeshStandardMaterial({
+  color:ballColors[i%ballColors.length],
+  metalness:.65,roughness:.18,emissive:ballColors[i%ballColors.length],
+  emissiveIntensity:.35
+ });
+ const ball=new THREE.Mesh(ballGeo,mat);
+ ball.position.set(x,y,z);group.add(ball);
+ ornaments.push(ball);
+}
+
+// Spiral lights
+const lightPoints=[];
+for(let i=0;i<240;i++){
+ const t=i/239;
+ const y=-2.15+t*5;
+ const r=2.2*(1-t)+.12;
+ const a=t*Math.PI*12;
+ lightPoints.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));
+}
+const spiral=new THREE.CatmullRomCurve3(lightPoints);
+const wire=new THREE.Mesh(
+ new THREE.TubeGeometry(spiral,300,.025,8,false),
+ new THREE.MeshStandardMaterial({color:0xffd36a,emissive:0xffa51b,emissiveIntensity:2})
+);
+group.add(wire);
+
+// Name ornaments: individual baubles with 3D labels
+const nameGroup=new THREE.Group();group.add(nameGroup);
+function labelTexture(text){
+ const canvas=document.createElement('canvas');
+ canvas.width=512;canvas.height=160;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fff0c4';ctx.font='bold 58px Cairo, sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.shadowColor='#ffb52b';ctx.shadowBlur=18;
+ ctx.fillText(text,256,80,480);
+ const texture=new THREE.CanvasTexture(canvas);
+ texture.colorSpace=THREE.SRGBColorSpace;
+ return texture;
+}
+function addName(name,index){
+ const angle=index*2.4;
+ const y=1.8-index*.65;
+ const radius=1.1+(index%2)*.3;
+ const x=Math.cos(angle)*radius;
+ const z=Math.sin(angle)*radius;
+ const ball=new THREE.Mesh(
+  new THREE.SphereGeometry(.32,32,32),
+  new THREE.MeshStandardMaterial({
+   color:ballColors[index%ballColors.length],
+   metalness:.8,roughness:.15,emissive:ballColors[index%ballColors.length],
+   emissiveIntensity:.35
+  })
+ );
+ ball.position.set(x,y,z);nameGroup.add(ball);
+
+ const label=new THREE.Mesh(
+  new THREE.PlaneGeometry(1.55,.48),
+  new THREE.MeshBasicMaterial({
+   map:labelTexture(name),transparent:true,side:THREE.DoubleSide,
+   depthWrite:false
+  })
+ );
+ label.position.set(x,y-.55,z+.04);
+ label.lookAt(camera.position);
+ nameGroup.add(label);
+
+ const hook=new THREE.Mesh(
+  new THREE.TorusGeometry(.12,.025,8,20),
+  new THREE.MeshStandardMaterial({color:0xffd36a,metalness:.8})
+ );
+ hook.position.set(x,y+.31,z);nameGroup.add(hook);
+}
+
+// Santa 3D character
+const santa=new THREE.Group();scene.add(santa);
+const red=new THREE.MeshStandardMaterial({color:0xc9162e,roughness:.55});
+const white=new THREE.MeshStandardMaterial({color:0xfff0dc});
+const skin=new THREE.MeshStandardMaterial({color:0xffc18e});
+const black=new THREE.MeshStandardMaterial({color:0x171522});
+function sphere(parent,mat,x,y,z,sx,sy,sz){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,24,20),mat);
+ m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+}
+sphere(santa,red,0,0,0,.55,.72,.4);
+sphere(santa,white,0,-.35,.02,.57,.13,.42);
+sphere(santa,skin,0,.85,0,.4,.4,.38);
+sphere(santa,white,0,.53,0,.43,.15,.4);
+sphere(santa,white,-.24,.92,.28,.12,.1,.08);
+sphere(santa,white,.24,.92,.28,.12,.1,.08);
+sphere(santa,black,-.14,.88,.34,.045,.05,.04);
+sphere(santa,black,.14,.88,.34,.045,.05,.04);
+sphere(santa,white,0,1.25,0,.4,.12,.4);
+const hat=new THREE.Mesh(new THREE.ConeGeometry(.32,.65,24),red);
+hat.position.set(0,1.6,0);santa.add(hat);
+sphere(santa,white,0,1.94,0,.13,.13,.13);
+const armL=sphere(santa,red,-.58,.05,0,.18,.48,.18);
+const armR=sphere(santa,red,.58,.05,0,.18,.48,.18);
+sphere(santa,white,-.58,-.35,0,.2,.13,.2);
+sphere(santa,white,.58,-.35,0,.2,.13,.2);
+santa.position.set(3,-1.1,1);
+santa.scale.setScalar(1.05);
+
+// Santa legs
+for(const x of [-.25,.25]){
+ const leg=sphere(santa,red,x,-.78,0,.2,.35,.22);
+ sphere(santa,black,x,-1.05,.08,.24,.13,.34);
+}
+
+// Snow particle system
+const snowCount=1700;
+const snowGeo=new THREE.BufferGeometry();
+const snowPos=new Float32Array(snowCount*3);
+for(let i=0;i<snowCount;i++){
+ snowPos[i*3]=(Math.random()-.5)*32;
+ snowPos[i*3+1]=Math.random()*18-5;
+ snowPos[i*3+2]=(Math.random()-.5)*25;
+}
+snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({
+ color:0xffffff,size:.075,transparent:true,opacity:.85
+}));
+scene.add(snow);
+
+// Disco beams
+const beams=[];
+for(let i=0;i<7;i++){
+ const light=new THREE.SpotLight(
+  [0xff2255,0x22ddff,0xffd43b,0xb55cff][i%4],70,35,Math.PI/8,.6,1
+ );
+ light.position.set((i-3)*3,8,-4);
+ light.target.position.set(0,0,0);
+ scene.add(light,light.target);beams.push(light);
+}
+
+// Floating sparkle particles
+const sparkGeo=new THREE.BufferGeometry();
+const sparkPos=new Float32Array(400*3);
+for(let i=0;i<400;i++){
+ sparkPos[i*3]=(Math.random()-.5)*22;
+ sparkPos[i*3+1]=Math.random()*12-3;
+ sparkPos[i*3+2]=(Math.random()-.5)*15;
+}
+sparkGeo.setAttribute('position',new THREE.BufferAttribute(sparkPos,3));
+const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({
+ color:0xffd76a,size:.1,transparent:true,opacity:.8
+}));
+scene.add(sparks);
+
+let started=false;
+let analyser=null,frequencyData=null,audioContext=null;
 const music=document.getElementById('music');
-const $=id=>document.getElementById(id);
-
-let W=innerWidth,H=innerHeight,DPR=1;
-let active=false,treeVisible=false,ended=false;
-let startTime=0,lastTime=0,elapsed=0;
-let snow=[],stars=[],lights=[],ornaments=[];
-let names=[],message='';
-let bass=0,audioContext=null,analyser=null,source=null;
-let lyricIndex=-1;
-let flashPower=0;
-let animationId=0;
-
-const lyrics=[
-'آني وياك هذا العيد، وكريسمسنا جديد',
-'شجرة نجيب يمها شموع، وتضوّي من بعيد',
-'راس السنة هالمرة، أسوّي بالفرح',
-'بابا نويل نجيبه، يرقصلي هجّ',
-'والدي جي نعلّيه، ونلمّ الجهال',
-'خلهم يكولون، شعلوها الربع',
-'نويل ابن بابا، إجه يدك بالطبل',
-'آها إجه يدك بالطبل',
-'آه يا كريسمس، يا كريسمس يا حبيبي'
-];
-
-// التوقيت موزع على مدة الأغنية بشكل تقريبي
-const cues=[0,.105,.215,.325,.435,.545,.655,.765,.875];
-
-const rand=(a,b)=>a+Math.random()*(b-a);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-
-function resize(){
- W=innerWidth;H=innerHeight;
- DPR=Math.min(devicePixelRatio||1,2);
- canvas.width=Math.round(W*DPR);
- canvas.height=Math.round(H*DPR);
- canvas.style.width=W+'px';
- canvas.style.height=H+'px';
- ctx.setTransform(DPR,0,0,DPR,0,0);
- createParticles();
-}
-window.addEventListener('resize',resize);
-
-function createParticles(){
- snow=[];
- stars=[];
- for(let i=0;i<Math.min(240,Math.floor(W*H/5000));i++){
-  snow.push({
-   x:rand(0,W),y:rand(0,H),r:rand(1,3.4),
-   speed:rand(25,95),drift:rand(-18,18),
-   phase:rand(0,Math.PI*2)
-  });
- }
- for(let i=0;i<130;i++){
-  stars.push({
-   x:rand(0,W),y:rand(0,H*.8),
-   r:rand(.5,1.8),phase:rand(0,7)
-  });
- }
-}
-
-function geometry(){
- const mobile=W<650;
- return {
-  cx:mobile?W*.5:W*.48,
-  cy:H*.91,
-  base:Math.min(H*.65,W*.62),
-  top:mobile?H*.34:H*.16
- };
-}
-
-function drawBackground(t){
- const g=ctx.createLinearGradient(0,0,0,H);
- g.addColorStop(0,'#030714');
- g.addColorStop(.5,'#0a1930');
- g.addColorStop(1,'#07101b');
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-
- const glow=ctx.createRadialGradient(W*.5,H*.7,10,W*.5,H*.7,W*.7);
- glow.addColorStop(0,'rgba(27,83,92,.23)');
- glow.addColorStop(1,'rgba(0,0,0,0)');
- ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-
- stars.forEach(s=>{
-  const a=.3+.6*(.5+.5*Math.sin(t*1.5+s.phase));
-  ctx.globalAlpha=a;
-  ctx.fillStyle='#ffe7b0';
-  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
- });
- ctx.globalAlpha=1;
-
- // أرض ثلجية
- const floor=ctx.createLinearGradient(0,H*.84,0,H);
- floor.addColorStop(0,'#b5d8e6');
- floor.addColorStop(1,'#253f58');
- ctx.fillStyle=floor;
- ctx.beginPath();
- ctx.moveTo(0,H*.9);
- ctx.quadraticCurveTo(W*.5,H*.82,W,H*.91);
- ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-}
-
-function drawSnow(dt,t){
- snow.forEach(s=>{
-  s.y+=s.speed*dt;
-  s.x+=Math.sin(t+s.phase)*s.drift*dt;
-  if(s.y>H+5){s.y=-5;s.x=rand(0,W)}
-  if(s.x<-5)s.x=W+5;
-  if(s.x>W+5)s.x=-5;
-  ctx.globalAlpha=.4+s.r*.16;
-  ctx.fillStyle='#fff';
-  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
- });
- ctx.globalAlpha=1;
-}
-
-function treePoint(g,level,angle){
- const y=g.cy-g.base*level;
- const radius=g.base*.35*(1-level);
- return {x:g.cx+Math.cos(angle)*radius,y,
-  r:radius};
-}
-
-function drawTree(t){
- const g=geometry();
- const x=g.cx,y=g.cy,base=g.base,top=g.top;
- const scale=clamp((elapsed-.2)*1.8,0,1);
- const ease=1-Math.pow(1-scale,3);
-
- ctx.save();
- ctx.translate(x,y);
- ctx.scale(ease,ease);
- ctx.translate(-x,-y);
-
- // ظل الشجرة
- const shadow=ctx.createRadialGradient(x,y,5,x,y,base*.6);
- shadow.addColorStop(0,'#0009');
- shadow.addColorStop(1,'#0000');
- ctx.fillStyle=shadow;
- ctx.beginPath();ctx.ellipse(x,y,base*.6,base*.1,0,0,Math.PI*2);ctx.fill();
-
- // الجذع
- const trunkW=base*.09;
- const trunkH=base*.17;
- const trunk=ctx.createLinearGradient(x-trunkW,0,x+trunkW,0);
- trunk.addColorStop(0,'#43251b');
- trunk.addColorStop(.5,'#a16a3a');
- trunk.addColorStop(1,'#392016');
- ctx.fillStyle=trunk;
- ctx.fillRect(x-trunkW/2,y-trunkH,trunkW,trunkH);
-
- // فروع الشجرة بخمس طبقات
- const layers=[
-  {w:.48,h:.29,y:.12},
-  {w:.40,h:.28,y:.29},
-  {w:.32,h:.26,y:.47},
-  {w:.24,h:.23,y:.65},
-  {w:.15,h:.21,y:.82}
- ];
-
- layers.forEach((l,i)=>{
-  const topY=y-base*l.y;
-  const width=base*l.w;
-  const height=base*l.h;
-
-  const grad=ctx.createLinearGradient(x-width,topY,x+width,topY+height);
-  grad.addColorStop(0,'#073b2b');
-  grad.addColorStop(.35,i%2?'#087144':'#0b824c');
-  grad.addColorStop(.75,'#075034');
-  grad.addColorStop(1,'#03291f');
-
-  ctx.fillStyle=grad;
-  ctx.beginPath();
-  ctx.moveTo(x,topY-height*.35);
-  ctx.bezierCurveTo(
-   x-width*.45,topY+height*.25,
-   x-width*.95,topY+height*.55,
-   x-width,topY+height
-  );
-  ctx.quadraticCurveTo(x,topY+height*.8,x+width,topY+height);
-  ctx.bezierCurveTo(
-   x+width*.95,topY+height*.55,
-   x+width*.45,topY+height*.25,
-   x,topY-height*.35
-  );
-  ctx.fill();
-
-  // حواف مضيئة على الأغصان
-  ctx.strokeStyle='rgba(115,221,154,.32)';
-  ctx.lineWidth=2;
-  ctx.beginPath();
-  ctx.moveTo(x-width*.8,topY+height*.7);
-  ctx.quadraticCurveTo(x,topY+height*.88,x+width*.8,topY+height*.7);
-  ctx.stroke();
- });
-
- // حلزون الإضاءة
- ctx.save();
- ctx.shadowBlur=14;
- ctx.shadowColor='#ffd15c';
- ctx.strokeStyle='#ffe08a';
- ctx.lineWidth=3;
- ctx.beginPath();
- for(let i=0;i<=350;i++){
-  const u=i/350;
-  const yy=y-base*(.1+u*.79);
-  const radius=base*.35*(1-u*.9);
-  const a=u*Math.PI*11+t*.15;
-  const px=x+Math.cos(a)*radius;
-  if(i===0)ctx.moveTo(px,yy);
-  else ctx.lineTo(px,yy);
- }
- ctx.stroke();
- ctx.restore();
-
- // نقاط الزينة الصغيرة
- for(let i=0;i<95;i++){
-  const u=(i*.618033)%1;
-  const angle=i*2.399+t*.08;
-  const radius=base*.34*(1-u*.85);
-  const px=x+Math.cos(angle)*radius;
-  const py=y-base*(.12+u*.76);
-  const colors=['#ffe27b','#e94753','#82dfff','#fff2d0','#b99aff'];
-  ctx.save();
-  ctx.shadowColor=colors[i%colors.length];
-  ctx.shadowBlur=8;
-  ctx.fillStyle=colors[i%colors.length];
-  ctx.beginPath();
-  ctx.arc(px,py,2.2+(i%3),0,Math.PI*2);
-  ctx.fill();ctx.restore();
- }
-
- // كرات الزينة المسماة
- ornaments.forEach((o,i)=>{
-  const pulse=1+Math.sin(t*2+i)*.06;
-  const bx=o.x,by=o.y+Math.sin(t*1.2+i)*2;
-  ctx.save();
-  ctx.translate(bx,by);
-  ctx.scale(pulse,pulse);
-
-  ctx.strokeStyle='#e8c77b';
-  ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(0,-o.r-7);ctx.lineTo(0,-o.r);ctx.stroke();
-
-  const grad=ctx.createRadialGradient(-o.r*.3,-o.r*.4,1,0,0,o.r);
-  grad.addColorStop(0,'#fff3bd');
-  grad.addColorStop(.2,o.color);
-  grad.addColorStop(1,'#28131a');
-  ctx.fillStyle=grad;
-  ctx.shadowColor=o.color;
-  ctx.shadowBlur=16;
-  ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill();
-
-  ctx.shadowBlur=0;
-  ctx.fillStyle='#fff9e9';
-  ctx.font=`bold ${Math.max(9,o.r*.52)}px Cairo`;
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(o.name,0,1,o.r*1.8);
-  ctx.restore();
- });
-
- // النجمة أعلى الشجرة
- const starY=y-base*.91;
- const starSize=base*.055*(1+Math.sin(t*3)*.07);
- ctx.save();
- ctx.translate(x,starY);
- ctx.rotate(Math.sin(t*.8)*.1);
- ctx.shadowColor='#ffdb65';
- ctx.shadowBlur=35;
- ctx.fillStyle='#ffe9a1';
- ctx.beginPath();
- for(let i=0;i<10;i++){
-  const a=-Math.PI/2+i*Math.PI/5;
-  const r=i%2===0?starSize:starSize*.43;
-  const px=Math.cos(a)*r,py=Math.sin(a)*r;
-  if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
- }
- ctx.closePath();ctx.fill();
- ctx.restore();
-
- ctx.restore();
-}
-
-function drawSanta(t){
- const g=geometry();
- const x=W<650?W*.84:W*.78;
- const y=g.cy-g.base*.08;
- const dance=Math.sin(t*4)*8;
- const jump=Math.abs(Math.sin(t*3)) * 8;
-
- ctx.save();
- ctx.translate(x,y-jump);
- ctx.rotate(Math.sin(t*3)*.08);
-
- // ظل
- ctx.fillStyle='#0006';
- ctx.beginPath();ctx.ellipse(0,8,30,8,0,0,Math.PI*2);ctx.fill();
-
- // الرجلين
- ctx.strokeStyle='#17151a';ctx.lineWidth=12;ctx.lineCap='round';
- ctx.beginPath();
- ctx.moveTo(-10,-18);ctx.lineTo(-15+dance*.3,0);
- ctx.moveTo(10,-18);ctx.lineTo(15-dance*.3,0);
- ctx.stroke();
-
- // الجسم
- const body=ctx.createRadialGradient(-10,-65,3,0,-48,40);
- body.addColorStop(0,'#f44b50');
- body.addColorStop(1,'#8d101e');
- ctx.fillStyle=body;
- ctx.beginPath();ctx.ellipse(0,-48,29,36,0,0,Math.PI*2);ctx.fill();
-
- // الحزام
- ctx.fillStyle='#17151a';ctx.fillRect(-26,-54,52,9);
- ctx.fillStyle='#f4ce65';ctx.fillRect(-6,-56,12,13);
-
- // الذراعين
- ctx.strokeStyle='#c92335';ctx.lineWidth=14;
- ctx.beginPath();
- ctx.moveTo(-23,-62);ctx.lineTo(-39+dance,-85);
- ctx.moveTo(23,-62);ctx.lineTo(39-dance,-84);
- ctx.stroke();
-
- ctx.fillStyle='#f5eee4';
- ctx.beginPath();ctx.arc(-39+dance,-85,9,0,Math.PI*2);
- ctx.arc(39-dance,-84,9,0,Math.PI*2);ctx.fill();
-
- // الوجه
- ctx.fillStyle='#f0bd91';
- ctx.beginPath();ctx.arc(0,-98,23,0,Math.PI*2);ctx.fill();
-
- // اللحية
- ctx.fillStyle='#fff4e5';
- ctx.beginPath();ctx.moveTo(-20,-91);
- ctx.quadraticCurveTo(-30,-72,0,-68);
- ctx.quadraticCurveTo(30,-72,20,-91);
- ctx.quadraticCurveTo(0,-82,-20,-91);ctx.fill();
-
- // العين
- ctx.fillStyle='#241719';
- ctx.beginPath();ctx.arc(-8,-101,2.3,0,Math.PI*2);
- ctx.arc(8,-101,2.3,0,Math.PI*2);ctx.fill();
-
- // القبعة
- ctx.fillStyle='#c51e32';
- ctx.beginPath();ctx.moveTo(-23,-110);
- ctx.lineTo(-14,-143);ctx.lineTo(17,-137);
- ctx.lineTo(24,-108);ctx.fill();
- ctx.fillStyle='#fff4e5';
- ctx.fillRect(-24,-115,48,9);
- ctx.beginPath();ctx.arc(16,-140,8,0,Math.PI*2);ctx.fill();
-
- // حركات الرقص
- ctx.strokeStyle='#ffdc8a';ctx.lineWidth=2;
- ctx.beginPath();
- ctx.arc(0,-165,34+Math.sin(t*5)*4,.1,Math.PI*.8);
- ctx.stroke();
-
- ctx.restore();
-}
-
-function drawDisco(t){
- if(!active)return;
- ctx.save();
- ctx.globalCompositeOperation='screen';
- const colors=['#ff315d','#38caff','#ffdf65','#ac6aff'];
- for(let i=0;i<4;i++){
-  const x=W*(.15+i*.23);
-  const a=t*.8+i*1.7;
-  const endX=x+Math.sin(a)*W*.35;
-  const endY=H*.7;
-  const grad=ctx.createLinearGradient(x,0,endX,endY);
-  grad.addColorStop(0,colors[i]+'55');
-  grad.addColorStop(1,colors[i]+'00');
-  ctx.fillStyle=grad;
-  ctx.beginPath();
-  ctx.moveTo(x-12,0);ctx.lineTo(endX-60,endY);
-  ctx.lineTo(endX+60,endY);ctx.lineTo(x+12,0);
-  ctx.closePath();ctx.fill();
- }
- ctx.restore();
-}
-
-function draw(t,dt){
- drawBackground(t);
- drawDisco(t);
- drawSnow(dt,t);
-
- if(treeVisible){
-  drawTree(t);
-  drawSanta(t);
- }
-}
-
-function makeOrnaments(){
- ornaments=[];
- const palette=['#d9ad4c','#cf4051','#4bb7a0','#9580d0','#e6e1d0','#659cce'];
- const g=geometry();
- const cx=g.cx,base=g.base;
-
- names.forEach((name,i)=>{
-  const level=.19+(i/names.length)*.57;
-  const angle=i*2.4+1;
-  const radius=base*.32*(1-level*.85);
-  ornaments.push({
-   name:name.slice(0,13),
-   x:cx+Math.cos(angle)*radius,
-   y:g.cy-base*level,
-   r:W<650?17:22,
-   color:palette[i%palette.length]
-  });
- });
-}
-
-function showLyric(index){
- if(index===lyricIndex||index>=lyrics.length)return;
- lyricIndex=index;
- const box=$('lyrics');
- const text=$('lyricText');
- box.style.opacity='1';
- box.className=index>=5?'party':'';
- text.innerHTML='';
-
- lyrics[index].split(/\s+/).forEach((word,i)=>{
-  const span=document.createElement('span');
-  span.className='word';
-  span.textContent=word;
-  span.style.animationDelay=(i*.09)+'s';
-  text.appendChild(span);
-  text.appendChild(document.createTextNode(' '));
- });
-
- if(index>=5)flash();
-}
-
-function flash(){
- flashPower=1;
- const f=$('flash');
- f.style.transition='none';
- f.style.opacity='.45';
- requestAnimationFrame(()=>{
-  f.style.transition='opacity .8s';
-  f.style.opacity='0';
- });
-}
 
 function setupAudio(){
  try{
-  if(!audioContext){
-   audioContext=new(window.AudioContext||window.webkitAudioContext)();
-   analyser=audioContext.createAnalyser();
-   analyser.fftSize=256;
-   source=audioContext.createMediaElementSource(music);
-   source.connect(analyser);
-   analyser.connect(audioContext.destination);
-  }
-  if(audioContext.state==='suspended')audioContext.resume();
- }catch(e){
-  console.warn('Audio analysis unavailable',e);
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  const source=audioContext.createMediaElementSource(music);
+  analyser=audioContext.createAnalyser();
+  analyser.fftSize=256;
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+  frequencyData=new Uint8Array(analyser.frequencyBinCount);
+ }catch(e){console.log('Audio visualizer unavailable',e)}
+}
+
+document.getElementById('start').addEventListener('click',async()=>{
+ if(started)return;
+ started=true;
+ const names=[];
+ for(let i=1;i<=6;i++){
+  const value=document.getElementById('n'+i).value.trim();
+  if(value)names.push(value);
  }
-}
+ names.forEach(addName);
 
-function readBass(){
- if(!analyser)return;
- const data=new Uint8Array(analyser.frequencyBinCount);
- analyser.getByteFrequencyData(data);
- let total=0;
- for(let i=0;i<16;i++)total+=data[i];
- bass=clamp(total/16/170,0,1);
-}
-
-function updateSong(){
- if(!music.duration||!isFinite(music.duration))return;
- const progress=music.currentTime/music.duration;
- let index=0;
- for(let i=0;i<cues.length;i++){
-  if(progress>=cues[i])index=i;
- }
- showLyric(Math.min(index,lyrics.length-1));
- if(progress>=.98)finish();
-}
-
-function finish(){
- if(ended)return;
- ended=true;
- $('lyrics').style.opacity='0';
- $('messageEnd').textContent=message||'كل عام وأنتم بخير ❤️';
- $('messageEnd').classList.add('show');
- $('replay').classList.add('show');
-}
-
-function frame(now){
- animationId=requestAnimationFrame(frame);
- const dt=Math.min((now-lastTime)/1000||0,.04);
- lastTime=now;
- elapsed+=dt;
- readBass();
-
- // الاهتزاز الخفيف حسب إيقاع الصوت
- if(active&&bass>.2){
-  canvas.style.transform=`translate(${Math.sin(now*.04)*bass*2}px,${Math.cos(now*.05)*bass*1.5}px)`;
- }else{
-  canvas.style.transform='none';
- }
- draw(elapsed,dt);
-}
-
-async function start(){
- if(active)return;
- active=true;
- names=$('names').value
-  .split(/[,،\n]/).map(x=>x.trim()).filter(Boolean).slice(0,6);
- message=$('message').value.trim();
-
- makeOrnaments();
- treeVisible=true;
- elapsed=0;
- lyricIndex=-1;
- ended=false;
-
- $('intro').classList.add('hide');
- $('label').style.opacity='1';
- $('soundStatus').textContent='';
-
+ document.getElementById('intro').style.display='none';
  setupAudio();
-
  try{
   await music.play();
+  if(audioContext)await audioContext.resume();
  }catch(e){
-  $('soundStatus').textContent=
-   'ما اشتغلت الأغنية. تأكد أن christmas-song.mp3 موجود بنفس مجلد الموقع.';
+  document.getElementById('hint').textContent=
+   'ضع ملف christmas-song.mp3 بجانب index.html';
  }
+
+ const personal=document.getElementById('personal').value.trim();
+ if(personal){
+  setTimeout(()=>{
+   const msg=document.getElementById('message');
+   msg.textContent=personal;
+   msg.style.opacity=1;
+  },Math.max(12000,(music.duration||60)*1000-9000));
+ }
+});
+
+// Animation
+const clock=new THREE.Clock();
+let beat=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ if(analyser&&frequencyData){
+  analyser.getByteFrequencyData(frequencyData);
+  let total=0;
+  for(let i=0;i<20;i++)total+=frequencyData[i];
+  beat=total/20/255;
+ }else{
+  beat=.15+Math.sin(t*2)*.05;
+ }
+
+ star.rotation.y+=.012+beat*.025;
+ star.rotation.z=Math.sin(t*2)*.12;
+ group.rotation.y=Math.sin(t*.25)*.12;
+ group.scale.setScalar(1+beat*.025);
+
+ santa.position.y=-1.1+Math.sin(t*3)*.22;
+ santa.rotation.y=Math.sin(t*1.6)*.35;
+ santa.rotation.z=Math.sin(t*4)*.09;
+ armL.rotation.z=Math.sin(t*5)*.7;
+ armR.rotation.z=-Math.sin(t*5)*.7;
+
+ ornaments.forEach((b,i)=>{
+  b.material.emissiveIntensity=.3+Math.sin(t*3+i)*.5+beat;
+ });
+
+ beams.forEach((b,i)=>{
+  b.position.x=Math.sin(t*.8+i*1.5)*9;
+  b.position.z=Math.cos(t*.7+i)*8;
+  b.target.position.set(Math.sin(t+i)*2,0,0);
+  b.intensity=35+beat*120;
+ });
+
+ const p=snow.geometry.attributes.position.array;
+ for(let i=0;i<snowCount;i++){
+  p[i*3+1]-=.025+beat*.012;
+  p[i*3]+=.008;
+  if(p[i*3+1]<-4){
+   p[i*3+1]=13;
+   p[i*3]=(Math.random()-.5)*32;
+  }
+ }
+ snow.geometry.attributes.position.needsUpdate=true;
+
+ const sp=sparks.geometry.attributes.position.array;
+ for(let i=0;i<400;i++){
+  sp[i*3+1]+=.009;
+  if(sp[i*3+1]>9)sp[i*3+1]=-3;
+ }
+ sparks.geometry.attributes.position.needsUpdate=true;
+
+ camera.position.x=Math.sin(t*.12)*.65;
+ camera.position.y=5+Math.sin(t*.3)*.18;
+ camera.lookAt(0,.1,0);
+
+ renderer.render(scene,camera);
 }
+animate();
 
-function replay(){
- music.pause();
- music.currentTime=0;
- active=false;
- treeVisible=false;
- ended=false;
- lyricIndex=-1;
- elapsed=0;
- bass=0;
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+});
 
- $('intro').classList.remove('hide');
- $('label').style.opacity='0';
- $('lyrics').style.opacity='0';
- $('lyricText').innerHTML='';
- $('messageEnd').classList.remove('show');
- $('messageEnd').textContent='';
- $('replay').classList.remove('show');
- $('soundStatus').textContent='';
+}catch(error){
+ console.error(error);
+ document.getElementById('fail').style.display='flex';
 }
-
-$('start').addEventListener('click',start);
-$('replay').addEventListener('click',replay);
-music.addEventListener('timeupdate',updateSong);
-music.addEventListener('ended',finish);
-
-resize();
-animationId=requestAnimationFrame(frame);
-
-})();
 </script>
 </body>
 </html>
