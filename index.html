@@ -4,110 +4,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Surprise Bouquet ❤️</title>
+<title>Christmas Surprise 🎄</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09050c;color:white;font-family:Arial,sans-serif;min-height:100vh}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.panel{
- position:relative;z-index:2;width:min(92%,470px);margin:55px auto;
- padding:25px;background:#130b18ed;border:1px solid #ff55b5;
- border-radius:20px;box-shadow:0 0 30px #a90062;text-align:center
+body{
+ margin:0;background:#030408;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;min-height:100vh
 }
-h1{color:#ff83cb;text-shadow:0 0 15px #ff168d}
-p{color:#eac6dd}
+canvas#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.screen{
+ position:relative;z-index:2;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:25px 12px
+}
+.panel{
+ width:min(92%,440px);padding:28px 22px;
+ background:rgba(12,9,20,.94);
+ border:1px solid #e94cae;border-radius:20px;
+ box-shadow:0 0 35px #9c176e
+}
+h1{color:#ff75c9;text-shadow:0 0 18px #ff168d}
+p{color:#e9c9df}
 .entry{display:flex;gap:8px;margin:10px 0}
 input{
- flex:1;min-width:0;padding:12px;border-radius:9px;
- border:1px solid #a33b7c;background:#09050c;color:white;font-size:16px
+ flex:1;min-width:0;padding:13px;background:#08070d;
+ border:1px solid #914477;border-radius:9px;color:white;font-size:16px
 }
-.remove{background:#6b123f;color:white;border:0;border-radius:9px;padding:0 13px}
 button{
- border:0;border-radius:25px;padding:12px 20px;
- background:#b01870;color:white;font-size:15px;cursor:pointer;margin:8px
+ padding:12px 22px;border:1px solid #ff6dc3;
+ border-radius:25px;background:#4b1040;color:white;
+ cursor:pointer;font-size:15px;margin:8px;
+ box-shadow:0 0 15px #d31b92
 }
 button:disabled{opacity:.35}
-#app{display:none}
-#stage{position:relative;z-index:2;text-align:center;padding:25px 8px}
-#art{width:100%;max-width:650px;height:auto}
-#music{background:#260d24;border:1px solid #ff55b5}
+.remove{padding:8px 15px;background:#6a143e}
+#treeScreen{display:none}
+#treeCanvas{width:min(100%,650px);height:auto}
+#music{margin-top:0}
+.title{
+ color:#ff77c9;text-shadow:0 0 20px #ff168d;
+ font-size:clamp(25px,5vw,43px);margin:10px
+}
+.subtitle{font-size:15px}
+#message{opacity:0;transition:opacity 2s;text-shadow:0 0 15px #ff168d}
+#message.show{opacity:1}
 </style>
 </head>
 <body>
 <canvas id="matrix"></canvas>
 
-<section class="panel" id="setup">
- <h1>🌹 باقة الأصدقاء 🌹</h1>
- <p>اختار أسماء الأشخاص اللي تريد تهديهم المفاجأة</p>
- <div id="entries"></div>
- <button id="add">＋ إضافة اسم</button>
- <p id="counter">0 / 6 أشخاص</p>
- <p>اختار صاحب الوردة الرئيسية ⭐</p>
- <select id="main" style="width:100%;padding:12px;background:#09050c;color:white;border:1px solid #a33b7c;border-radius:9px">
-  <option value="">بدون اسم مميز</option>
- </select>
- <button id="create">🎁 اصنع المفاجأة</button>
+<section class="screen" id="setup">
+ <div class="panel">
+  <h1>🎄 Christmas Surprise</h1>
+  <p>اختار الأشخاص اللي تريد أسماءهم تظهر على الشجرة ❤️</p>
+  <div id="entries"></div>
+  <button id="add">＋ إضافة اسم</button>
+  <p id="count">0 / 6</p>
+  <button id="start">✨ ابدأ المفاجأة</button>
+ </div>
 </section>
 
-<section id="app">
- <div id="stage">
-  <h1>HAPPY NEW YEAR ❤️</h1>
-  <p>THE CRAZY BOUQUET</p>
-  <canvas id="art" width="650" height="650"></canvas>
-  <h2 style="color:#ff91d2">سنة جديدة حلوة عليكم ❤️</h2>
-  <p>وتبقون أحلى وردات 😂</p>
-  <button id="music">🎵 شغّل الأغنية</button>
-  <button onclick="location.reload()">↩️ تغيير الأسماء</button>
+<section class="screen" id="treeScreen">
+ <div class="title">🎄 HAPPY NEW YEAR ❤️</div>
+ <div class="subtitle">A special surprise for special people ✨</div>
+ <canvas id="treeCanvas" width="650" height="700"></canvas>
+ <div id="message">
+  <h2>🎄 سنة جديدة حلوة عليكم ❤️</h2>
+  <h3>وتبقون منورين حياتنا 😂✨</h3>
  </div>
+ <button id="music">🎵 شغّل الأغنية</button>
+ <button onclick="location.reload()">↩ تغيير الأسماء</button>
 </section>
 
 <audio id="song" src="christmas-song.mp3" loop></audio>
 
 <script>
-const entries=document.getElementById("entries");
-const add=document.getElementById("add");
-const main=document.getElementById("main");
-const counter=document.getElementById("counter");
-let names=[];
-
-function update(){
- names=[...entries.querySelectorAll("input")].map(i=>i.value.trim());
- counter.textContent=names.filter(Boolean).length+" / 6 أشخاص";
- main.innerHTML='<option value="">بدون اسم مميز</option>';
- names.forEach(n=>{
-  if(n)main.add(new Option(n,n));
- });
- add.disabled=entries.children.length>=6;
-}
-function addInput(value=""){
- if(entries.children.length>=6)return;
- const row=document.createElement("div");row.className="entry";
- const input=document.createElement("input");
- input.placeholder="اكتب الاسم...";
- input.maxLength=18;input.value=value;
- input.oninput=update;
- const del=document.createElement("button");
- del.className="remove";del.textContent="×";
- del.onclick=()=>{row.remove();update()};
- row.append(input,del);entries.append(row);update();
-}
-add.onclick=()=>addInput();
-addInput();
-
-document.getElementById("create").onclick=()=>{
- const chosen=[...entries.querySelectorAll("input")]
- .map(i=>i.value.trim()).filter(Boolean);
- if(!chosen.length){alert("اكتب اسم واحد على الأقل ❤️");return}
- if(new Set(chosen).size!==chosen.length){
-  alert("لا تكرر نفس الاسم ❤️");return;
- }
- if(chosen.length>6)return;
- const special=main.value;
- document.getElementById("setup").style.display="none";
- document.getElementById("app").style.display="block";
- startBouquet(chosen,special);
-};
-
+// Matrix rain background
 const bg=document.getElementById("matrix");
 const b=bg.getContext("2d");
 let drops=[];
@@ -115,88 +87,180 @@ function resize(){
  bg.width=innerWidth;bg.height=innerHeight;
  drops=Array(Math.ceil(innerWidth/18)).fill(0);
 }
-resize();onresize=resize;
+resize();addEventListener("resize",resize);
 function rain(){
- b.fillStyle="rgba(9,5,12,.16)";
+ b.fillStyle="rgba(3,4,8,.17)";
  b.fillRect(0,0,bg.width,bg.height);
- b.fillStyle="#ff369e";b.font="14px monospace";
+ b.fillStyle="#b52b83";b.font="14px monospace";
  drops.forEach((y,i)=>{
-  b.fillText("01アイウ",i*18,y*18);
+  b.globalAlpha=.3+Math.random()*.5;
+  b.fillText("01アイウエオ",i*18,y*18);
   if(y*18>bg.height&&Math.random()>.97)drops[i]=0;
   drops[i]++;
  });
+ b.globalAlpha=1;
  requestAnimationFrame(rain);
 }
 rain();
 
-function startBouquet(names,special){
- const c=document.getElementById("art");
- const x=c.getContext("2d");
- let frame=0;
- const positions=[
-  [115,340],[205,245],[325,190],[445,245],[535,340],[325,370]
- ];
- function flower(cx,cy,index,big){
-  const s=big?12:9;
-  const colors=["#ff8bd1","#ff42ad","#ed087f","#bd0067"];
-  for(let j=0;j<12;j++){
-   let a=j*Math.PI/6;
-   x.fillStyle=colors[(j+index)%4];
-   x.fillRect(cx+Math.cos(a)*s*2.2-s,cy+Math.sin(a)*s*2.2-s,s*2,s*2);
-  }
-  x.fillStyle="#ffb9df";x.fillRect(cx-s,cy-s,s*2,s*2);
-  if(index%3===1){
-   x.fillStyle="#ffde43";
-   x.fillRect(cx-17,cy-6,13,10);x.fillRect(cx+4,cy-6,13,10);
-   x.fillRect(cx-5,cy-3,10,4);
-  }else{
-   x.fillStyle="#280019";
-   x.fillRect(cx-13,cy-4,5,7);x.fillRect(cx+8,cy-4,5,7);
-  }
-  x.fillStyle="#310019";x.fillRect(cx-5,cy+12,11,3);
-  x.fillStyle="#138447";x.fillRect(cx-2,cy+32,4,65);
-  x.fillStyle="#21c76a";x.fillRect(cx-23,cy+53,22,8);
- }
- function draw(){
-  frame++;
-  x.clearRect(0,0,650,650);
-  let grad=x.createLinearGradient(0,0,650,650);
-  grad.addColorStop(0,"#100817");grad.addColorStop(1,"#24071c");
-  x.fillStyle=grad;x.fillRect(0,0,650,650);
-  // bouquet wrapping
-  x.fillStyle="#651344";
-  x.beginPath();x.moveTo(100,390);x.lineTo(550,390);
-  x.lineTo(475,620);x.lineTo(175,620);x.closePath();x.fill();
-  x.strokeStyle="#ff75c7";x.lineWidth=3;x.stroke();
-  names.forEach((n,i)=>{
-   let pos=positions[i],isMain=n===special;
-   let delay=i*25;
-   let p=Math.min(1,Math.max(0,(frame-delay)/30));
-   if(p<=0)return;
-   x.save();x.globalAlpha=p;
-   x.translate(pos[0],pos[1]+(1-p)*80);
-   x.scale(p,p);
-   flower(0,0,i,isMain);
-   x.font="bold "+(isMain?17:14)+"px Arial";
-   let w=x.measureText(n).width+24;
-   x.fillStyle=isMain?"#ffe15a":"#ff9bd7";
-   x.fillRect(-w/2,-62,w,29);
-   x.fillStyle="#100914";
-   x.fillRect(-w/2+2,-60,w-4,25);
-   x.fillStyle=isMain?"#ffe15a":"white";
-   x.textAlign="center";x.fillText(n,0,-42);
-   x.restore();
-  });
-  if(frame<300)requestAnimationFrame(draw);
- }
- draw();
+// Name selection
+const entries=document.getElementById("entries");
+const add=document.getElementById("add");
+let chosen=[];
+function update(){
+ let count=[...entries.querySelectorAll("input")].filter(i=>i.value.trim()).length;
+ document.getElementById("count").textContent=count+" / 6";
+ add.disabled=entries.children.length>=6;
 }
+function addName(){
+ if(entries.children.length>=6)return;
+ let row=document.createElement("div");row.className="entry";
+ let input=document.createElement("input");
+ input.placeholder="اكتب الاسم هنا";
+ input.maxLength=18;input.oninput=update;
+ let del=document.createElement("button");
+ del.className="remove";del.textContent="×";
+ del.onclick=()=>{row.remove();update()};
+ row.append(input,del);entries.append(row);update();
+}
+add.onclick=addName;addName();
+
+// Tree animation
+const c=document.getElementById("treeCanvas");
+const x=c.getContext("2d");
+let startTime=0,ornaments=[],snow=[];
+function rand(a,b){return a+Math.random()*(b-a)}
+function makeTree(names){
+ chosen=names;
+ ornaments=names.map((name,i)=>{
+  let level=(i+1)/(names.length+1);
+  return {
+   name,
+   px:325+(Math.cos(i*2.4)*level*130),
+   py:160+level*360,
+   delay:1800+i*650,
+   color:["#ff3d86","#ffd447","#36d9ff","#a56cff","#55e69a","#ff8a39"][i]
+  };
+ });
+ snow=Array.from({length:90},()=>({
+  px:rand(0,650),py:rand(0,700),speed:rand(.6,2)
+ }));
+ startTime=performance.now();
+ requestAnimationFrame(drawTree);
+}
+function drawTree(now){
+ let t=now-startTime;
+ x.clearRect(0,0,650,700);
+
+ // soft background glow
+ let glow=x.createRadialGradient(325,330,20,325,330,320);
+ glow.addColorStop(0,"rgba(20,130,85,.18)");
+ glow.addColorStop(1,"rgba(0,0,0,0)");
+ x.fillStyle=glow;x.fillRect(0,0,650,700);
+
+ // snow
+ snow.forEach(s=>{
+  s.py+=s.speed;if(s.py>700){s.py=-5;s.px=rand(0,650)}
+  x.fillStyle="rgba(255,255,255,.8)";
+  x.beginPath();x.arc(s.px,s.py,rand(1,2.3),0,Math.PI*2);x.fill();
+ });
+
+ // tree grows from bottom
+ let growth=Math.min(1,Math.max(0,(t-400)/2300));
+ x.save();x.translate(325,590);x.scale(growth,growth);
+ // trunk
+ x.fillStyle="#70401f";x.fillRect(-24,-45,48,65);
+
+ // branches in layered triangles
+ for(let i=0;i<5;i++){
+  let y=-80-i*83;
+  let width=105+i*27;
+  let g=x.createLinearGradient(-width,y,width,y);
+  g.addColorStop(0,"#07512d");
+  g.addColorStop(.5,"#16a45b");
+  g.addColorStop(1,"#06472b");
+  x.fillStyle=g;
+  x.beginPath();
+  x.moveTo(0,y-145);
+  x.lineTo(width,y+30);
+  x.lineTo(-width,y+30);
+  x.closePath();x.fill();
+  x.strokeStyle="#45d98a";x.globalAlpha=.35;x.lineWidth=2;x.stroke();
+  x.globalAlpha=1;
+ }
+ // glitter on branches
+ for(let i=0;i<85;i++){
+  let yy=rand(-490,-50),xx=rand(-150,150);
+  if(Math.abs(xx)<(590+yy)*.34){
+   x.fillStyle=i%2?"#6bffae":"#d0ffdb";
+   x.globalAlpha=.25+Math.random()*.5;
+   x.fillRect(xx,yy,2,3);
+  }
+ }
+ x.globalAlpha=1;
+ x.restore();
+
+ // star appears after tree
+ if(t>2800){
+  let pulse=1+Math.sin(t/170)*.12;
+  x.save();x.translate(325,75);x.scale(pulse,pulse);
+  x.shadowColor="#ffe65c";x.shadowBlur=30;
+  x.fillStyle="#ffe65c";x.beginPath();
+  for(let i=0;i<10;i++){
+   let a=-Math.PI/2+i*Math.PI/5;
+   let r=i%2?15:32;
+   x.lineTo(Math.cos(a)*r,Math.sin(a)*r);
+  }
+  x.closePath();x.fill();x.restore();
+ }
+
+ // ornaments with names
+ ornaments.forEach((o,i)=>{
+  let p=Math.max(0,Math.min(1,(t-o.delay)/850));
+  if(!p)return;
+  let bounce=Math.sin(p*Math.PI/2);
+  let yy=o.py+(1-bounce)*-80;
+  x.globalAlpha=p;
+  x.strokeStyle="#c6d6c9";x.lineWidth=2;
+  x.beginPath();x.moveTo(o.px,yy-48);x.lineTo(o.px,yy-24);x.stroke();
+
+  x.shadowColor=o.color;x.shadowBlur=24;
+  x.fillStyle=o.color;
+  x.beginPath();x.arc(o.px,yy,24,0,Math.PI*2);x.fill();
+  x.shadowBlur=0;
+  x.fillStyle="rgba(255,255,255,.45)";
+  x.beginPath();x.arc(o.px-8,yy-9,6,0,Math.PI*2);x.fill();
+
+  x.font="bold 15px Arial";
+  let width=Math.max(64,x.measureText(o.name).width+20);
+  x.fillStyle="#09060d";x.fillRect(o.px-width/2,yy+32,width,29);
+  x.strokeStyle=o.color;x.lineWidth=2;x.strokeRect(o.px-width/2,yy+32,width,29);
+  x.fillStyle="#fff";x.textAlign="center";
+  x.fillText(o.name,o.px,yy+52);
+  x.globalAlpha=1;
+ });
+ if(t>6500)document.getElementById("message").classList.add("show");
+ requestAnimationFrame(drawTree);
+}
+
+document.getElementById("start").onclick=()=>{
+ const names=[...entries.querySelectorAll("input")]
+ .map(i=>i.value.trim()).filter(Boolean);
+ if(!names.length){alert("ضيف اسم واحد على الأقل ❤️");return}
+ if(new Set(names).size!==names.length){alert("لا تكرر الاسم مرتين");return}
+ document.getElementById("setup").style.display="none";
+ document.getElementById("treeScreen").style.display="flex";
+ makeTree(names);
+};
+
+const song=document.getElementById("song");
 document.getElementById("music").onclick=async()=>{
- const s=document.getElementById("song");
- if(s.paused){
-  try{await s.play();document.getElementById("music").textContent="⏸ إيقاف الأغنية"}
+ if(song.paused){
+  try{await song.play();document.getElementById("music").textContent="⏸ إيقاف الأغنية"}
   catch(e){alert("تأكد أن ملف الأغنية موجود بجانب index.html")}
- }else{s.pause();document.getElementById("music").textContent="🎵 شغّل الأغنية"}
+ }else{
+  song.pause();document.getElementById("music").textContent="🎵 شغّل الأغنية";
+ }
 };
 </script>
 </body>
