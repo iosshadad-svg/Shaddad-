@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>باقة كريسماس إلى الشلة</title>
+  <title>شجرة كريسماس الشلة 🎄</title>
   <style>
     :root {
-      --bg-1: #0b192c;
-      --bg-2: #162a3a;
-      --card: rgba(255, 250, 240, 0.08);
-      --border: rgba(255, 232, 185, 0.24);
-      --gold: #f5c96b;
-      --red: #d94848;
-      --pine: #2f7d5b;
-      --text: #fff9ee;
-      --muted: #d8cfc0;
+      --bg-top: #0f2027;
+      --bg-mid: #1a2a3a;
+      --bg-bot: #090e1a;
+      --gold: #ffd166;
+      --red: #ff4d6d;
+      --green: #06d6a0;
+      --tree-1: #1b6b43;
+      --tree-2: #0f4c2f;
+      --text: #fff9f0;
+      --muted: #d6cfc2;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 209, 102, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,58 +25,58 @@
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #243b55 0%, var(--bg-1) 55%, #060d18 100%);
+      background: radial-gradient(circle at 50% 10%, #2b3f5e 0%, var(--bg-top) 48%, var(--bg-bot) 100%);
       color: var(--text);
       overflow-x: hidden;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
     }
 
-    canvas#snow {
+    canvas#fx {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
 
     .lights {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       display: flex;
       justify-content: space-around;
-      padding: 8px 16px;
+      padding: 8px 10px;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
     }
 
     .bulb {
-      width: 10px;
-      height: 14px;
+      width: 11px; height: 15px;
       border-radius: 50%;
-      animation: glow 1.8s infinite alternate;
+      animation: pulse 0.9s infinite alternate ease-in-out;
     }
-    .bulb:nth-child(3n+1) { background: #ff595e; box-shadow: 0 0 12px #ff595e; }
-    .bulb:nth-child(3n+2) { background: #ffca3a; box-shadow: 0 0 12px #ffca3a; animation-delay: .4s; }
-    .bulb:nth-child(3n)   { background: #52b788; box-shadow: 0 0 12px #52b788; animation-delay: .8s; }
+    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 14px #ff4d6d; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: .2s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 14px #06d6a0; animation-delay: .4s; }
+    .bulb:nth-child(4n)   { background: #4cc9f0; box-shadow: 0 0 14px #4cc9f0; animation-delay: .6s; }
 
-    @keyframes glow {
-      from { opacity: .45; transform: translateY(0); }
-      to   { opacity: 1; transform: translateY(2px); }
+    @keyframes pulse {
+      from { opacity: .45; transform: scale(.9); }
+      to   { opacity: 1; transform: scale(1.15); }
     }
 
-    .stage {
+    .app {
       position: relative;
-      z-index: 1;
-      width: min(720px, 100%);
-      background: var(--card);
+      z-index: 2;
+      width: min(820px, 100%);
+      margin-top: 24px;
+      background: var(--glass);
       border: 1px solid var(--border);
       backdrop-filter: blur(14px);
       border-radius: 28px;
-      padding: 36px 28px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      padding: 26px 20px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.5);
       text-align: center;
     }
 
@@ -83,364 +86,46 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(217, 72, 72, 0.22);
-      border: 1px solid rgba(245, 201, 107, 0.35);
+      background: rgba(255, 77, 109, 0.22);
+      border: 1px solid rgba(255, 209, 102, 0.45);
       color: var(--gold);
+      font-weight: 600;
       font-size: 0.9rem;
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
-      line-height: 1.3;
       margin-bottom: 10px;
     }
 
-    .subtitle {
+    h1 {
+      font-size: clamp(1.6rem, 4.2vw, 2.4rem);
+      margin-bottom: 6px;
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.25);
+    }
+
+    .sub {
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 24px;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
     }
 
-    .prep-box {
-      padding: 28px 18px;
-      border-radius: 20px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px dashed rgba(245, 201, 107, 0.4);
-      margin-bottom: 22px;
-    }
-
-    .prep-status {
-      font-size: 1.15rem;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-
-    .progress-track {
-      height: 8px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--pine), var(--gold), var(--red));
-      transition: width 0.25s ease;
-    }
-
-    .names-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      margin: 22px 0 26px;
-    }
-
-    .name-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 14px 12px;
-      opacity: 0;
-      transform: translateY(12px) scale(0.96);
-      transition: all 0.45s cubic-bezier(.22,1,.36,1);
-      cursor: pointer;
-    }
-
-    .name-card.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .name-card:hover {
-      border-color: var(--gold);
-      background: rgba(245, 201, 107, 0.12);
-    }
-
-    .name-card .rose { font-size: 1.35rem; display: block; margin-bottom: 6px; }
-    .name-card .who  { font-weight: 700; font-size: 1.05rem; }
-    .name-card .note { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
-
-    .actions {
+    /* Controls */
+    .add-bar {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
       justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    button, .btn {
-      border: 0;
+    .add-bar input {
+      flex: 1 1 220px;
+      max-width: 340px;
+      padding: 13px 16px;
       border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform .15s ease, opacity .2s ease;
-    }
-    button:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--red), #b52b2b);
-      color: #fff;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #d99b26);
-      color: #1a1408;
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.35);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 1rem;
+      outline: none;
     }
-
-    .editor {
-      margin-top: 20px;
-      display: none;
-      gap: 10px;
-      flex-direction: column;
-    }
-    .editor.open { display: flex; }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(0, 0, 0, 0.35);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #132a22;
-      color: #d8f8e8;
-      border: 1px solid #52b788;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      transition: all .25s ease;
-      z-index: 5;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <div class="lights" id="lights"></div>
-  <canvas id="snow"></canvas>
-
-  <main class="stage">
-    <div class="badge">🎄 موسم الكريسماس • باقة الشلة</div>
-    <h1 id="title">باقة ورد وثلج إلى الشلة</h1>
-    <p class="subtitle" id="senderLine">من: عمر — لحظات دافئة تليق بصحبتكم</p>
-
-    <section class="prep-box" id="prepBox">
-      <div class="prep-status" id="prepStatus">لحظة، الباقة والثلج يتجهّزون...</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </section>
-
-    <section class="names-grid hidden" id="namesGrid"></section>
-
-    <div class="actions">
-      <button class="btn-primary" id="replayBtn">إعادة التجهيز</button>
-      <button class="btn-gold" id="shareBtn">نسخ رابط الشلة</button>
-      <button class="btn-ghost" id="editBtn">تعديل الأسماء</button>
-    </div>
-
-    <div class="editor" id="editor">
-      <input id="senderInput" placeholder="اسم المرسل (مثال: عمر)" />
-      <input id="namesInput" placeholder="أسماء الشلة مفصولة بفاصلة" />
-      <button class="btn-gold" id="saveBtn">حفظ وتحديث البطاقة</button>
-    </div>
-  </main>
-
-  <div class="toast" id="toast">تم نسخ الرابط</div>
-
-  <script>
-    const defaultSender = "عمر";
-    const defaultNames = ["عمر", "شداد", "عبود", "بشير", "مجتبى", "سعد"];
-    const notes = [
-      "دفء الشتاء يبدأ بصحبتك",
-      "سنة مليئة بالخير والضحكة",
-      "وردة حمراء على حافة الثلج",
-      "أطيب أخوة في كل موسم",
-      "نجمة كريسماس باسمك",
-      "سلام وراحة بال دائمة"
-    ];
-
-    const params = new URLSearchParams(location.search);
-    let sender = (params.get("from") || defaultSender).trim();
-    let names = (params.get("names") || defaultNames.join(","))
-      .split(",")
-      .map(s => s.trim())
-      .filter(Boolean);
-
-    const lightsEl = document.getElementById("lights");
-    for (let i = 0; i < 18; i++) {
-      const b = document.createElement("span");
-      b.className = "bulb";
-      lightsEl.appendChild(b);
-    }
-
-    const prepBox = document.getElementById("prepBox");
-    const prepStatus = document.getElementById("prepStatus");
-    const progressFill = document.getElementById("progressFill");
-    const namesGrid = document.getElementById("namesGrid");
-    const senderLine = document.getElementById("senderLine");
-    const toast = document.getElementById("toast");
-
-    function playChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + idx * 0.12 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.55);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.12);
-          osc.stop(ctx.currentTime + idx * 0.12 + 0.6);
-        });
-      } catch (_) {}
-    }
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    function runSequence() {
-      senderLine.textContent = `من: ${sender} — لحظات دافئة تليق بصحبتكم`;
-      prepBox.classList.remove("hidden");
-      namesGrid.classList.add("hidden");
-      namesGrid.innerHTML = "";
-      progressFill.style.width = "0%";
-
-      const steps = [
-        { p: 30, text: "نقطف الورد الأحمر..." },
-        { p: 68, text: "نضيف لمسة الثلج والأنوار..." },
-        { p: 100, text: "اكتملت الباقة!" }
-      ];
-
-      steps.forEach((step, i) => {
-        setTimeout(() => {
-          progressFill.style.width = step.p + "%";
-          prepStatus.textContent = step.text;
-        }, i * 500);
-      });
-
-      setTimeout(() => {
-        prepBox.classList.add("hidden");
-        namesGrid.classList.remove("hidden");
-        playChime();
-
-        names.forEach((name, idx) => {
-          const card = document.createElement("div");
-          card.className = "name-card";
-          card.innerHTML = `
-            <span class="rose">🌹❄️</span>
-            <div class="who">${name}</div>
-            <div class="note">${notes[idx % notes.length]}</div>
-          `;
-          card.addEventListener("click", () => {
-            showToast(`تم إرسال تحية كريسماس خاصة إلى ${name} ✨`);
-          });
-          namesGrid.appendChild(card);
-          setTimeout(() => card.classList.add("show"), 90 * idx);
-        });
-      }, 1700);
-    }
-
-    document.getElementById("replayBtn").addEventListener("click", runSequence);
-
-    document.getElementById("editBtn").addEventListener("click", () => {
-      document.getElementById("senderInput").value = sender;
-      document.getElementById("namesInput").value = names.join(", ");
-      document.getElementById("editor").classList.toggle("open");
-    });
-
-    document.getElementById("saveBtn").addEventListener("click", () => {
-      const nextSender = document.getElementById("senderInput").value.trim() || defaultSender;
-      const nextNames = document.getElementById("namesInput").value
-        .split(",")
-        .map(s => s.trim())
-        .filter(Boolean);
-
-      if (!nextNames.length) return;
-      sender = nextSender;
-      names = nextNames;
-
-      const url = new URL(location.href);
-      url.searchParams.set("from", sender);
-      url.searchParams.set("names", names.join(","));
-      history.replaceState({}, "", url);
-
-      document.getElementById("editor").classList.remove("open");
-      runSequence();
-    });
-
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      const url = new URL(location.href);
-      url.searchParams.set("from", sender);
-      url.searchParams.set("names", names.join(","));
-      try {
-        await navigator.clipboard.writeText(url.toString());
-        showToast("تم نسخ رابط المشاركة للشلة 🎄");
-      } catch (_) {
-        showToast("انسخ الرابط من شريط العنوان");
-      }
-    });
-
-    // Snowfall
-    const canvas = document.getElementById("snow");
-    const ctx = canvas.getContext("2d");
-    let flakes = [];
-
-    function resize() {
-      canvas.width = innerWidth;
-      canvas.height = innerHeight;
-      flakes = Array.from({ length: Math.min(110, Math.floor(innerWidth / 12)) }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.6 + 1,
-        v: Math.random() * 1.1 + 0.4,
-        d: Math.random() * 0.8 - 0.4
-      }));
-    }
-    addEventListener("resize", resize);
-    resize();
-
-    (function drawSnow() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "rgba(255,255,255,0.82)";
-      for (const f of flakes) {
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-        f.y += f.v;
-        f.x += f.d;
-        if (f.y > canvas.height) { f.y = -6; f.x = Math.random() * canvas.width; }
-      }
-      requestAnimationFrame(drawSnow);
-    })();
-
-    runSequence();
-  </script>
-</body>
-</html>
+    .add-bar input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 209
