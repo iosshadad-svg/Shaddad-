@@ -1,83 +1,87 @@
+// ===== Character Click Greeting =====
 
-// Character click greeting system
 const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
+const mouse = new THREE.Vector2();
 
-const greetingMessages = [
- "🎄 Merry Christmas! Wishing you endless happiness!",
- "🎅 Ho Ho Ho! May your year be full of magic!",
- "🎁 Sending you love, joy and beautiful memories!",
- "✨ May all your wishes come true!",
- "❤️ Happy New Year! Stay happy and blessed!",
- "🥳 Let the celebrations begin!"
-];
+const greetingBox = document.createElement("div");
 
-const popup = document.createElement('div');
-popup.style.cssText = `
- position:fixed;
- top:50%;left:50%;
- transform:translate(-50%,-50%) scale(.7);
- z-index:30;
- display:none;
- width:min(390px,85vw);
- padding:30px 22px;
- text-align:center;
- color:#ffe6a1;
- font-size:21px;
- line-height:1.7;
- border:2px solid #f2cd76;
- border-radius:22px;
- background:linear-gradient(145deg,#123c2d,#071b20);
- box-shadow:0 0 55px #e9bd5b88;
- transition:transform .25s ease,opacity .25s ease;
+greetingBox.style.cssText = `
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: none;
+  width: min(85%, 420px);
+  padding: 28px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #173c32, #071b19);
+  border: 2px solid gold;
+  border-radius: 22px;
+  box-shadow: 0 0 40px rgba(255,215,0,.35);
+  font-family: Arial, sans-serif;
 `;
-document.body.appendChild(popup);
 
-const closePopup=document.createElement('button');
-closePopup.textContent='✨ Close';
-closePopup.style.cssText='margin-top:15px';
-closePopup.onclick=()=>{
- popup.style.display='none';
-};
-popup.appendChild(closePopup);
+document.body.appendChild(greetingBox);
 
-function showGreeting(name){
- const messages=[
-  `🎄 Merry Christmas, ${name}! Wishing you a magical year!`,
-  `❤️ ${name}, may your days be filled with love and happiness!`,
-  `🎅 Ho Ho Ho! Santa sends special wishes to ${name}!`,
-  `✨ ${name}, may all your dreams come true!`,
-  `🎁 Happy New Year, ${name}!`
- ];
- popup.firstChild?.remove();
- const text=document.createElement('div');
- text.textContent=messages[
-  Math.floor(Math.random()*messages.length)
- ];
- popup.insertBefore(text,closePopup);
- popup.style.display='block';
- popup.style.transform='translate(-50%,-50%) scale(1)';
+function showGreeting(name) {
+  greetingBox.innerHTML = `
+    <div style="font-size:42px">🎅🎄✨</div>
+    <h2 style="color:#ffd76a">Merry Christmas!</h2>
+    <p style="font-size:21px;line-height:1.7">
+      ${name}<br>
+      أتمنى إلك سنة جديدة مليانة فرح وضحك ومفاجآت حلوة ❤️
+    </p>
+    <button id="closeGreeting"
+      style="padding:10px 28px;border:0;border-radius:20px;
+      background:#d8ad42;color:#14251d;font-size:16px;cursor:pointer">
+      إغلاق
+    </button>
+  `;
+
+  greetingBox.style.display = "block";
+
+  document.getElementById("closeGreeting").onclick = () => {
+    greetingBox.style.display = "none";
+  };
 }
 
-const clickableMeshes=[];
-dancers.forEach((d,i)=>{
- d.group.traverse(obj=>{
-  if(obj.isMesh)clickableMeshes.push({mesh:obj,dancer:d,index:i});
- });
+// تجهيز الشخصيات حتى تصير قابلة للضغط
+const clickableObjects = [];
+
+dancers.forEach((dancer, index) => {
+  dancer.group.traverse((object) => {
+    if (object.isMesh) {
+      clickableObjects.push({
+        mesh: object,
+        index: index
+      });
+    }
+  });
 });
 
-renderer.domElement.addEventListener('click',e=>{
- if(!started)return;
- pointer.x=(e.clientX/innerWidth)*2-1;
- pointer.y=-(e.clientY/innerHeight)*2+1;
- raycaster.setFromCamera(pointer,camera);
- const hits=raycaster.intersectObjects(
-  clickableMeshes.map(x=>x.mesh),false
- );
- if(hits.length){
-  const item=clickableMeshes.find(
-   x=>x.mesh===hits[0].object
+// اكتشاف الشخصية عند الضغط عليها
+renderer.domElement.addEventListener("click", (event) => {
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+  raycaster.setFromCamera(mouse, camera);
+
+  const hits = raycaster.intersectObjects(
+    clickableObjects.map(item => item.mesh),
+    false
   );
-  if(item)showGreeting(partyNames[item.index]);
- }
+
+  if (hits.length > 0) {
+    const selected = clickableObjects.find(
+      item => item.mesh === hits[0].object
+    );
+
+    if (selected) {
+      showGreeting(partyNames[selected.index]);
+    }
+  }
 });
