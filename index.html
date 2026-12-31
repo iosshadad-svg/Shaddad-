@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Has a Surprise 🎅</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;color:#fff;
+ background:radial-gradient(ellipse at top,#542c32,#101b19 75%);
+ overflow-x:hidden;text-align:center;
+}
+main{min-height:100vh;display:grid;place-items:center;padding:22px}
+.card{
+ width:min(100%,540px);padding:35px 22px;
+ background:#ffffff0d;border:1px solid #d9b76b66;
+ border-radius:25px;box-shadow:0 20px 70px #0009;
+ backdrop-filter:blur(8px)
+}
+h1{color:#f4d58b;font-size:clamp(30px,7vw,46px)}
+p{line-height:1.7;font-size:18px;color:#f7e9dc}
+.santa{font-size:90px;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+button{
+ border:0;border-radius:30px;padding:14px 23px;
+ margin:7px;background:#b52f3d;color:white;
+ font-size:16px;cursor:pointer;transition:.2s
+}
+button:hover{transform:scale(1.07)}
+.gold{background:#d4ad61;color:#25180c}
+.gift{font-size:100px;cursor:pointer;animation:bob 1.5s infinite}
+.hidden{display:none!important}
+.message{color:#f4d58b;font-size:23px}
+.music{position:fixed;right:15px;top:15px;background:#d4ad61;color:#21180e;z-index:10}
+.snow{position:fixed;top:-20px;z-index:0;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.card{position:relative;z-index:2}
+footer{color:#c7b7a7;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+ <source src="christmas-song.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicBtn">🎵 Play Music</button>
+
+<main>
+<section class="card">
+
+<div class="santa">🎅</div>
+<h1>Ho Ho Hoooo!</h1>
+<p id="intro">
+Wait a minute! Santa has a very important mission for you... 😂
+<br>Are you ready for a little Christmas chaos?
+</p>
+<button class="gold" id="start">Start the Surprise 🎄</button>
+
+<div id="stage2" class="hidden">
+<p>Santa says: I worked VERY hard on this gift. Don't disappoint me! 😭</p>
+<div class="gift" id="gift">🎁</div>
+<p>Tap the mysterious gift!</p>
+</div>
+
+<div id="stage3" class="hidden">
+<h1>One little question...</h1>
+<p>Have you been nice this year? 👀</p>
+<button onclick="reply(true)">Of course! 😇</button>
+<button onclick="reply(false)">Define "nice"... 😂</button>
+</div>
+
+<div id="stage4" class="hidden">
+<div style="font-size:70px">🤣</div>
+<h1>Santa's investigation!</h1>
+<p id="joke"></p>
+<button class="gold" id="next">Continue 😂</button>
+</div>
+
+<div id="stage5" class="hidden">
+<div style="font-size:85px">💌</div>
+<h1>A Secret Message</h1>
+<p class="message">You are someone's favorite kind of magic. ❤️</p>
+<p>Even Santa knows that some people make the world a little brighter just by being in it.</p>
+<button class="gold" id="final">Open the last surprise ✨</button>
+</div>
+
+<div id="stage6" class="hidden">
+<div style="font-size:85px">🎄❤️🎁</div>
+<h1>Merry Christmas!</h1>
+<p class="message">You deserve all the happiness, laughter and magic in the world.</p>
+<p>And remember...</p>
+<h2 style="color:#f4d58b">Santa is watching. 😂</h2>
+<p>With love, and a little Christmas mischief. ❤️</p>
+<button class="gold" onclick="location.reload()">Replay the magic 🔁</button>
+</div>
+
+<footer>Made with Christmas magic ✨</footer>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let answer=true;
+function show(id){
+ ['stage2','stage3','stage4','stage5','stage6'].forEach(x=>$(x).classList.add('hidden'));
+ $(id).classList.remove('hidden');
+}
+$('start').onclick=()=>{
+ $('music').play().then(()=>{
+ $('musicBtn').textContent='🎵 Pause Music';
+ }).catch(()=>{});
+ $('intro').classList.add('hidden');
+ $('start').classList.add('hidden');
+ show('stage2');
+};
+$('musicBtn').onclick=()=>{
+ const m=$('music');
+ if(m.paused){
+ m.play().then(()=>$('musicBtn').textContent='🎵 Pause Music').catch(()=>{});
+ }else{
+ m.pause();$('musicBtn').textContent='🎵 Play Music';
+ }
+};
+$('gift').onclick=()=>{
+ show('stage3');
+};
+function reply(value){
+ answer=value;
+ $('joke').textContent=value?
+ "Santa: Hmm... suspiciously confident. I'm keeping an eye on you! 😂":
+ "Santa: Finally! Someone honest. You're still getting a gift! 🎁";
+ show('stage4');
+}
+$('next').onclick=()=>show('stage5');
+$('final').onclick=()=>show('stage6');
+
+for(let i=0;i<40;i++){
+ const s=document.createElement('span');
+ s.className='snow';s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.animationDuration=(5+Math.random()*9)+'s';
+ s.style.animationDelay=(-Math.random()*10)+'s';
+ s.style.fontSize=(10+Math.random()*15)+'px';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
