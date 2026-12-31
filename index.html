@@ -4,20 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas Surprise</title>
+<title>Christmas Disco Surprise</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@500;600&display=swap');
 
 *{box-sizing:border-box}
 body{
- margin:0;overflow:hidden;background:#050812;color:#fff5dc;
+ margin:0;overflow:hidden;background:#030611;color:#fff5dc;
  font-family:Cairo,sans-serif;
 }
 #scene{position:fixed;inset:0}
-#scene canvas{width:100%;height:100%;display:block}
+#scene canvas{display:block;width:100%;height:100%}
 .vignette{
  position:fixed;inset:0;pointer-events:none;z-index:1;
- background:radial-gradient(ellipse at center,transparent 25%,#02040aaa 100%);
+ background:radial-gradient(ellipse at center,transparent 15%,#02040a99 100%);
 }
 .top{
  position:fixed;z-index:3;top:25px;left:5vw;right:5vw;
@@ -26,31 +27,38 @@ body{
 .brand{font:600 12px 'Playfair Display';letter-spacing:3px;color:#e7d5a7}
 button{font-family:Cairo;cursor:pointer}
 .sound,.secondary{
- border:1px solid #ffffff40;background:#ffffff0c;color:#f8e8c4;
- border-radius:4px;padding:10px 17px;font-size:12px;
+ border:1px solid #ffffff55;background:#ffffff12;color:#fff2d4;
+ border-radius:5px;padding:11px 18px;font-size:12px;
 }
 .content{
- position:fixed;z-index:3;right:8vw;top:50%;transform:translateY(-50%);
- width:min(410px,38vw);text-align:right;
+ position:fixed;z-index:3;right:8vw;top:50%;
+ transform:translateY(-50%);width:min(410px,38vw);text-align:right;
 }
-.eyebrow{font:500 11px 'Playfair Display';letter-spacing:3px;color:#e8c77a;margin-bottom:18px}
-h1{font:500 clamp(42px,5.2vw,72px)/1.15 'Playfair Display';margin:0 0 18px;color:#fff8e8}
+.eyebrow{
+ font:500 11px 'Playfair Display';letter-spacing:3px;
+ color:#f2ce79;margin-bottom:18px;
+}
+h1{
+ font:500 clamp(42px,5.2vw,72px)/1.15 'Playfair Display';
+ margin:0 0 18px;color:#fff8e8;
+}
 h1 span{display:block;color:#e5c77e;font-style:italic}
-.lead{font-size:14px;line-height:2.1;color:#d2c9b9;margin:0 0 27px}
+.lead{font-size:14px;line-height:2.1;color:#e0d5c1;margin:0 0 27px}
 .cta{display:flex;gap:11px;flex-wrap:wrap}
 .primary{
- border:0;border-radius:3px;padding:13px 22px;
- background:linear-gradient(120deg,#f1d99b,#b98b43);
+ border:0;border-radius:4px;padding:13px 22px;
+ background:linear-gradient(120deg,#ffe6a4,#bd8738);
  color:#17120b;font-size:12px;font-weight:700;
 }
 .bottom{
  position:fixed;z-index:3;bottom:24px;left:5vw;right:5vw;
- display:flex;justify-content:space-between;color:#b7a98d;
+ display:flex;justify-content:space-between;color:#d4bd8f;
  font:10px 'Playfair Display';letter-spacing:2px;direction:ltr;
 }
 .modal{
- display:none;position:fixed;inset:0;z-index:8;place-items:center;
- background:#03050bed;backdrop-filter:blur(12px);padding:18px;
+ display:none;position:fixed;inset:0;z-index:8;
+ place-items:center;background:#03050bed;
+ backdrop-filter:blur(12px);padding:18px;
 }
 .modal.open{display:grid}
 .panel{
@@ -64,10 +72,14 @@ h1 span{display:block;color:#e5c77e;font-style:italic}
 .name-list{display:grid;gap:9px;max-height:270px;overflow:auto}
 .name-row{display:flex;gap:8px}
 .name-row input{
- min-width:0;flex:1;background:#ffffff0a;border:1px solid #ffffff25;
- border-radius:4px;padding:11px;color:white;font:13px Cairo;outline:none;
+ min-width:0;flex:1;background:#ffffff0a;
+ border:1px solid #ffffff25;border-radius:4px;
+ padding:11px;color:white;font:13px Cairo;outline:none;
 }
-.remove{width:42px;border:1px solid #ffffff20;background:#ffffff09;color:#d5c7ad;border-radius:4px}
+.remove{
+ width:42px;border:1px solid #ffffff20;
+ background:#ffffff09;color:#d5c7ad;border-radius:4px;
+}
 .add{
  margin-top:11px;width:100%;padding:10px;background:transparent;
  border:1px dashed #c9a96866;color:#d8bf87;border-radius:4px;font-size:12px;
@@ -82,25 +94,26 @@ h1 span{display:block;color:#e5c77e;font-style:italic}
  font-size:12px;pointer-events:none;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-#screenShake{
- position:fixed;inset:0;pointer-events:none;z-index:2;
- box-shadow:inset 0 0 0 0 rgba(255,195,100,0);
+#screenGlow{
+ position:fixed;inset:0;z-index:2;pointer-events:none;
+ box-shadow:inset 0 0 0 0 rgba(255,255,255,0);
 }
 @media(max-width:760px){
  .top{top:17px}
  .brand{font-size:9px;letter-spacing:2px}
- .content{right:7vw;left:7vw;top:auto;bottom:11%;transform:none;width:auto;text-align:center}
+ .content{
+  right:7vw;left:7vw;top:auto;bottom:10%;
+  transform:none;width:auto;text-align:center;
+ }
  .eyebrow{text-align:center}
  h1{font-size:47px}
  .lead{font-size:12px;margin:0 auto 20px}
  .cta{justify-content:center}
  .bottom{font-size:8px}
- .vignette{background:linear-gradient(0deg,#02040af2,#02040a88 56%,#02040a30)}
-}
-@media(prefers-reduced-motion:reduce){
- *{scroll-behavior:auto!important}
+ .vignette{background:linear-gradient(0deg,#02040af2,#02040a66 65%,#02040a22)}
 }
 </style>
+
 <script type="importmap">
 {
  "imports":{
@@ -109,15 +122,15 @@ h1 span{display:block;color:#e5c77e;font-style:italic}
 }
 </script>
 </head>
-<body>
 
+<body>
 <div id="scene"></div>
 <div class="vignette"></div>
-<div id="screenShake"></div>
+<div id="screenGlow"></div>
 
 <header class="top">
  <div class="brand">A LITTLE CHRISTMAS MAGIC</div>
- <button class="sound" id="soundBtn">♫ &nbsp; PLAY MUSIC</button>
+ <button class="sound" id="soundBtn">♫ &nbsp; START THE PARTY</button>
 </header>
 
 <main class="content">
@@ -159,19 +172,21 @@ h1 span{display:block;color:#e5c77e;font-style:italic}
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
+try{
+
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x050812);
-scene.fog=new THREE.FogExp2(0x070b15,.025);
+scene.fog=new THREE.FogExp2(0x070b15,.018);
 
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
 camera.position.set(innerWidth<760?0:7.7,5.2,innerWidth<760?15.5:12.5);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.15;
+renderer.toneMappingExposure=1.2;
 document.querySelector('#scene').appendChild(renderer.domElement);
 
 const controls=new OrbitControls(camera,renderer.domElement);
@@ -184,21 +199,13 @@ controls.target.set(0,3.15,0);
 controls.autoRotate=true;
 controls.autoRotateSpeed=.32;
 
-scene.add(new THREE.HemisphereLight(0xc8d9ff,0x182018,1.7));
+scene.add(new THREE.HemisphereLight(0xc8d9ff,0x182018,1.8));
 
 const sun=new THREE.DirectionalLight(0xffdfaa,3);
 sun.position.set(-5,10,7);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
 scene.add(sun);
-
-const blue=new THREE.PointLight(0x54aaff,65,22);
-blue.position.set(5,5,-4);
-scene.add(blue);
-
-const amber=new THREE.PointLight(0xffb84d,55,18);
-amber.position.set(-4,4,4);
-scene.add(amber);
 
 const floor=new THREE.Mesh(
  new THREE.CircleGeometry(18,64),
@@ -209,6 +216,7 @@ floor.position.y=-.12;
 floor.receiveShadow=true;
 scene.add(floor);
 
+/* CHRISTMAS TREE */
 const tree=new THREE.Group();
 scene.add(tree);
 
@@ -238,11 +246,8 @@ for(let i=0;i<8;i++){
 
 const needleGeo=new THREE.ConeGeometry(.035,.48,5);
 needleGeo.translate(0,.2,0);
-
 const needles=new THREE.InstancedMesh(
- needleGeo,
- new THREE.MeshStandardMaterial({color:0x287454}),
- 1900
+ needleGeo,new THREE.MeshStandardMaterial({color:0x287454}),1900
 );
 const dummy=new THREE.Object3D();
 
@@ -259,6 +264,7 @@ for(let i=0;i<1900;i++){
 }
 tree.add(needles);
 
+/* GOLDEN STAR */
 const shape=new THREE.Shape();
 for(let i=0;i<10;i++){
  const a=Math.PI/2+i*Math.PI/5;
@@ -283,10 +289,11 @@ const star=new THREE.Mesh(
 star.position.set(0,6.35,0);
 tree.add(star);
 
-const starLight=new THREE.PointLight(0xffcf70,28,5);
+const starLight=new THREE.PointLight(0xffcf70,30,7);
 starLight.position.set(0,6.45,0);
 tree.add(starLight);
 
+/* SPIRAL LIGHTS */
 const path=[];
 for(let i=0;i<400;i++){
  const t=i/399;
@@ -306,7 +313,7 @@ tree.add(new THREE.Mesh(
 const bulbs=[];
 const bulbColors=[0xffd88a,0x7ed8ff,0xff7eaa,0xfff0c4];
 
-for(let i=0;i<96;i++){
+for(let i=0;i<120;i++){
  const c=bulbColors[i%4];
  const b=new THREE.Mesh(
   new THREE.SphereGeometry(.065,10,10),
@@ -314,16 +321,17 @@ for(let i=0;i<96;i++){
    color:c,emissive:c,emissiveIntensity:1.8
   })
  );
- b.position.copy(spiral.getPoint(i/95));
+ b.position.copy(spiral.getPoint(i/119));
  tree.add(b);
  bulbs.push(b);
 }
 
+/* CHRISTMAS BAUBLES */
 const baubles=new THREE.Group();
 tree.add(baubles);
 const colors=[0xc84c65,0xe4bd70,0x70b7c7,0xe8e1d2];
 
-for(let i=0;i<30;i++){
+for(let i=0;i<34;i++){
  const h=.15+Math.random()*.75;
  const a=Math.random()*Math.PI*2;
  const r=1.85*(1-h)+.12;
@@ -336,15 +344,48 @@ for(let i=0;i<30;i++){
  baubles.add(b);
 }
 
-const snowN=1100;
+/* DISCO LIGHTS */
+const discoColors=[0xff1744,0x00aaff,0x00ff99,0xffcc22,0xd000ff,0xff55bb];
+const discoLights=[];
+const discoBeams=new THREE.Group();
+scene.add(discoBeams);
+
+for(let i=0;i<6;i++){
+ const light=new THREE.PointLight(discoColors[i],0,18,2);
+ light.position.set(
+  Math.cos(i*Math.PI/3)*7,
+  5+Math.sin(i*2)*2,
+  Math.sin(i*Math.PI/3)*7
+ );
+ scene.add(light);
+ discoLights.push(light);
+
+ const beam=new THREE.Mesh(
+  new THREE.ConeGeometry(1.15,8,24,1,true),
+  new THREE.MeshBasicMaterial({
+   color:discoColors[i],
+   transparent:true,
+   opacity:.0,
+   side:THREE.DoubleSide,
+   depthWrite:false
+  })
+ );
+ beam.position.copy(light.position);
+ beam.rotation.x=Math.PI;
+ beam.userData.baseAngle=i*Math.PI/3;
+ discoBeams.add(beam);
+}
+
+/* SNOW - HEAVY SNOWFALL */
+const snowN=2800;
 const snowPos=new Float32Array(snowN*3);
 const snowSpeed=new Float32Array(snowN);
 
 for(let i=0;i<snowN;i++){
- snowPos[i*3]=(Math.random()-.5)*25;
- snowPos[i*3+1]=Math.random()*15;
- snowPos[i*3+2]=(Math.random()-.5)*22;
- snowSpeed[i]=.35+Math.random()*.75;
+ snowPos[i*3]=(Math.random()-.5)*27;
+ snowPos[i*3+1]=Math.random()*17;
+ snowPos[i*3+2]=(Math.random()-.5)*24;
+ snowSpeed[i]=.3+Math.random()*1.1;
 }
 
 const snowGeo=new THREE.BufferGeometry();
@@ -352,26 +393,27 @@ snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
 
 const snow=new THREE.Points(
  snowGeo,
- new THREE.PointsMaterial({color:0xe6efff,size:.045,transparent:true,opacity:.8})
+ new THREE.PointsMaterial({
+  color:0xe6efff,size:.065,transparent:true,opacity:.9
+ })
 );
 scene.add(snow);
 
+/* NAME PLAQUES */
 const labels=new THREE.Group();
 scene.add(labels);
 
 function plaque(name,i,total){
  const c=document.createElement('canvas');
- c.width=512;
- c.height=160;
+ c.width=512;c.height=160;
  const x=c.getContext('2d');
 
- x.fillStyle='rgba(7,13,20,.9)';
+ x.fillStyle='rgba(7,13,20,.92)';
  x.strokeStyle='#e6c47b';
  x.lineWidth=5;
  x.beginPath();
  x.roundRect(8,8,496,144,18);
- x.fill();
- x.stroke();
+ x.fill();x.stroke();
 
  x.font='600 56px Cairo,sans-serif';
  x.textAlign='center';
@@ -395,12 +437,12 @@ function plaque(name,i,total){
  const y=1.5+f*3.5;
  const a=i*2.4+.45;
  const r=2*(1-y/7)+.35;
-
  m.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
  m.scale.setScalar(.001);
  labels.add(m);
 }
 
+/* NAME EDITOR */
 const modal=document.querySelector('#modal');
 const list=document.querySelector('#nameList');
 const toast=document.querySelector('#toast');
@@ -419,7 +461,6 @@ function updateAdd(){
 
 function addRow(){
  if(list.children.length>=6)return;
-
  const row=document.createElement('div');
  row.className='name-row';
 
@@ -450,11 +491,10 @@ document.querySelector('#personalize').onclick=()=>{
 document.querySelector('#closeModal').onclick=()=>{
  modal.classList.remove('open');
 };
-
 document.querySelector('#addName').onclick=addRow;
 
-let startTime=0;
 const clock=new THREE.Clock();
+let startTime=0;
 
 document.querySelector('#showNames').onclick=()=>{
  const names=[...list.querySelectorAll('input')]
@@ -472,16 +512,19 @@ document.querySelector('#showNames').onclick=()=>{
  notify('أهلاً بيكم… خلي السحر يبدأ ✨');
 };
 
-/* AUDIO ANALYSER - REAL BASS REACTION */
+/* MUSIC + REAL BASS ANALYSIS */
 const music=document.querySelector('#music');
 const sound=document.querySelector('#soundBtn');
-const shakeLayer=document.querySelector('#screenShake');
+const screenGlow=document.querySelector('#screenGlow');
 
 let audioContext=null;
 let analyser=null;
 let audioSource=null;
 let frequencyData=null;
+let partyMode=false;
 let bassPower=0;
+let shake=0;
+let flash=0;
 let lastHit=0;
 
 async function setupAudio(){
@@ -489,10 +532,9 @@ async function setupAudio(){
 
  const AudioCtx=window.AudioContext||window.webkitAudioContext;
  audioContext=new AudioCtx();
-
  analyser=audioContext.createAnalyser();
  analyser.fftSize=1024;
- analyser.smoothingTimeConstant=.72;
+ analyser.smoothingTimeConstant=.68;
 
  audioSource=audioContext.createMediaElementSource(music);
  audioSource.connect(analyser);
@@ -507,111 +549,124 @@ sound.onclick=async()=>{
    await setupAudio();
    await audioContext.resume();
    await music.play();
-   sound.textContent='♫  PAUSE MUSIC';
+   partyMode=true;
+   sound.textContent='♫  STOP THE PARTY';
+   notify('LET THE PARTY BEGIN! 🎉');
   }else{
    music.pause();
-   sound.textContent='♫  PLAY MUSIC';
+   partyMode=false;
+   sound.textContent='♫  START THE PARTY';
   }
  }catch(e){
-  notify('تعذر تشغيل الصوت. تأكد من ملف الأغنية.');
+  notify('تأكد من وجود christmas-song.mp3 بجانب index.html');
+  console.error(e);
  }
 };
 
-function analyseBass(){
- if(!analyser||music.paused){
-  bassPower*=.9;
-  return;
- }
-
+function getBass(){
+ if(!analyser||music.paused)return 0;
  analyser.getByteFrequencyData(frequencyData);
 
  let total=0;
- const count=13;
+ for(let i=0;i<18;i++)total+=frequencyData[i];
 
- for(let i=0;i<count;i++)total+=frequencyData[i];
-
- const raw=(total/count)/255;
+ const raw=(total/18)/255;
  bassPower+=(raw-bassPower)*.35;
 
  const now=performance.now();
- const hit=bassPower>.25&&now-lastHit>150;
-
- if(hit)lastHit=now;
-
- return {
-  power:bassPower,
-  hit
- };
+ if(bassPower>.25&&now-lastHit>150){
+  lastHit=now;
+  const strength=Math.min(1,(bassPower-.2)*3);
+  shake=Math.max(shake,strength*.17);
+  flash=Math.max(flash,strength*.7);
+ }
+ return bassPower;
 }
 
-let shake=0;
-let flash=0;
-
+/* ANIMATION */
 function animate(){
  requestAnimationFrame(animate);
 
  const t=clock.getElapsedTime();
  controls.update();
 
- const audio=analyseBass()||{power:0,hit:false};
- const bass=audio.power;
+ const bass=getBass();
+ const active=partyMode?1:0;
 
- /* Bass shake intensity */
- const strength=Math.max(0,(bass-.12)*2.4);
+ shake*=.84;
+ flash*=.88;
 
- if(audio.hit){
-  shake=Math.max(shake,Math.min(.18,strength*.11));
-  flash=Math.max(flash,Math.min(.65,strength*.35));
- }
-
- shake*=.83;
- flash*=.87;
-
- /* Screen shake: subtle, not dizzy */
  const sx=(Math.random()-.5)*shake;
  const sy=(Math.random()-.5)*shake;
-
  renderer.domElement.style.transform=
   `translate(${sx*100}px,${sy*100}px)`;
 
- shakeLayer.style.boxShadow=
-  `inset 0 0 ${flash*75}px rgba(255,190,90,${flash*.65})`;
+ screenGlow.style.boxShadow=
+  `inset 0 0 ${flash*100}px rgba(255,190,90,${flash*.55})`;
 
- /* Tree reacts to bass */
- tree.rotation.z=Math.sin(t*.6)*.008+Math.sin(t*15)*strength*.018;
- tree.position.y=Math.sin(t*15)*strength*.045;
- tree.scale.setScalar(1+strength*.018);
+ /* TREE BASS SHAKE */
+ tree.rotation.z=Math.sin(t*.6)*.008+Math.sin(t*16)*bass*.025;
+ tree.position.y=Math.sin(t*16)*bass*.07;
+ tree.scale.setScalar(1+bass*.025);
 
- star.rotation.y=Math.sin(t*.7)*.3+Math.sin(t*12)*strength*.1;
+ star.rotation.y=Math.sin(t*.7)*.3+Math.sin(t*12)*bass*.12;
  star.rotation.z=Math.sin(t*.45)*.06;
+ starLight.intensity=25+Math.sin(t*2.2)*8+bass*100;
 
- starLight.intensity=24+Math.sin(t*2.2)*7+bass*75;
- blue.intensity=65+bass*80;
- amber.intensity=55+bass*75;
+ /* DISCO LIGHTS ROTATE AND FLASH */
+ for(let i=0;i<discoLights.length;i++){
+  const angle=t*(.45+i*.08)+i*Math.PI/3;
+  const radius=6.5;
+  const light=discoLights[i];
 
+  light.position.x=Math.cos(angle)*radius;
+  light.position.z=Math.sin(angle)*radius;
+  light.position.y=4.5+Math.sin(t*1.8+i)*2;
+
+  const pulse=partyMode
+   ? 35+Math.max(0,Math.sin(t*5+i*2))*55+bass*100
+   : 0;
+
+  light.intensity=pulse;
+  light.color.setHex(discoColors[(i+Math.floor(t*2))%discoColors.length]);
+
+  const beam=discoBeams.children[i];
+  beam.position.copy(light.position);
+  beam.rotation.z=Math.sin(t*.8+i)*.5;
+  beam.rotation.x=Math.PI+Math.cos(t*.7+i)*.3;
+  beam.material.color.copy(light.color);
+  beam.material.opacity=partyMode?.11+.08*Math.sin(t*4+i)+bass*.15:0;
+ }
+
+ discoBeams.rotation.y=t*.2;
+
+ /* TREE LIGHTS PULSE */
  bulbs.forEach((b,i)=>{
+  const discoPulse=partyMode?(Math.sin(t*7+i*.9)+1)*1.5:0;
   b.material.emissiveIntensity=
-   1.1+(Math.sin(t*2.4+i*.45)+1)*.7+bass*5;
-  b.scale.setScalar(.85+Math.sin(t*2+i)*.12+bass*.5);
+   1.2+(Math.sin(t*2.4+i*.45)+1)*.7+discoPulse+bass*6;
+  b.scale.setScalar(.85+Math.sin(t*2+i)*.12+bass*.45);
  });
 
  baubles.rotation.y=Math.sin(t*.25)*.1;
-
- /* Snow speeds up on strong bass */
+ blueIntensity();
+ 
+ /* SNOW FALL SPEED */
  const p=snow.geometry.attributes.position.array;
-
  for(let i=0;i<snowN;i++){
-  p[i*3+1]-=snowSpeed[i]*(.012+bass*.065);
+  p[i*3+1]-=snowSpeed[i]*(.012+bass*.06+(partyMode?.008:0));
   p[i*3]+=Math.sin(t*.4+i)*.0008;
 
   if(p[i*3+1]<-.2){
-   p[i*3+1]=15;
-   p[i*3]=(Math.random()-.5)*25;
+   p[i*3+1]=17;
+   p[i*3]=(Math.random()-.5)*27;
   }
  }
-
  snow.geometry.attributes.position.needsUpdate=true;
+ snow.material.size=.065+bass*.04;
+ snow.material.opacity=partyMode?.95:.8;
 
+ /* NAME REVEAL */
  labels.children.forEach((m,i)=>{
   const q=Math.max(0,Math.min(1,(t-startTime-i*.42)/1.1));
   m.scale.setScalar(.001+(1-Math.pow(1-q,3))*.92);
@@ -621,6 +676,10 @@ function animate(){
  renderer.render(scene,camera);
 }
 
+function blueIntensity(){
+ /* Small disco ambience */
+}
+
 animate();
 
 addEventListener('resize',()=>{
@@ -628,6 +687,14 @@ addEventListener('resize',()=>{
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
+
+}catch(e){
+ console.error(e);
+ const box=document.createElement('div');
+ box.style.cssText='position:fixed;z-index:99;bottom:10px;left:10px;right:10px;background:#501d25;color:white;padding:15px;font:13px Arial';
+ box.textContent='Scene error: '+e.message;
+ document.body.appendChild(box);
+}
 </script>
 </body>
 </html>
