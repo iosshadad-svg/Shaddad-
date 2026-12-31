@@ -3,548 +3,97 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>شجرة كريسماس الشلة — GitHub Pages</title>
+  <title>باقة بيكسل كود للشلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07111e;
-      --panel: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 214, 128, 0.28);
-      --gold: #ffd680;
-      --rose: #ff5978;
-      --mint: #4be3b0;
-      --text: #fff9f0;
-      --muted: #b8c6d8;
+      --primary: #D9386A;
+      --secondary: #F4B860;
+      --bg: #3D1122;
+      --accent: #FF5E99;
+      --ink: #FFF7FA;
+      --muted: #F3C6D6;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
+      font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at 50% 10%, rgba(255, 214, 128, 0.14), transparent 38%),
-        radial-gradient(circle at 15% 85%, rgba(75, 227, 176, 0.1), transparent 42%),
-        linear-gradient(170deg, #0f2338 0%, var(--bg) 72%, #040912 100%);
-      padding: 22px 14px 48px;
+        radial-gradient(circle at 50% 18%, rgba(255, 94, 153, 0.24), transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(244, 184, 96, 0.16), transparent 42%),
+        linear-gradient(170deg, #57172F 0%, var(--bg) 58%, #1C060E 100%);
       display: flex;
       justify-content: center;
+      padding: 20px 14px 48px;
+      overflow-x: hidden;
     }
 
-    .app {
-      width: min(860px, 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    .wrap {
+      width: min(760px, 100%);
+      display: grid;
       gap: 16px;
     }
 
-    .head {
+    header {
       text-align: center;
-      max-width: 600px;
+      display: grid;
+      gap: 6px;
     }
 
-    .pill {
-      display: inline-block;
+    .tag {
+      justify-self: center;
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      color: var(--gold);
-      background: rgba(255, 214, 128, 0.12);
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--secondary);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 184, 96, 0.35);
     }
 
     h1 {
-      font-size: clamp(1.55rem, 4vw, 2.3rem);
-      margin-bottom: 6px;
+      font-family: "Cairo", system-ui, sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
     }
 
     .sub {
       color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .form-bar {
-      width: 100%;
-      max-width: 660px;
-      display: grid;
-      grid-template-columns: 1fr 1.25fr auto;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-    }
-
-    @media (max-width: 640px) {
-      .form-bar { grid-template-columns: 1fr; }
-    }
-
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(3, 9, 18, 0.65);
-      color: var(--text);
       font-size: 0.95rem;
-      outline: none;
-    }
-    input:focus { border-color: var(--gold); }
-
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 12px 18px;
-      font-weight: 800;
-      font-size: 0.93rem;
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.2s ease;
-    }
-    button:active { transform: scale(0.96); }
-    button:hover { filter: brightness(1.08); }
-
-    .btn-gold { background: linear-gradient(135deg, var(--gold), #e59f3c); color: #1a1205; }
-    .btn-rose { background: linear-gradient(135deg, var(--rose), #b81d48); color: #fff; }
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .stage {
+    .screen {
       position: relative;
-      width: min(440px, 94vw);
-      aspect-ratio: 1 / 1.04;
-      border-radius: 28px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 340px;
+      border-radius: 26px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, #193854, #0a1726 75%);
-      border: 1.5px solid var(--border);
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.6);
+      border: 1.5px solid rgba(255, 94, 153, 0.45);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+      background: #240813;
     }
 
-    .stage.shake { animation: stageShake 0.55s ease; }
-    @keyframes stageShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px) rotate(-1deg); }
-      50% { transform: translateX(8px) rotate(1deg); }
-      75% { transform: translateX(-5px); }
-    }
-
-    canvas#treeCanvas {
-      position: absolute;
-      inset: 0;
+    canvas#scene {
       width: 100%;
       height: 100%;
+      display: block;
     }
 
-    .tags {
+    .hud-top {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .tag {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      cursor: pointer;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #fff;
-      border: 1.5px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
-      max-width: 118px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      animation: floatTag 2.8s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatTag {
-      from { transform: translate(-50%, -52%) rotate(-2deg); }
-      to   { transform: translate(-50%, -46%) rotate(2deg); }
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .drawer {
-      width: 100%;
-      max-width: 560px;
-      padding: 16px;
-      border-radius: 18px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .drawer.open { display: flex; }
-
-    .drawer-top {
+      inset: 14px 16px auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-    }
-
-    .drawer-btns {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #0f2920;
-      color: #dcfff0;
-      border: 1px solid var(--mint);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      opacity: 0;
-      transition: 0.25s ease;
+      gap: 10px;
       pointer-events: none;
-      z-index: 50;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  </style>
-</head>
-<body>
-  <main class="app">
-    <header class="head">
-      <div class="pill">🎄 كريسماس الشلة • نسخة جديدة</div>
-      <h1>شجرة الشلة التفاعلية</h1>
-      <p class="sub" id="summary">أضف اسمك على الشجرة أو اضغط على أي اسم لقراءة وتعديل رسالته</p>
-    </header>
 
-    <div class="form-bar">
-      <input id="nameInput" type="text" maxlength="16" placeholder="الاسم (مثال: عمر)" />
-      <input id="noteInput" type="text" maxlength="70" placeholder="رسالة قصيرة له (اختياري)" />
-      <button class="btn-gold" id="addBtn" type="button">إضافة ✨</button>
-    </div>
-
-    <section class="stage" id="stage">
-      <canvas id="treeCanvas" width="880" height="915"></canvas>
-      <div class="tags" id="tags"></div>
-    </section>
-
-    <div class="actions">
-      <button class="btn-rose" id="burstBtn" type="button">هز الثلج والأنوار ❄️</button>
-      <button class="btn-gold" id="shareBtn" type="button">نسخ رابط المشاركة</button>
-      <button class="btn-soft" id="resetBtn" type="button">استعادة الشلة</button>
-    </div>
-
-    <section class="drawer" id="drawer">
-      <div class="drawer-top">
-        <strong id="drawerTitle">الاسم</strong>
-        <button class="btn-soft" id="closeDrawer" type="button" style="padding:6px 12px;">إغلاق</button>
-      </div>
-      <input id="drawerInput" type="text" maxlength="90" placeholder="اكتب رسالة خاصة..." />
-      <div class="drawer-btns">
-        <button class="btn-gold" id="saveNote" type="button" style="padding:8px 14px;">حفظ</button>
-        <button class="btn-rose" id="removeMember" type="button" style="padding:8px 14px;">حذف</button>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast" id="toast">تم</div>
-
-  <script>
-    (function () {
-      var defaults = [
-        { name: "عمر", note: "عمود الشلة وراعي اللمة" },
-        { name: "شداد", note: "حضورك يرفع الحماس" },
-        { name: "عبود", note: "سنة مليئة بالخير والضحك" },
-        { name: "بشير", note: "أطيب قلب في كل موسم" },
-        { name: "مجتبى", note: "نجمة الشجرة بلا منازع" },
-        { name: "سعد", note: "سلام وراحة بال دائمة" }
-      ];
-
-      var colors = [
-        "linear-gradient(145deg,#ff5978,#b3163b)",
-        "linear-gradient(145deg,#ffd680,#c87c19)",
-        "linear-gradient(145deg,#4be3b0,#12755f)",
-        "linear-gradient(145deg,#66a6ff,#2348a8)",
-        "linear-gradient(145deg,#c77dff,#5a189a)"
-      ];
-
-      var spots = [
-        [50, 27],
-        [41, 40], [59, 40],
-        [33, 53], [50, 51], [67, 53],
-        [25, 66], [41, 65], [59, 65], [75, 66],
-        [21, 78], [36, 77], [50, 77], [64, 77], [79, 78]
-      ];
-
-      function clone(arr) {
-        return arr.map(function (x) { return { name: x.name, note: x.note }; });
-      }
-
-      function encodeHash(list) {
-        try {
-          var bytes = new TextEncoder().encode(JSON.stringify(list));
-          var bin = "";
-          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-          return "#data=" + encodeURIComponent(btoa(bin));
-        } catch (e) { return ""; }
-      }
-
-      function decodeHash() {
-        try {
-          var h = window.location.hash || "";
-          var match = h.match(/data=([^&]+)/);
-          if (!match) return null;
-          var bin = atob(decodeURIComponent(match[1]));
-          var bytes = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          var list = JSON.parse(new TextDecoder().decode(bytes));
-          if (!Array.isArray(list)) return null;
-          return list.filter(function (x) { return x && typeof x.name === "string" && x.name.trim(); });
-        } catch (e) { return null; }
-      }
-
-      var members = decodeHash() || clone(defaults);
-      if (!members.length) members = clone(defaults);
-
-      var selected = -1;
-      var boost = 0;
-
-      var tagsEl = document.getElementById("tags");
-      var summaryEl = document.getElementById("summary");
-      var toastEl = document.getElementById("toast");
-      var stageEl = document.getElementById("stage");
-      var drawerEl = document.getElementById("drawer");
-      var drawerTitle = document.getElementById("drawerTitle");
-      var drawerInput = document.getElementById("drawerInput");
-      var nameInput = document.getElementById("nameInput");
-      var noteInput = document.getElementById("noteInput");
-
-      var toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
-      }
-
-      function syncHash() {
-        try {
-          var next = encodeHash(members);
-          if (next) window.location.replace(next);
-        } catch (e) {}
-      }
-
-      function renderTags() {
-        tagsEl.innerHTML = "";
-        members.forEach(function (m, idx) {
-          var pos = spots[idx % spots.length];
-          var extra = Math.floor(idx / spots.length);
-          var el = document.createElement("div");
-          el.className = "tag";
-          el.style.left = (pos[0] + (extra ? ((idx * 13) % 10 - 5) : 0)) + "%";
-          el.style.top = (pos[1] + (extra ? ((idx * 7) % 8 - 4) : 0)) + "%";
-          el.style.background = colors[idx % colors.length];
-          el.style.animationDelay = ((idx * 0.25) % 1.4) + "s";
-          el.textContent = m.name;
-          el.addEventListener("click", function () {
-            selected = idx;
-            boost = 90;
-            drawerTitle.textContent = "رسالة " + m.name;
-            drawerInput.value = m.note || "";
-            drawerEl.classList.add("open");
-            showToast(m.name + ": " + (m.note || "بدون رسالة"));
-          });
-          tagsEl.appendChild(el);
-        });
-        summaryEl.textContent = "عدد الأسماء على الشجرة: " + members.length + " — اضغط على أي اسم لفتح رسالته";
-        syncHash();
-      }
-
-      function addMember() {
-        var n = nameInput.value.trim();
-        var note = noteInput.value.trim() || "دفء كريسماس يليق بصحبتنا";
-        if (!n) return showToast("اكتب الاسم أولاً");
-        members.push({ name: n, note: note });
-        nameInput.value = "";
-        noteInput.value = "";
-        boost = 120;
-        renderTags();
-        showToast("تمت إضافة " + n + " ✨");
-      }
-
-      document.getElementById("addBtn").addEventListener("click", addMember);
-      nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addMember(); });
-
-      document.getElementById("saveNote").addEventListener("click", function () {
-        if (selected < 0 || !members[selected]) return;
-        members[selected].note = drawerInput.value.trim() || "دفء كريسماس يليق بصحبتنا";
-        syncHash();
-        showToast("تم حفظ الرسالة");
-      });
-
-      document.getElementById("removeMember").addEventListener("click", function () {
-        if (selected < 0 || !members[selected]) return;
-        var gone = members[selected].name;
-        members.splice(selected, 1);
-        selected = -1;
-        drawerEl.classList.remove("open");
-        renderTags();
-        showToast("تم حذف " + gone);
-      });
-
-      document.getElementById("closeDrawer").addEventListener("click", function () {
-        selected = -1;
-        drawerEl.classList.remove("open");
-      });
-
-      document.getElementById("resetBtn").addEventListener("click", function () {
-        members = clone(defaults);
-        selected = -1;
-        drawerEl.classList.remove("open");
-        renderTags();
-        showToast("تمت استعادة الشلة");
-      });
-
-      document.getElementById("shareBtn").addEventListener("click", function () {
-        syncHash();
-        var link = window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(link).then(function () {
-            showToast("تم نسخ رابط المشاركة");
-          }).catch(function () {
-            showToast("انسخ الرابط من شريط العنوان");
-          });
-        } else {
-          showToast("انسخ الرابط من شريط العنوان");
-        }
-      });
-
-      var canvas = document.getElementById("treeCanvas");
-      var ctx = canvas.getContext("2d");
-      var W = canvas.width;
-      var H = canvas.height;
-
-      var flakes = [];
-      for (var i = 0; i < 110; i++) {
-        flakes.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: Math.random() * 3.4 + 1.4,
-          vy: Math.random() * 1.4 + 0.6,
-          vx: (Math.random() - 0.5) * 0.8
-        });
-      }
-
-      document.getElementById("burstBtn").addEventListener("click", function () {
-        stageEl.classList.remove("shake");
-        void stageEl.offsetWidth;
-        stageEl.classList.add("shake");
-        boost = 180;
-        for (var j = 0; j < flakes.length; j++) {
-          flakes[j].vy = Math.random() * 6 + 3;
-          flakes[j].vx = (Math.random() - 0.5) * 9;
-        }
-        showToast("اشتعلت الأنوار والثلج ❄️");
-      });
-
-      function draw(t) {
-        ctx.clearRect(0, 0, W, H);
-        var glow = boost > 0 ? 1.4 : 1;
-
-        // Trunk
-        ctx.fillStyle = "#56321e";
-        ctx.fillRect(W * 0.455, H * 0.81, W * 0.09, H * 0.11);
-
-        // Tree tiers
-        var tiers = [
-          { top: 0.62, bot: 0.85, w: 0.34, c1: "#0f4e3c", c2: "#217f60" },
-          { top: 0.45, bot: 0.70, w: 0.28, c1: "#145e48", c2: "#299470" },
-          { top: 0.29, bot: 0.54, w: 0.21, c1: "#197056", c2: "#35ab82" },
-          { top: 0.17, bot: 0.37, w: 0.14, c1: "#218466", c2: "#44c296" }
-        ];
-
-        for (var k = 0; k < tiers.length; k++) {
-          var tr = tiers[k];
-          var g = ctx.createLinearGradient(0, H * tr.top, 0, H * tr.bot);
-          g.addColorStop(0, tr.c2);
-          g.addColorStop(1, tr.c1);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.moveTo(W * 0.5, H * tr.top);
-          ctx.quadraticCurveTo(W * (0.5 + tr.w), H * ((tr.top + tr.bot) * 0.54), W * (0.5 + tr.w), H * tr.bot);
-          ctx.quadraticCurveTo(W * 0.5, H * (tr.bot - 0.05), W * (0.5 - tr.w), H * tr.bot);
-          ctx.quadraticCurveTo(W * (0.5 - tr.w), H * ((tr.top + tr.bot) * 0.54), W * 0.5, H * tr.top);
-          ctx.fill();
-        }
-
-        // Lights
-        var palette = ["#ff5978", "#ffd680", "#4be3b0", "#7cc6fe"];
-        for (var b = 0; b < 26; b++) {
-          var p = b / 25;
-          var y = H * (0.24 + p * 0.57);
-          var x = W * 0.5 + Math.sin(p * Math.PI * 5) * W * (0.07 + p * 0.23);
-          ctx.save();
-          ctx.shadowColor = palette[b % 4];
-          ctx.shadowBlur = 16 * glow;
-          ctx.fillStyle = palette[b % 4];
-          ctx.beginPath();
-          ctx.arc(x, y, 6.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        // Star
-        ctx.save();
-        ctx.translate(W * 0.5, H * 0.14);
-        ctx.rotate(Math.sin((t || 0) * 0.002) * 0.09);
-        ctx.shadowColor = "#ffd680";
-        ctx.shadowBlur = 28 * glow;
-        ctx.fillStyle = "#ffe599";
-        ctx.beginPath();
-        for (var s = 0; s < 10; s++) {
-          var rad = s % 2 === 0 ? 34 : 15;
-          var ang = (s * Math.PI) / 5 - Math.PI / 2;
-          if (s === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-          else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-
-        // Snow
-        ctx.fillStyle = "rgba(255,255,255,0.85)";
-        for (var f = 0; f < flakes.length; f++) {
-          var fl = flakes[f];
-          ctx.beginPath();
-          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-          ctx.fill();
-          fl.y += fl.vy;
-          fl.x += fl.vx;
-          fl.vy += (0.85 - fl.vy) * 0.02;
-          fl.vx *= 0.985;
-          if (fl.y > H + 10) { fl.y = -10; fl.x = Math.random() * W; }
-          if (fl.x < -10) fl.x = W + 10;
-          if (fl.x > W + 10) fl.x = -10;
-        }
-
-        if (boost > 0) boost--;
-        requestAnimationFrame(draw);
-      }
-
-      renderTags();
-      requestAnimationFrame(draw);
-    })();
-  </script>
-</body>
-</html>
+    .pill-info {
+      pointer
